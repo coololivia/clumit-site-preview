@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clumit Security Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+<style>
+:root{
+  --bg:#08090a; --bg2:#0f1011; --panel:#121314; --panel2:#17181a;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --tx:#f7f8f8; --tx2:#c3c7cd; --tx3:#9ca1a9; --tx4:#7c8088;
+  --blue:#2f93d0; --navy:#17469d; --red:#ee424c; --deep:#13649d;
+  --r:12px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+
+/* ambient background */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(60% 50% at 0% 0%,rgba(23,70,157,.16),transparent 70%),
+ radial-gradient(55% 45% at 100% 30%,rgba(19,100,157,.12),transparent 70%),
+ radial-gradient(50% 45% at 85% 100%,rgba(238,66,76,.06),transparent 70%),
+ radial-gradient(60% 50% at 10% 100%,rgba(47,147,208,.08),transparent 70%)}
+main,footer{position:relative;z-index:1}
+.connect::before{content:"";position:absolute;left:50%;top:50%;width:1800px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(40% 45% at 50% 50%,rgba(23,70,157,.20),transparent 72%),radial-gradient(22% 30% at 70% 55%,rgba(238,66,76,.07),transparent 75%);filter:blur(20px);pointer-events:none}
+.connect .wrap{position:relative}
+section{overflow-x:clip}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.504);transition:background .3s,border-color .3s,backdrop-filter .3s;backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:64px;gap:28px}
+.nav .logo img{height:20px;display:block}
+.nav ul{display:flex;list-style:none;gap:2px;flex:1}
+.nav li{position:relative}
+.nav li>a,.nav li>button{display:block;padding:6px 11px;border-radius:8px;font-size:14px;color:var(--tx2);transition:color .15s,background .15s}
+.nav li>a:hover,.nav li>button:hover,.nav li>a.on{color:var(--tx);background:rgba(255,255,255,.05)}
+.dd{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:6px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.15s;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.nav li:hover .dd,.nav li:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:flex;flex-direction:column;padding:9px 12px;border-radius:8px;font-size:14px}
+.dd a span{font-size:12.5px;color:var(--tx3)}
+.dd a:hover{background:rgba(255,255,255,.05)}
+.nav .cta{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:500;transition:.15s;white-space:nowrap}
+.btn-p{background:linear-gradient(110deg,#3fd8f5 0%,#2f93d0 22%,#4b5cf0 48%,#9b4cf2 72%,#2f93d0 88%,#3fd8f5 100%);background-size:170% 100%;color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);animation:btnflow 5s ease-in-out infinite alternate;transition:box-shadow .3s,transform .15s}
+.btn-p:hover{animation-duration:2.5s;transform:translateY(-1px)}
+@keyframes btnflow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.btn-p{animation:none}}
+.btn-g{border:1px solid var(--line2);color:var(--tx)}
+.btn-g:hover{background:rgba(255,255,255,.06)}
+.btn-lg{height:60px;padding:0 36px;font-size:18px;border-radius:14px}
+.burger{display:none;width:36px;height:36px;border:1px solid var(--line2);border-radius:9px}
+.burger i{display:block;width:16px;height:1.5px;background:var(--tx);margin:4px auto}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--tx3);letter-spacing:.02em}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+h1.hero{font-size:clamp(38px,5.6vw,64px);line-height:1.35;letter-spacing:-.035em;font-weight:600;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.page{font-size:clamp(34px,5vw,54px);line-height:1.18;letter-spacing:-.03em;font-weight:600;background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.6));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.sec{font-size:clamp(28px,4vw,48px);line-height:1.22;letter-spacing:-.03em;font-weight:600;max-width:1000px}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+.lead{font-size:clamp(17px,1.7vw,20px);color:var(--tx2);line-height:1.7;max-width:760px}
+.muted{color:var(--tx3)}
+p.body{color:var(--tx3);font-size:17px;line-height:1.7}
+
+section{padding:112px 0 146px;position:relative}
+section.tight{padding:72px 0 94px}
+.sec-head{display:flex;flex-direction:column;gap:24px;margin-bottom:64px}
+.divider{border-top:1px solid var(--line)}
+
+/* draft tag */
+.draft{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:.02em;color:#f5c451;border:1px dashed rgba(245,196,81,.5);border-radius:5px;padding:1px 6px;margin-left:6px;-webkit-text-fill-color:#f5c451;line-height:1.5}
+.todo{color:#f5c451;border-color:rgba(245,196,81,.5);-webkit-text-fill-color:#f5c451}
+
+/* hero */
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;left:50%;top:-520px;width:2200px;height:1400px;transform:translateX(-50%);background:radial-gradient(38% 42% at 50% 42%,rgba(47,147,208,.30),transparent 70%),radial-gradient(30% 36% at 28% 52%,rgba(23,70,157,.34),transparent 72%),radial-gradient(26% 30% at 74% 56%,rgba(19,100,157,.26),transparent 72%),radial-gradient(18% 22% at 86% 70%,rgba(238,66,76,.10),transparent 75%);filter:blur(20px)}
+.hero-wrap{padding:120px 0 169px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.hero-wrap .lead{margin:0 auto;max-width:900px}
+.hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.shot{position:relative;margin-top:40px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));padding:8px;box-shadow:0 40px 120px -20px rgba(47,147,208,.25),0 0 0 1px rgba(0,0,0,.4)}
+.shot-in{border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.shot-in img{display:block;width:100%;height:auto}
+
+.hero-vis{position:relative;width:100%}
+.hero-vis::before{content:"";position:absolute;inset:8% 12%;background:radial-gradient(closest-side,rgba(47,147,208,.22),transparent);filter:blur(10px);pointer-events:none}
+.hero-vis img{position:relative;display:block;width:100%;max-width:1100px;margin:0 auto}
+/* slogan */
+.slogan{margin-top:64px;padding-top:48px;border-top:1px solid var(--line);text-align:center;max-width:900px;margin-left:auto;margin-right:auto}
+.slogan p{font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.5;color:var(--tx4)}
+.slogan p b{font-weight:600;background:linear-gradient(180deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan p i{font-style:normal;display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);vertical-align:middle;margin:0 .7em;box-shadow:0 0 10px var(--blue)}
+
+/* grids & cards */
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cell{background:rgba(8,9,10,.86);padding:32px;display:flex;flex-direction:column;gap:10px;transition:background .2s}
+.cell:hover{background:#0c0d0e}
+.cell .n{font-size:12px;color:var(--tx4)}
+.cell a.more{margin-top:auto;padding-top:10px;font-size:14px;color:var(--tx2);display:inline-flex;gap:6px}
+.cell a.more:hover{color:var(--tx)}
+.ico{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);margin-bottom:6px}
+.ico svg{width:17px;height:17px;stroke:var(--tx2);fill:none;stroke-width:1.6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+
+/* connect */
+.connect{text-align:center;padding:96px 0 125px}
+.connect h2{margin:0 auto}
+.rail{margin:48px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;font-size:13.5px;color:var(--tx2);background:rgba(255,255,255,.02)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.chip.red i{background:var(--red)}
+
+/* fullstack */
+.fs-rows{display:grid;gap:12px;margin-bottom:28px}
+.fs-row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.fs-row .k{font-size:13px;color:var(--tx3)}
+.fs-row .v{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fs-row .v span{font-size:15px;font-weight:550}
+.fs-row .v em{color:var(--tx4);font-style:normal}
+.arch{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:stretch}
+.arch-img{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(closest-side,rgba(47,147,208,.14),transparent),var(--bg2);border:1px solid var(--line2);padding:20px;display:flex;align-items:center}
+.arch-img .in{position:relative;width:100%}
+.arch-img img{display:block;width:100%}
+.hot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#17469d;border:2px solid #fff;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(47,147,208,.6);animation:pulse 2.4s infinite}
+.hot.on{background:var(--red);animation:none;box-shadow:0 0 0 6px rgba(238,66,76,.25)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,147,208,.55)}70%{box-shadow:0 0 0 14px rgba(47,147,208,0)}100%{box-shadow:0 0 0 0 rgba(47,147,208,0)}}
+.arch-panel{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:12px}
+.arch-panel .name{font-size:12.5px;color:var(--blue);font-weight:600;letter-spacing:.02em}
+.arch-panel h3{font-size:21px}
+.arch-panel p{font-size:16px;color:var(--tx2);line-height:1.75}
+.arch-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.arch-list button{font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--tx3)}
+.arch-list button.on,.arch-list button:hover{color:var(--tx);border-color:var(--line2);background:rgba(255,255,255,.05)}
+
+/* demo stepper */
+.steps{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.step-list{display:flex;flex-direction:column;gap:4px}
+.step-list button{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:10px;border:1px solid transparent;color:var(--tx3);transition:.15s}
+.step-list button b{font-size:12px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line2);font-weight:600;flex:none}
+.step-list button.on{color:var(--tx);background:var(--panel);border-color:var(--line2)}
+.step-list button.on b{background:var(--tx);color:#08090a;border-color:var(--tx)}
+.step-view{border:1px solid var(--line2);border-radius:14px;background:radial-gradient(600px 300px at 80% 0%,rgba(47,147,208,.10),transparent),var(--panel);padding:40px;display:flex;flex-direction:column;gap:18px;min-height:340px}
+.step-view .lbl{font-size:13px;color:var(--tx3)}
+.step-view h3{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.3}
+.step-view p{color:var(--tx2);font-size:17px;line-height:1.75;max-width:620px}
+.step-view .mods{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .3s}
+.step-nav{display:flex;gap:8px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:48px}
+.stat{background:rgba(8,9,10,.86);padding:36px 32px}
+.stat .num{font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .cap{margin-top:12px;color:var(--tx3);font-size:16px}
+.patent{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);border:1px solid var(--line2);border-radius:999px;padding:5px 12px}
+
+/* deploy teaser */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.flow-mini{display:grid;gap:10px}
+.flow-mini .box{border:1px solid var(--line2);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.flow-mini .box .t{font-size:12.5px;color:var(--tx3);margin-bottom:4px}
+.flow-mini .arrow{font-size:12.5px;color:var(--tx3);text-align:center;display:flex;align-items:center;gap:10px}
+.flow-mini .arrow::before,.flow-mini .arrow::after{content:"";flex:1;border-top:1px dashed var(--line2)}
+
+/* final */
+.final{text-align:center;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;bottom:-420px;width:2000px;height:1000px;transform:translateX(-50%);background:radial-gradient(40% 50% at 38% 50%,rgba(23,70,157,.30),transparent 72%),radial-gradient(34% 44% at 64% 52%,rgba(238,66,76,.14),transparent 72%),radial-gradient(30% 40% at 50% 40%,rgba(47,147,208,.16),transparent 72%);filter:blur(24px);pointer-events:none}
+.final h2{margin:0 auto}
+.final .g3{margin-top:48px;text-align:left}
+
+/* tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:16px}
+.tbl th,.tbl td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.6}
+.tbl tr:last-child td{border-bottom:0}
+.tbl thead th{background:var(--panel);font-size:13px;color:var(--tx3);font-weight:550}
+.tbl thead th.us{color:var(--tx)}
+.tbl td:first-child{color:var(--tx3);width:18%;white-space:nowrap}
+.tbl td.us{color:var(--tx);background:rgba(47,147,208,.05)}
+.tbl td:nth-child(2){color:var(--tx2)}
+.tbl-wrap{overflow-x:auto}
+
+/* page hero */
+.phero{padding:96px 0 83px;position:relative}
+.phero .wrap{display:flex;flex-direction:column;gap:22px;position:relative}
+.phero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.phero-bg::before{content:"";position:absolute;left:50%;top:-460px;width:2200px;height:1100px;transform:translateX(-50%);background:radial-gradient(34% 40% at 64% 46%,rgba(47,147,208,.26),transparent 70%),radial-gradient(28% 34% at 36% 40%,rgba(23,70,157,.30),transparent 72%),radial-gradient(18% 24% at 82% 62%,rgba(238,66,76,.09),transparent 75%);filter:blur(20px)}
+
+/* numbered list */
+.nlist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.nlist .it{background:var(--bg);display:grid;grid-template-columns:72px 260px 1fr;gap:24px;padding:28px 32px;align-items:start}
+.nlist .it .no{font-size:13px;color:var(--tx4);padding-top:2px}
+.nlist .it p{color:var(--tx3);font-size:17px;line-height:1.75}
+
+/* module rows */
+.mods-list{display:grid;gap:12px}
+.mod{display:grid;grid-template-columns:280px 1fr;gap:32px;padding:28px 32px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.mod .nm{font-size:13px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.mod p{color:var(--tx2);font-size:17px;line-height:1.8}
+.mod.link{align-items:center}
+
+/* editions */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;position:sticky;top:76px;z-index:5;padding:6px;background:rgba(8,9,10,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+.tabs a{padding:7px 14px;border-radius:8px;font-size:14px;color:var(--tx3)}
+.tabs a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.ed{scroll-margin-top:150px;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.ed-head{padding:32px;background:radial-gradient(500px 200px at 0% 0%,rgba(47,147,208,.12),transparent),var(--panel);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.ed-head .tag{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.ed-body{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.ed-body>div{background:var(--bg);padding:24px 32px}
+.ed-body .k{font-size:12.5px;color:var(--tx3);margin-bottom:8px}
+.ed-body p{color:var(--tx2);font-size:17px;line-height:1.75}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;padding:3px 10px;border-radius:6px;border:1px solid var(--line2);color:var(--tx2)}
+
+/* config */
+.cfg-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.cfg-tabs button{height:38px;padding:0 18px;border-radius:9px;border:1px solid var(--line2);font-size:15px;font-weight:600;color:var(--tx2);transition:.15s}
+.cfg-tabs button:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.cfg-tabs button.on{background:var(--tx);color:#08090a;border-color:var(--tx)}
+.cfg-tabs a{margin-left:auto;font-size:14px;color:var(--tx3)}
+.cfg-tabs a:hover{color:var(--tx)}
+.cfg{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:stretch}
+.cfg-detail{border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:14px}
+.cfg-detail .tag{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.cfg-detail .f{padding-top:14px;border-top:1px solid var(--line)}
+.cfg-detail .k{font-size:12.5px;color:var(--tx3);margin-bottom:8px}
+.cfg-detail p{color:var(--tx2);font-size:17px;line-height:1.75}
+.hot.lit{background:var(--blue);animation:pulse 2.4s infinite}
+.hot.dim{background:#2a2c30;border-color:#55585e;color:#8a8f98;animation:none;opacity:.55}
+span.hot{cursor:default}
+
+/* deploy */
+.dep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dep .card{display:flex;flex-direction:column;gap:14px}
+.dep .card.rec{border-color:rgba(47,147,208,.5);background:linear-gradient(180deg,rgba(47,147,208,.08),transparent 50%),var(--panel)}
+.dep .badge{font-size:11.5px;color:var(--blue);border:1px solid rgba(47,147,208,.4);border-radius:5px;padding:1px 7px;width:max-content}
+.dep .row{font-size:14px;color:var(--tx2);line-height:1.7;padding-top:12px;border-top:1px solid var(--line)}
+.dep .row b{display:block;font-size:12px;color:var(--tx3);font-weight:500;margin-bottom:2px}
+.path{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zone{border:1px solid var(--line2);border-radius:14px;padding:24px;background:var(--panel)}
+.zone.a{background:linear-gradient(180deg,rgba(23,70,157,.14),transparent 60%),var(--panel)}
+.zone.b{background:linear-gradient(180deg,rgba(238,66,76,.08),transparent 60%),var(--panel)}
+.zone .t{font-size:13px;color:var(--tx3);margin-bottom:8px}
+.zone p{color:var(--tx2);font-size:17px;line-height:1.75}
+.gate{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gate .card{padding:22px}
+.gate .card p{font-size:16px;color:var(--tx2);line-height:1.7;margin-top:6px}
+
+/* demo shots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shotc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.shotc .ph{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 10px,transparent 10px 20px),var(--bg2);display:grid;place-items:center;color:var(--tx4);font-size:13px;border-bottom:1px solid var(--line)}
+.shotc .tx{padding:20px}
+.shotc .tx .s{font-size:12px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.shotc .tx p{font-size:14px;color:var(--tx3);line-height:1.7;margin-top:6px}
+
+/* forms */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--tx3)}
+.form input,.form textarea,.form select{font:inherit;font-size:15px;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:9px;padding:11px 14px;outline:none;transition:border .15s}
+.form input:focus,.form textarea:focus{border-color:var(--blue)}
+.form textarea{min-height:140px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex-direction:row;align-items:center;gap:0;cursor:pointer}
+.seg input{display:none}
+.seg span{font-size:14px;padding:8px 14px;border:1px solid var(--line2);border-radius:8px;color:var(--tx2);transition:.15s}
+.seg input:checked+span{background:var(--tx);color:#08090a;border-color:var(--tx)}
+.note{font-size:14px;color:var(--tx3);border-left:2px solid var(--blue);padding:4px 0 4px 14px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--tx);color:#08090a;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* resources */
+/* ---- 자료 다운로드 모달 ---- */
+.res .card .dl{margin-top:auto;width:max-content}
+.dlm{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.dlm[hidden]{display:none}
+.dlm-box{position:relative;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dlm-box h3{font-size:20px;margin:0 32px 6px 0}
+.dlm-box .sub{font-size:14px;color:var(--tx3);margin-bottom:20px}
+.dlm-x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--tx2);font-size:18px;line-height:1;cursor:pointer}
+.dlm-box .form{display:flex;flex-direction:column;gap:0;grid-template-columns:none}
+.dlm-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.dlm-grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx3)}
+.dlm-agree{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 14px;font-size:14px;color:var(--tx2)}
+.dlm-agree label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0}
+.dlm-agree input{width:auto;margin:0}
+.dlm-agree a{font-size:13px;color:var(--tx3);white-space:nowrap}
+.dlm-bot{font-size:13px;color:var(--tx4);border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.dlm-box .btn{width:100%;justify-content:center}
+@media (max-width:560px){.dlm-box{padding:22px}}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.res .card{display:flex;flex-direction:column;gap:10px}
+.res .type{font-size:12px;color:var(--tx3);border:1px solid var(--line2);border-radius:5px;padding:1px 7px;width:max-content}
+.pdf{aspect-ratio:3/4;border-radius:10px;border:1px solid var(--line);background:linear-gradient(160deg,#16171a,#0c0d0e);margin-bottom:8px;display:flex;flex-direction:column;justify-content:space-between;padding:18px;position:relative;overflow:hidden}
+.pdf::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;background:radial-gradient(closest-side,rgba(47,147,208,.25),transparent)}
+.pdf img{height:12px;width:auto;align-self:flex-start;opacity:.9}
+.pdf b{font-size:17px;line-height:1.35;position:relative;z-index:1}
+
+/* guard */
+.quote{border:1px solid var(--line2);border-radius:16px;padding:40px;background:radial-gradient(600px 240px at 50% 0%,rgba(238,66,76,.10),transparent),var(--panel);text-align:center}
+.quote p{font-size:clamp(18px,2vw,22px);line-height:1.6;letter-spacing:-.01em}
+.quote p+p{color:var(--tx3);font-size:17px;margin-top:10px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 64px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.foot img{height:18px;margin-bottom:14px}
+.foot p,.foot a{font-size:13.5px;color:var(--tx3);line-height:1.9}
+.foot a:hover{color:var(--tx)}
+.foot h4{font-size:13px;color:var(--tx2);font-weight:550;margin-bottom:10px}
+.foot ul{list-style:none}
+
+/* reveal */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#app>*{animation:rise .5s ease both}
+
+/* mobile */
+@media (max-width:1020px){
+  .nav ul,.nav .cta .btn-g{display:none}
+  .burger{display:block}
+  .nav{justify-content:space-between}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+  .nav.open .dd{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;background:transparent;padding:0 0 0 10px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.dep,.res,.shots{grid-template-columns:1fr 1fr}
+  .arch,.steps,.split,.mod,.cfg{grid-template-columns:1fr}
+  .nlist .it{grid-template-columns:48px 1fr}
+  .nlist .it p{grid-column:2}
+}
+@media (max-width:680px){
+  section{padding:80px 0 104px}
+  .g2,.g3,.g4,.dep,.res,.shots,.stats,.path,.gate,.ed-body,.form,.foot{grid-template-columns:1fr}
+  .slogan p i{display:block;margin:10px auto;width:4px;height:4px}
+  .fs-row{grid-template-columns:1fr}
+  .hot{width:22px;height:22px;font-size:10px}
+  .tbl td:first-child{white-space:normal}
+}
+
+/* ---- frameless + bands ---- */
+.band{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(255,255,255,.03)}
+.grid{border:0;background:none;gap:48px 44px;border-radius:0;overflow:visible}
+.cell,.cell:hover{background:none;padding:0}
+.ico{border:0;background:none;width:auto;height:auto;margin-bottom:2px;place-items:start}
+.ico svg{width:24px;height:24px;stroke:var(--blue)}
+.chip{border:0;background:none;padding:0 6px;height:auto}
+.rail{gap:14px 22px}
+.fs-row{border:0;background:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.fs-row:last-child{border-bottom:0}
+.stats{border:0;background:none;gap:40px;border-radius:0;overflow:visible}
+.stat{background:none;padding:0}
+.arch-img{border:0}
+.arch-panel{border:0;background:none;padding:8px 4px}
+.step-view{border:0}
+.card{border:0;background:none;padding:0}
+.dep .card.rec{background:none}
+.zone,.quote{border:0}
+.mod{border:0;background:none;border-radius:0;padding:28px 0;border-top:1px solid var(--line)}
+.mods-list{gap:0}
+.nlist{border:0;background:none;gap:0;border-radius:0}
+.nlist .it{background:none;padding:28px 0;border-top:1px solid var(--line)}
+.cfg-detail{border:0;background:none;padding:8px 4px}
+.flow-mini .box{border:0;background:rgba(255,255,255,.04)}
+.tbl{border:0;border-radius:0}
+.shotc{border:0;background:none;border-radius:0}
+.shotc .ph{border:0;border-radius:12px}
+.shotc .tx{padding:16px 2px}
+.pdf{border:0}
+.pills{gap:4px 0}
+.pills span{border:0;padding:0;border-radius:0;color:var(--tx2)}
+.pills span+span::before{content:"·";margin:0 8px;color:var(--tx4)}
+.form.card{padding:0}
+
+section.g-l::before,section.g-r::before{content:"";position:absolute;top:50%;width:1500px;height:1000px;transform:translateY(-50%);pointer-events:none;filter:blur(30px);z-index:0}
+section.g-l::before{left:-520px;background:radial-gradient(closest-side,rgba(23,70,157,.34),rgba(47,147,208,.10) 55%,transparent)}
+section.g-r::before{right:-520px;background:radial-gradient(closest-side,rgba(19,100,157,.30),rgba(238,66,76,.07) 60%,transparent)}
+section.g-l>.wrap,section.g-r>.wrap{position:relative;z-index:1}
+
+.cell h3::before{content:"";display:block;width:20px;height:4px;border-radius:2px;background:var(--blue);margin-bottom:16px}
+.cell:has(.n) h3::before{display:none}
+
+.ln{display:inline-block}
+h3{text-wrap:balance}
+.lead,p.body{text-wrap:pretty}
+
+/* nav v2 */
+.nav li>button{display:inline-flex;align-items:center;gap:5px}
+.chev{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .2s}
+.nav li:hover .chev,.nav li:focus-within .chev{transform:rotate(180deg)}
+.dd a b{font-weight:550;color:var(--tx)}
+.dd.mega{display:grid;grid-template-columns:260px 1fr;gap:6px;min-width:640px;padding:10px}
+.dd .col{display:flex;flex-direction:column;gap:2px}
+.dd .col+.col{padding-left:10px;border-left:1px solid var(--line)}
+.dd .dh{font-size:11.5px;color:var(--tx4);padding:6px 12px 4px;letter-spacing:.02em}
+.dd a.prod{padding:12px}
+.dd a.prod b{font-size:15px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mgrid a b{font-size:13.5px}
+.mgrid a.full{grid-column:1/-1}
+@media (max-width:1020px){
+  .nav.open .dd.mega{display:block;min-width:0}
+  .nav.open .dd .col+.col{border-left:0;padding-left:0}
+}
+
+.final.next .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.final.next .lead{margin:0 auto;font-size:18px}
+.final.next .hero-ctas{margin-top:8px}
+
+.cfgt{table-layout:fixed;min-width:860px}
+.cfgt thead th{font-size:18px;font-weight:600;color:var(--tx);background:none;border-bottom:1px solid var(--line2);padding:18px 20px}
+.cfgt thead th:first-child{width:16%}
+.cfgt th[scope=row]{color:var(--tx3);font-weight:500;font-size:13.5px;white-space:normal}
+.cfgt td{color:var(--tx2)!important;font-size:16px;background:none!important}
+.cfgt td:first-child{width:auto}
+.cfgt .c{text-align:center}
+.cfgt th.sub{padding-left:32px;color:var(--tx2)}
+.cfgt tr.grp th{color:var(--tx);font-weight:600}
+.cfgt tr.grp td{font-size:12.5px}
+.cfgt th.all,.cfgt td.all{background:rgba(47,147,208,.07)}
+.cfgt .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(47,147,208,.6)}
+.cfgt .dash{display:inline-block;width:10px;height:1px;background:var(--tx4)}
+.cfgt tbody tr:hover{background:rgba(255,255,255,.02)}
+
+/* solid text, no gradient */
+h1.hero,h1.page,.slogan p b,.stat .num{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tx)}
+
+/* connect v2 */
+.mrail{margin:64px auto 0;display:grid;grid-template-columns:repeat(6,1fr) 1.15fr;max-width:1160px;text-align:left}
+.mrail .m{display:flex;flex-direction:column;gap:8px;padding:20px 16px 0 0;border-top:2px solid var(--blue);transition:border-color .2s}
+.mrail .m+.m{padding-left:16px}
+.mrail .m.g{border-top-color:var(--red);margin-left:20px;padding-left:20px;border-left:1px solid var(--line2)}
+.mrail .m b{font-size:20px;font-weight:600;color:var(--tx)}
+.mrail .m span{font-size:16px;color:var(--tx3);line-height:1.55;text-wrap:balance}
+.mrail .m:hover b{color:var(--blue)}
+.mrail .m.g:hover b{color:var(--red)}
+.slg{margin:96px auto 0;display:flex;justify-content:center;flex-wrap:wrap;column-gap:clamp(48px,6vw,96px);row-gap:28px}
+.slg div{display:flex;flex-direction:row;justify-content:center;align-items:baseline;gap:.3em;white-space:nowrap}
+.slg span,.slg b{font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.slg span{color:var(--tx)}
+.slg b{color:var(--tx)}
+@media (max-width:900px){
+  .mrail{grid-template-columns:1fr 1fr;gap:28px 0}
+  .mrail .m+.m{padding-left:0}
+  .mrail .m:nth-child(even){padding-left:16px}
+  .mrail .m.g{grid-column:1/-1;margin-left:0;padding-left:0;border-left:0}
+  .slg{flex-direction:column;align-items:center;gap:28px;margin-top:72px}
+}
+
+/* data flow */
+.flow3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:0;margin-top:8px}
+.flow3 .st{position:relative;padding:22px 28px 0 0;border-top:2px solid var(--line2)}
+.flow3 .st+.st{padding-left:28px}
+.flow3 .st.in{border-top-color:var(--blue)}
+.flow3 .st.mid{border-top:2px dashed rgba(47,147,208,.5)}
+.flow3 .st.out{border-top-color:var(--tx4)}
+.flow3 .st+.st::before{content:"";position:absolute;left:-7px;top:-7px;width:12px;height:12px;border-top:2px solid var(--tx3);border-right:2px solid var(--tx3);transform:rotate(45deg)}
+.flow3 .t{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:12px}
+.flow3 .st.in .t{color:var(--blue)}
+.flow3 p{font-size:17px;color:var(--tx2);line-height:1.75;text-wrap:pretty}
+.flow3 .it+.it{margin-top:18px}
+.flow3 .it b{display:block;font-size:17px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.flow3 .it p{color:var(--tx3);font-size:16px}
+@media (max-width:900px){
+  .flow3{grid-template-columns:1fr;gap:36px}
+  .flow3 .st+.st{padding-left:0}
+  .flow3 .st+.st::before{left:0;top:-30px;transform:rotate(135deg)}
+}
+
+.g5{grid-template-columns:repeat(5,1fr)}
+
+@media (max-width:1020px){.g5{grid-template-columns:repeat(3,1fr)}}
+
+/* 자료실 모바일: 표지 썸네일 + 설명 가로 배치 */
+@media (max-width:760px){
+  .res{gap:0}
+  .res .card{display:grid;grid-template-columns:140px 1fr;grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:10px;padding:46px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .res .card:last-child{border-bottom:0}
+  .res .card .pdf{grid-row:1/5;width:140px;margin:0;padding:14px;border:1px solid var(--line)}
+  .res .card .pdf img{height:11px}
+  .res .card .pdf b{font-size:14px}
+  .res .card h3{font-size:18px;margin:0}
+  .res .card .body{font-size:14px;margin:0}
+  .res .card .dl{margin-top:6px;padding:7px 14px;font-size:14px}
+}
+/* ---- 구성 페이지 모바일: 탭 + 카드 ---- */
+.cfgm{display:none}
+@media (max-width:760px){
+  .tbl-wrap:has(.cfgt){display:none}
+  .cfgm{display:block}
+  .cfgm-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 16px;padding:0 24px 4px}
+  .cfgm-tabs::-webkit-scrollbar{display:none}
+  .cfgm-t{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--tx3);background:none;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  .cfgm-t.on{color:#fff;border-color:var(--blue);background:rgba(47,147,208,.2)}
+  .cfgm-c{display:none;border:1px solid var(--line2);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.02)}
+  .cfgm-c.on{display:block;animation:pin .35s ease}
+  .cfgm-c h3{font-size:24px;margin-bottom:4px}
+  .cfgm-f{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+  .cfgm-f .k{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:8px;letter-spacing:.02em}
+  .cfgm-f p{font-size:15px;line-height:1.7;color:var(--tx2);margin:0}
+  .cfgm-ch{display:flex;flex-wrap:wrap;gap:6px}
+  .cfgm-ch span{font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--tx4)}
+  .cfgm-ch span.in{color:var(--tx);border-color:rgba(47,147,208,.6);background:rgba(47,147,208,.12)}
+}
+/* ---- 모듈 조합 → 구성 ---- */
+.cfgs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.cfgc{display:flex;flex-direction:column;gap:10px;padding:18px 18px 20px;border:1px solid var(--line2);border-radius:12px;background:rgba(8,9,10,.6);transition:border-color .2s,background .2s}
+.cfgc:hover{border-color:rgba(47,147,208,.6);background:rgba(47,147,208,.08)}
+.cfgc b{font-size:20px;color:var(--tx)}
+.cfgc span{font-size:13px;line-height:1.6;color:var(--tx3)}
+.cfgc.more{border-style:dashed}
+.cfgc.more b{font-size:16px;color:var(--tx2)}
+@media (max-width:1020px){.cfgs{grid-template-columns:repeat(2,1fr)}.cfgc.more{grid-column:1/-1}}
+.pframe{margin-top:8px;border:1px solid rgba(47,147,208,.45);border-radius:20px;padding:26px;background:linear-gradient(180deg,rgba(47,147,208,.10),rgba(47,147,208,.02))}
+.pframe .ph{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:0 2px 20px}
+.pframe .ph b{font-size:20px;color:var(--tx)}
+.pframe .ph span{font-size:14.5px;color:var(--tx2)}
+.pframe .cfgs{margin-top:0}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 18px}
+.pt{font:inherit;font-size:14px;font-weight:600;color:var(--tx3);background:none;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.pt:hover{color:var(--tx)}
+.pt.on{color:#fff;border-color:var(--blue);background:rgba(47,147,208,.2)}
+.mtiles{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px;padding:16px 14px 18px;border:1px solid var(--line2);border-radius:12px;background:rgba(8,9,10,.6);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s,box-shadow .4s}
+.mt b{font-size:15px;color:var(--tx)}
+.mt span{font-size:12.5px;line-height:1.5;color:var(--tx3)}
+.mt.pick{border-color:var(--blue);background:rgba(47,147,208,.16);box-shadow:0 10px 28px rgba(47,147,208,.22);transform:translateY(10px)}
+.mt.drop{opacity:.18;transform:scale(.94)}
+.pres{margin-top:26px;padding:20px 22px;border:1px dashed rgba(47,147,208,.45);border-radius:14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 20px;align-items:center;min-height:92px}
+.pres .pn{grid-row:1/3;font-size:28px;font-weight:700;color:var(--tx);white-space:nowrap}
+.pres .pu{font-size:13px;color:var(--blue);font-weight:600}
+.pres .pd{font-size:14.5px;color:var(--tx2)}
+.pres .pl{grid-row:1/3;grid-column:3;font-size:14px;color:var(--tx2);white-space:nowrap}
+.pres .pl:hover{color:var(--tx)}
+.pres.swap>*{animation:pin .45s ease}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.mtiles{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.mtiles{grid-template-columns:repeat(2,1fr)}.mt span{display:none}.pres{grid-template-columns:1fr}.pres .pn,.pres .pl{grid-row:auto;grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.mt,.pres.swap>*{transition:none;animation:none}}
+
+@media (max-width:680px){.g5{grid-template-columns:repeat(2,1fr)}}
+
+/* hero spacing */
+.hero-wrap>.lead{margin-top:36px}
+.hero-wrap>.hero-ctas{margin-top:48px}
+.hero-wrap>.hero-vis{margin-top:96px}
+@media (max-width:680px){
+  .hero-wrap>.lead{margin-top:24px}
+  .hero-wrap>.hero-ctas{margin-top:36px}
+  .hero-wrap>.hero-vis{margin-top:64px}
+  .hero-wrap{padding-bottom:96px}
+  .sec-head{gap:18px;margin-bottom:48px}
+}
+
+/* home vertical flow */
+.vflow{display:flex;flex-direction:column;align-self:center}
+.vflow .vs{position:relative;padding:0 0 32px 28px;border-left:2px solid var(--line2)}
+.vflow .vs:last-child{padding-bottom:0}
+.vflow .vs.in{border-left-color:var(--blue)}
+.vflow .vs.mid{border-left:2px dashed rgba(47,147,208,.5)}
+.vflow .vs.out{border-left-color:var(--tx4)}
+.vflow .vs::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--tx3)}
+.vflow .vs.in::before{border-color:var(--blue)}
+.vflow .t{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:6px}
+.vflow .vs.in .t{color:var(--blue)}
+.vflow p{font-size:17px;color:var(--tx2);line-height:1.7}
+
+/* hero: diagram as background */
+.hero-sec{position:relative;overflow:hidden}
+.hero-art{position:absolute;left:50%;top:225px;width:min(1080px,92vw);transform:translateX(-50%);opacity:.34;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent 92%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 55%,transparent 92%)}
+.hero-art img{display:block;width:100%;height:auto}
+.hero-sec::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 34% at 50% 40%,rgba(8,9,10,.72),transparent 80%),linear-gradient(180deg,transparent 70%,var(--bg))}
+.hero-sec .hero-wrap{z-index:2;justify-content:flex-start;padding:225px 0 440px}
+@media (max-width:680px){
+  .hero-art{top:200px;width:190vw;opacity:.3}
+  .hero-sec .hero-wrap{padding:110px 0 240px}
+}
+
+/* PC home: transparent header over hero */
+@media (min-width:1021px){
+  html.is-home main{margin-top:-65px}
+  html.is-home .hero-sec .hero-wrap{padding-top:290px}
+  html.is-home .hero-art{top:290px}
+  header.top.clear{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+}
+
+.foot2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot2 .fr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.foot2 .fr a{color:var(--tx2)}
+@media (max-width:680px){.foot2 .fr{align-items:flex-start}}
+
+/* language switch */
+.lang{display:inline-flex;align-items:center;gap:2px;margin-right:4px;font-size:13px}
+.lang a{padding:5px 7px;border-radius:7px;color:var(--tx3)}
+.lang a:hover{color:var(--tx)}
+.lang a.on{color:var(--tx);font-weight:600}
+
+/* hero parallax */
+.hero-art img{transform:translate3d(var(--mx,0px),calc(var(--py,0px) + var(--my,0px)),0) scale(var(--sc,1));transform-origin:50% 50%;will-change:transform}
+.hero-sec .hero-wrap{transform:translate3d(0,var(--ty,0px),0);opacity:var(--to,1);will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.hero-art img,.hero-sec .hero-wrap{transform:none!important;opacity:1!important}}
+
+/* mobile header */
+.nav li.mlang{display:none}
+@media (max-width:1020px){
+  .nav{gap:12px}
+  .nav .cta{gap:8px}
+  .nav .cta .lang{display:none}
+  .nav.open li.mlang{display:flex;gap:4px;padding-top:10px;margin-top:6px;border-top:1px solid var(--line)}
+  .nav.open li.mlang a{padding:8px 10px;border-radius:8px;color:var(--tx3)}
+  .nav.open li.mlang a.on{color:var(--tx);background:var(--panel2)}
+}
+@media (max-width:480px){
+  .nav .logo img{height:18px}
+  .nav .cta .btn-p{height:34px;padding:0 14px;font-size:14px}
+}
+
+/* mobile menu scroll */
+@media (max-width:1020px){
+  .nav.open ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:28px}
+  html.menu-open{overflow:hidden}
+}
+
+/* menu bar font */
+header.top{font-family:"Google Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav" id="nav">
+    <a class="logo" href="#/" aria-label="Clumit Security 홈"><img src="assets/clumit-logo-dark.svg" alt="Clumit Security"></a>
+    <ul>
+      <li><button data-r="platform" onclick="location.hash='#/platform'">Platform<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+        <div class="dd mega">
+          <div class="col">
+            <div class="dh">제품</div>
+            <a href="#/platform" class="prod"><b>Clumit Security Platform</b><span>수집부터 AI 에이전트 통제까지, 하나의 플랫폼</span></a>
+            <a href="#/guard" class="prod"><b>Clumit Guard</b><span>AI 에이전트 행동 감시·제어, 단독 도입도 가능</span></a>
+          </div>
+          <div class="col">
+            <div class="dh">플랫폼 모듈</div>
+            <div class="mgrid"><a href="#/platform/m-sensor"><b>Clumit Sensor</b><span>네트워크·클라우드 센서</span></a><a href="#/platform/m-endpoint"><b>Clumit Endpoint</b><span>단말·서버 수집 및 대응</span></a><a href="#/platform/m-asset"><b>Clumit Asset</b><span>장치·계정 식별 및 추적</span></a><a href="#/platform/m-defense"><b>Clumit Defense</b><span>위협 탐지·선별·대응</span></a><a href="#/platform/m-investigation"><b>Clumit Investigation</b><span>위협 조사 AI 에이전트</span></a><a href="#/platform/m-insight"><b>Clumit Insight</b><span>LLM 기반 분석 보고</span></a><a href="#/guard" class="full"><b>Clumit Guard</b><span>AI 에이전트 행동 감시 및 제어</span></a></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="#/tech" data-r="tech">Technology</a></li>
+      <li><button data-r="deploy" onclick="location.hash='#/editions'">Deployment<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+        <div class="dd">
+          <a href="#/editions">구성 방법<span>플랫폼 전체 또는 XDR · NDR · EDR · SIEM · AI 에이전트 통제 등</span></a>
+          <a href="#/deploy">도입 방식<span>On-premises · SaaS · Hybrid</span></a>
+          <a href="#/compare">비교<span>시그니처·룰 기반 탐지, 퍼블릭 클라우드 전용 SaaS와 비교</span></a>
+        </div>
+      </li>
+      <li><a href="#/resources" data-r="resources">Resources</a></li>
+      <li><a href="#/contact" data-r="contact">Contact</a></li>
+      <li class="mlang"><a class="on">KO</a><a href="en.html" onclick="this.href='en.html'+location.hash">EN</a></li>
+    </ul>
+    <div class="cta">
+      <span class="lang"><a class="on">KO</a><a href="en.html" onclick="this.href='en.html'+location.hash">EN</a></span>
+      <a class="btn btn-g" href="#/login">로그인</a>
+      <a class="btn btn-p" href="#/demo">제품 둘러보기</a>
+      <button class="burger" aria-label="메뉴" onclick="document.documentElement.classList.toggle('menu-open',document.getElementById('nav').classList.toggle('open'))"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot foot2">
+    <div>
+      <img src="assets/clumit-logo-dark.svg" alt="Clumit Security">
+      <p>Clumit Security Platform · Full-stack AI Security Platform</p>
+    </div>
+    <div class="fr">
+      <a href="#/contact">문의하기 →</a>
+      <p>© 2026 Clumit Security</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = s => `<span class="draft">${s||'초안'}</span>`;
+const TODO = s => `<span class="draft todo">${s||'작성 필요'}</span>`;
+const IC = {
+  flow:'<path d="M4 12h4l3-7 4 14 3-7h2"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  rule:'<path d="M4 6h16M4 12h10M4 18h6"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>'
+};
+const ico = k => `<div class="ico"><svg viewBox="0 0 24 24">${IC[k]}</svg></div>`;
+
+/* ---------- shared data ---------- */
+const FLOW = [
+  ['찾습니다','시그니처에 없는 신·변종 위협이 낯선 통신을 시작합니다. 정상 패턴과 달라 탐지됩니다.',['Sensor','Defense']],
+  ['식별합니다','어느 PC에 어느 계정이 로그온했는지 밝혀, 같은 계정이 들른 다른 장치까지 묶습니다.',['Asset']],
+  ['추립니다','하루 수만 건의 탐지 가운데 이 위협을 위협 스토리로 묶어 먼저 볼 것으로 올립니다.',['Defense']],
+  ['조사합니다','에이전트가 원천 기록과 단말 기록을 확인해 진짜 위협으로 판단하고 근거를 남깁니다.',['Investigation']],
+  ['설명합니다','위험도 높음으로 판정하고, MITRE 매핑과 대응 제안을 담은 보고서를 씁니다.',['Insight']],
+  ['막습니다','정책에 맞아 그 PC를 자동으로 격리합니다. 피해로 번지기 전에 확산을 끊습니다.',['Defense','Endpoint']]
+];
+const MODS = {
+  sensor:['Clumit Sensor','네트워크·클라우드 센서','네트워크 트래픽과 클라우드 활동 로그를 수집합니다. HTTP, TLS, DNS, 연결 기록 등 분석용 데이터를 확보하고, 원천 데이터를 하나의 저장소에 보관해 조건별로 조회합니다.',79,22],
+  endpoint:['Clumit Endpoint','단말·서버 수집 및 대응','실행·접속 기록, 설치 프로그램, 열린 포트, 로컬 계정 상태를 수집합니다. 격리, 프로세스 종료, 파일 격리, 실행 전 차단을 정책에 따라 단말에서 하고, 서명된 명령만 받습니다. 기존 보안 제품이 있는 단말은 그 제품의 경보도 함께 모으고, 쓰던 배포 도구로 설치하며 VDI도 지원합니다.',65,11],
+  asset:['Clumit Asset','장치·계정 식별 및 추적','IP가 바뀌어도 그 시각의 장치와 계정을 네트워크 트래픽만으로 찾아냅니다. 자산 목록을 자동으로 만들고 종류·OS·역할(DC·DNS·웹·DB 등)을 분류하며, 새 장치·서비스, 역할 변화, 계정의 새 장치 접속을 알립니다. ARP와 DHCP의 불일치, 허가되지 않은 DHCP 서버도 탐지합니다.',57,40],
+  defense:['Clumit Defense','위협 탐지·선별·대응','AI 탐지 모델이 신·변종과 알려진 위협을 찾고, 연관된 탐지를 위협 스토리로 묶어 여러 모델이 확인한 위협을 먼저 보여 줍니다. 정책에 맞으면 방화벽·단말 연동으로 자동 차단·격리하고, 그 밖은 담당자 승인 후 실행하며, 반복되는 대응은 플레이북으로 처리합니다.',30,66],
+  investigation:['Clumit Investigation','위협 조사 AI 에이전트','탐지가 나오면 요청 없이 조사를 시작해 진짜 위협인지 오탐인지 가립니다. 탐지되지 않은 원천 데이터까지 확인하고 관련 장치로 조사를 넓힙니다. SLM으로 추론하고, 모든 판단에 근거를 붙이며, 확인하지 못한 범위는 「이상 없음」이 아니라 그대로 표시합니다.',75,64],
+  insight:['Clumit Insight','LLM 기반 분석 보고','무슨 일이 있었는지, 얼마나 위험한지, 무엇을 해야 하는지 차례로 씁니다. MITRE ATT&CK 매핑과 근거 지표로 위험도를 판정하고, 일·주·월 보고서를 자동으로 만듭니다. 경영진 요약에서 위협 스토리, 원천 이벤트까지 한 흐름으로 확인하며, 자체 모델·소버린 모델·해외 프론티어 모델 중 고객이 고른 LLM을 씁니다.',45,80],
+  guard:['Clumit Guard','AI 에이전트 행동 감시 및 제어','LLM과 AI 에이전트의 정책 이탈 행동을 찾아내고, AI에 전달되는 내용에서 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다. <a href="#/guard" style="color:var(--blue)">Clumit Guard 페이지 →</a>',26,15]
+};
+const MOD_ORDER=['sensor','endpoint','asset','defense','investigation','insight','guard'];
+
+function archBlock(){
+  const hots = MOD_ORDER.map((k,i)=>`<button class="hot" data-m="${k}" style="left:${MODS[k][3]}%;top:${MODS[k][4]}%" aria-label="${MODS[k][0]}">${i+1}</button>`).join('');
+  const list = MOD_ORDER.map(k=>`<button data-m="${k}">${MODS[k][0].replace('Clumit ','')}</button>`).join('');
+  return `<div class="arch">
+    <div class="arch-img"><div class="in"><img src="assets/구성도_반전.svg" alt="Clumit Security Platform 구성도" width="691" height="488" style="height:auto">${hots}</div></div>
+    <div class="arch-panel" id="archPanel"><div class="name"></div><h3></h3><p></p><div class="arch-list">${list}</div></div>
+  </div>`;
+}
+function bindArch(){
+  const set=k=>{
+    const m=MODS[k],p=document.getElementById('archPanel'); if(!p)return;
+    p.querySelector('.name').textContent=m[0];
+    p.querySelector('h3').textContent=m[1];
+    p.querySelector('p').innerHTML=m[2];
+    document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+  };
+  clearInterval(bindArch.t);clearTimeout(bindArch.w);
+  const root=document.querySelector('.arch'); if(!root)return;
+  let cur=0;
+  const go=i=>{cur=(i+MOD_ORDER.length)%MOD_ORDER.length;set(MOD_ORDER[cur])};
+  const start=()=>{clearInterval(bindArch.t);clearTimeout(bindArch.w);bindArch.t=setInterval(()=>{if(!document.hidden)go(cur+1)},3000)};
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{go(MOD_ORDER.indexOf(b.dataset.m));clearInterval(bindArch.t);clearTimeout(bindArch.w);bindArch.w=setTimeout(()=>{go(cur+1);start()},10000)});
+  go(0); start();
+}
+
+function stepper(id){
+  const list=FLOW.map((f,i)=>`<button data-s="${i}"><b>${i+1}</b>${f[0]}</button>`).join('');
+  return `<div class="steps" id="${id}">
+    <div class="step-list">${list}</div>
+    <div class="step-view">
+      <div class="bar"><i></i></div>
+      <div class="lbl"></div><h3></h3><p></p>
+      <div class="mods"></div>
+      <div class="step-nav"><button class="btn btn-g" data-go="-1">← 이전</button><button class="btn btn-p" data-go="1">다음 →</button></div>
+    </div></div>`;
+}
+function bindStepper(id){
+  const root=document.getElementById(id); if(!root)return; let cur=0;
+  const set=i=>{cur=(i+FLOW.length)%FLOW.length;const f=FLOW[cur],v=root.querySelector('.step-view');
+    v.querySelector('.lbl').textContent=`STEP ${cur+1} / ${FLOW.length}`;
+    v.querySelector('h3').textContent=f[0];
+    v.querySelector('p').textContent=f[1];
+    v.querySelector('.mods').innerHTML=f[2].map(m=>`<span class="chip"><i></i>${m}</span>`).join('');
+    v.querySelector('.bar i').style.width=((cur+1)/FLOW.length*100)+'%';
+    root.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===cur));
+  };
+  root.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>set(cur+ +b.dataset.go));
+  set(0);
+}
+
+const LN=(...p)=>p.map(x=>`<span class="ln">${x}</span>`).join(' ');
+const nextStep = (kind) => {
+  const C={
+    platform:{h:LN('귀사 환경에서','직접 확인하세요'),p:'환경 구성부터 결과 분석까지 지원, 상세한 분석 보고서 제공',b:`<a class="btn btn-p btn-lg" href="#/demo">제품 둘러보기</a><a class="btn btn-g btn-lg" href="#/contact?t=poc">PoC 신청</a>`},
+    poc:{h:LN('귀사 환경에서','직접 확인하세요'),p:'환경 구성부터 결과 분석까지 지원, 상세한 분석 보고서 제공',b:`<a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a>`},
+    tech:{h:'기술 미팅',p:'CISO·보안실 대상 아키텍처 심화 세션 (2시간)<br><span class="muted">기술 미팅은 NDA 후 구체적인 기술 디테일을 공유하며, 보안 검증 결과와 인증 자료, 맞춤형 솔루션 설계를 제공합니다.</span>',b:`<a class="btn btn-p btn-lg" href="#/contact?t=tech">기술 미팅 신청</a><a class="btn btn-g btn-lg" href="#/resources">백서 · AI for Anomaly Detection</a>`}
+  }[kind];
+  return `<section class="final next"><div class="wrap"><h2 class="sec">${C.h}</h2><p class="lead">${C.p}</p><div class="hero-ctas">${C.b}</div></div></section>`;
+};
+
+const closing = (h=`<span class="ln">귀사 환경에서</span> <span class="ln">직접 확인하세요</span>`) => `
+<section class="final divider"><div class="wrap">
+  <div class="sec-head rv" style="align-items:center"><h2 class="sec">${h}</h2></div>
+  <div class="grid g3 rv">
+    <div class="cell"><h3>PoC</h3><p class="body">환경 구성부터 결과 분석까지 지원, 상세한 분석 보고서 제공</p><a class="more" href="#/contact?t=poc">PoC 신청 →</a></div>
+    <div class="cell"><h3>기술 미팅</h3><p class="body">CISO·보안실 대상 아키텍처 심화 세션 (2시간)</p><a class="more" href="#/contact?t=tech">기술 미팅 신청 →</a></div>
+    <div class="cell"><h3>임원 브리핑</h3><p class="body">C-level 대상 전략적 가치 브리핑 (1시간)</p><a class="more" href="#/contact?t=exec">임원 브리핑 신청 →</a></div>
+  </div>
+</div></section>`;
+
+const phero = (eb,h,lead,ctas='') => `<div class="phero"><div class="phero-bg"></div><div class="wrap">
+  <h1 class="page">${h}</h1>${lead?`<p class="lead">${lead}</p>`:''}${ctas}</div></div>`;
+
+/* ---------- pages ---------- */
+const P = {};
+
+P.home = () => `
+<section class="hero-sec" style="padding:0"><div class="hero-bg"></div><div class="hero-art" aria-hidden="true"><img src="assets/hero-art.svg" alt="" width="622" height="461"></div><div class="wrap hero-wrap">
+  
+  <h1 class="hero"><span class="ln"><span class="ln">풀스택 보안</span> <span class="ln">플랫폼으로</span></span><br><span class="ln"><span class="ln">빈틈없이</span> <span class="ln">안전하게</span></span></h1>
+  <p class="lead">네트워크·단말·클라우드에 흩어진 탐지를 하나의 위협 흐름으로 잇습니다. 탐지가 나오면 요청을 기다리지 않고 조사를 시작하고, 조사한 근거로 보고하며 정책에 따라 대응합니다. 조직이 쓰는 AI 에이전트로부터도 자산을 지킵니다.</p>
+  <div class="hero-ctas"><a class="btn btn-p btn-lg" href="#/demo">제품 둘러보기</a><a class="btn btn-g btn-lg" href="#/contact?t=poc">PoC 신청</a></div>
+</div></section>
+
+<section class="band g-r"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln"><span class="ln">미국 특허를 획득한</span> <span class="ln">비지도학습 원천기술</span></span></h2><p class="lead">클러스터링 엔진을 미국과 한국 연구진이 직접 연구하고 만들었습니다.</p></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">위협 인텔리전스 규모</div> <div class="stats rv">
+    <div class="stat"><div class="num">15개</div><div class="cap">위협 인텔리전스 피드 (10개 제공처)</div></div>
+    <div class="stat"><div class="num">1,000만+</div><div class="cap">침해 지표(IOC)</div></div>
+    <div class="stat"><div class="num">약 70만</div><div class="cap">취약점 카탈로그 (NVD·KEV·EPSS)</div></div>
+  </div>
+</div></section>
+
+<section class="g-l"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">공격은 AI로 빨라지는데,</span> <span class="ln"><span class="ln">보안은 아직</span> <span class="ln">사람의 속도로 움직입니다</span></span></h2></div>
+  <div class="grid g4 rv">
+    <div class="cell"><h3>룰은 이미 본 공격만 압니다</h3><p class="body">시그니처와 룰은 등록된 패턴에 반응합니다. AI로 매번 모양을 바꾸는 공격이나 정상 통신으로 꾸민 공격은 경보 없이 지나가기 쉽습니다.</p></div>
+    <div class="cell"><h3>공격은 여러 환경을 오갑니다</h3><p class="body">네트워크에서 시작된 활동이 단말과 클라우드로 이어집니다. 한 곳만 봐서는 흐름이 보이지 않습니다.</p></div>
+    <div class="cell"><h3>경보 확인과 보고는 사람 몫입니다</h3><p class="body">여러 시스템의 기록을 대조하고 보고서를 쓰는 사이, 공격은 다음 단계로 넘어갑니다.</p></div>
+    <div class="cell"><h3>업무에 쓰는 AI도 위협이 됩니다</h3><p class="body">AI에 민감정보가 전달되거나 프롬프트 인젝션 공격을 받을 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="connect band"><div class="wrap">
+  <h2 class="sec rv"><span class="ln">Clumit Security Platform은</span> <span class="ln">모든 보안 과제의 솔루션을</span> <span class="ln">하나의 플랫폼으로 연결합니다</span></h2>
+  <div class="mrail rv">${MOD_ORDER.map(k=>`<a class="m ${k==='guard'?'g':''}" href="${k==='guard'?'#/guard':'#/platform/m-'+k}"><b>${MODS[k][0].replace('Clumit ','')}</b><span>${MODS[k][1]}</span></a>`).join('')}</div>
+  <div class="slg"><div><span>보안은</span><b>더 강하게</b></div><div><span>업무는</span><b>더 가볍게</b></div><div><span>AI는</span><b>더 안전하게</b></div></div>
+</div></section>
+
+<section class="g-r"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">보호 범위도,</span> <span class="ln">AI가 수행하는 기능도</span> <span class="ln">모두 풀스택입니다</span></h2></div>
+  <div class="fs-rows rv">
+    <div class="fs-row"><div class="k">보호 범위</div><div class="v"><span>네트워크</span><em>·</em><span>클라우드</span><em>·</em><span>단말</span></div></div>
+    <div class="fs-row"><div class="k">기능</div><div class="v"><span>수집</span><em>·</em><span>탐지</span><em>·</em><span>식별</span><em>·</em><span>선별</span><em>·</em><span>조사</span><em>·</em><span>보고</span><em>·</em><span>대응</span><em>·</em><span>AI 에이전트 통제</span></div></div>
+  </div>
+  <div class="rv">${archBlock()}</div>
+</div></section>
+
+<section class="band g-l"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln"><span class="ln">처음 보는 공격부터</span> <span class="ln">AI 에이전트까지,</span></span> <span class="ln">Clumit이 맡습니다</span></h2></div> <div class="grid g3 rv"> <div class="cell"><h3>처음 보는 공격까지 찾습니다</h3><p class="body">룰 없이 찾고, 여러 탐지 모델이 함께 확인한 위협을 먼저 보여 줍니다.</p><a class="more" href="#/tech">기술 →</a></div> <div class="cell"><h3>누가 했는지 밝힙니다</h3><p class="body">IP가 바뀌어도 장치와 계정까지 식별해 위협의 주체를 찾습니다.</p><a class="more" href="#/platform">플랫폼 →</a></div>
+    <div class="cell"><h3>흩어진 신호를 이어 위협의 흐름을 봅니다</h3><p class="body">네트워크의 의심 활동을 단말 내부 기록, 클라우드 활동과 함께 살펴 위협의 흐름을 파악합니다.</p><a class="more" href="#/platform">플랫폼 →</a></div>
+    <div class="cell"><h3>당신이 조사할 일을, Clumit이 스스로 조사합니다</h3><p class="body">탐지가 나오면 조사 에이전트가 요청을 기다리지 않고 조사를 시작해, 진짜 위협인지 오탐인지 가립니다.</p><a class="more" href="#/tech">기술 →</a></div>
+    <div class="cell"><h3>조사한 근거로 보고하고, 정책에 따라 대응합니다</h3><p class="body">정해 둔 정책에 맞으면 즉시 대응하고, 그 밖의 조치는 승인 후 실행하며, 결과를 기록합니다.</p><a class="more" href="#/platform">플랫폼 →</a></div>
+    <div class="cell"><h3>AI 에이전트로부터 기업 자산을 지킵니다</h3><p class="body">AI 에이전트의 정책 이탈 행동을 찾아내고, 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다.</p><a class="more" href="#/guard">Clumit Guard →</a></div>
+  </div>
+</div></section>
+
+<section class="g-r"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">보안의 모든 영역을</span> <span class="ln">하나의 플랫폼에서</span></h2><p class="lead">모든 모듈을 갖춘 하나의 플랫폼입니다. 전체를 쓰거나, XDR · NDR · EDR · SIEM · AI 에이전트 통제 등으로 활용합니다.</p></div>
+  <div class="pframe rv" data-auto="1"><div class="ph"><b>Clumit Security Platform</b></div><div class="ptabs" role="tablist"><button type="button" class="pt" data-k="all" data-use="sensor endpoint asset defense investigation insight guard" data-href="#/platform" data-d="수집부터 AI 에이전트 통제까지, 모든 모듈을 함께 씁니다.">플랫폼 전체</button><button type="button" class="pt" data-k="xdr" data-use="sensor endpoint asset defense investigation insight" data-href="#/editions/xdr" data-d="네트워크, 단말, 클라우드를 연결합니다.">XDR</button><button type="button" class="pt" data-k="ndr" data-use="sensor asset defense investigation insight" data-href="#/editions/ndr" data-d="네트워크 트래픽에서 위협을 찾아 조사합니다.">NDR</button><button type="button" class="pt" data-k="edr" data-use="endpoint asset defense investigation insight" data-href="#/editions/edr" data-d="단말 안의 기록까지 보고 그 자리에서 대응합니다.">EDR</button><button type="button" class="pt" data-k="siem" data-use="" data-href="#/editions/siem" data-d="&lt;span class=&quot;draft todo&quot;&gt;작성 필요&lt;/span&gt;">SIEM</button><button type="button" class="pt" data-k="aiu" data-use="guard" data-href="#/guard" data-d="기업이 쓰는 AI 에이전트의 행동을 감시하고, 민감정보 유출과 프롬프트 인젝션을 막습니다.">AI 에이전트 통제</button><button type="button" class="pt" data-k="mix" data-use="" data-href="#/editions" data-d="이 밖에도 필요한 구성으로 활용할 수 있습니다.">+ 그 밖의 구성</button></div><div class="mtiles"><div class="mt" data-m="sensor"><b>Sensor</b><span>네트워크·클라우드 센서</span></div><div class="mt" data-m="endpoint"><b>Endpoint</b><span>단말·서버 수집 및 대응</span></div><div class="mt" data-m="asset"><b>Asset</b><span>장치·계정 식별 및 추적</span></div><div class="mt" data-m="defense"><b>Defense</b><span>위협 탐지·선별·대응</span></div><div class="mt" data-m="investigation"><b>Investigation</b><span>위협 조사 AI 에이전트</span></div><div class="mt" data-m="insight"><b>Insight</b><span>LLM 기반 분석 보고</span></div><div class="mt" data-m="guard"><b>Guard</b><span>AI 에이전트 행동 감시 및 제어</span></div></div><div class="pres"><div class="pn"></div><div class="pu"></div><div class="pd"></div><a class="pl" href="#/platform">자세히 보기 →</a></div></div>
+  <div class="rv" style="margin-top:32px"><a class="btn btn-g btn-lg" href="#/editions">구성 방법 보기 →</a></div>
+</div></section>
+
+<section class="band g-l"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">신·변종 위협 하나,</span> <span class="ln">찾아서 막기까지</span></h2><p class="lead">사내 PC 한 대에서 시작된 위협을 Clumit Security Platform이 처리하는 순서입니다. 이해를 돕기 위한 예시입니다.</p></div>
+  <div class="rv">${stepper('homeSteps')}</div>
+  <div style="margin-top:24px" class="rv"><a class="btn btn-p btn-lg" href="#/demo">제품 둘러보기</a></div>
+</div></section>
+
+
+
+<section class="g-r"><div class="wrap split"> <div class="rv" style="display:flex;flex-direction:column;gap:20px;align-items:flex-start"> <h2 class="sec"><span class="ln">한국 환경 그대로,</span> <span class="ln">사용자가 통제합니다</span></h2>
+    <p class="lead">일반 기업은 SaaS로 간편하게, 금융·망분리 기관은 Hybrid나 설치형으로 같은 기능을 씁니다. 영역 사이를 오가는 데이터는 고객이 통제합니다.</p>
+    <a class="btn btn-g btn-lg" href="#/deploy">도입 안내 보기</a>
+  </div>
+  <div class="vflow rv">
+    <div class="vs in"><div class="t">고객 영역 · 탐지·조사</div><p>원천 기록을 저장하고 탐지·조사합니다.</p></div>
+    <div class="vs mid"><div class="t">보낼 때</div><p>가명 처리 · 전송 통제 · 기록과 검증</p></div>
+    <div class="vs out"><div class="t">보고 영역</div><p>가명 처리된 탐지·위협 스토리만 받습니다.</p></div>
+  </div>
+</div></section>
+
+
+${closing()}`;
+
+P.platform = () => phero('플랫폼','<span class="ln"><span class="ln">수집부터</span> <span class="ln">AI 에이전트 통제까지,</span></span><br><span class="ln"><span class="ln">하나의 플랫폼</span></span>','네트워크, 클라우드, 단말의 데이터를 한곳에 모읍니다. 스스로 배우는 AI가 위협을 찾고, AI 에이전트가 직접 조사하고, 보고와 대응까지 한 흐름으로 이어 갑니다. 조직이 쓰는 LLM과 AI 에이전트로부터도 자산을 지킵니다.') + `
+<section class="tight"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">찾고, 조사하고,</span> <span class="ln">설명하고, 막습니다</span></h2></div>
+  <div class="grid g3 rv">${FLOW.map((f,i)=>`<div class="cell"><span class="n mono">0${i+1}</span><h3>${f[0]}</h3><p class="body">${f[1]}</p><div class="pills" style="margin-top:auto;padding-top:8px">${f[2].map(m=>`<span>${m}</span>`).join('')}</div></div>`).join('')}</div>
+</div></section>
+<section class="divider" id="modules"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec">구성 요소</h2></div>
+  <div class="rv">${archBlock()}</div>
+  <div class="mods-list rv" style="margin-top:40px">
+    ${MOD_ORDER.map(k=>k==='guard'
+      ?`<a class="mod link" href="#/guard"><div><div class="nm">${MODS[k][0]}</div><h3>${MODS[k][1]}</h3></div><p>Clumit Guard 페이지 →</p></a>`
+      :`<div class="mod" id="m-${k}"><div><div class="nm">${MODS[k][0]}</div><h3>${MODS[k][1]}</h3></div><p>${MODS[k][2]}</p></div>`).join('')}
+  </div>
+</div></section>
+${nextStep('platform')}`;
+
+const ED = [
+  ['xdr','XDR',`네트워크, 단말, 클라우드를 잇는 XDR`,
+   '공격은 여러 환경을 오갑니다. 네트워크에서 시작된 활동이 단말과 클라우드로 이어지는데, 한 곳만 봐서는 흐름이 보이지 않습니다.',
+   ['Sensor','Endpoint','클라우드','데이터 저장소','Asset','Defense','Investigation','Insight'],'',
+   '네트워크의 의심 활동을 단말 내부 기록, 클라우드 활동과 함께 살펴 위협의 흐름을 파악합니다. 장치와 계정 중심으로 원천 신호를 연결합니다.',
+   'Clumit Guard를 더하면 AI 에이전트로부터 기업 자산까지 보호합니다.',['sensor','endpoint','asset','defense','investigation','insight']],
+  ['ndr','NDR',`NDR${D('내용 확인 필요')}`,'룰은 이미 본 공격만 압니다.',
+   ['Sensor','Asset','Defense','Investigation','Insight'],' (추정)',
+   '비지도학습 클러스터링으로 고객 네트워크의 평소 모습을 스스로 배우고, 새 데이터를 계속 반영합니다. 처음 보는 공격도, 정상으로 꾸민 공격도 드러납니다.',
+   'Clumit Endpoint와 클라우드를 더하면 XDR이 됩니다.',['sensor','asset','defense','investigation','insight']],
+  ['edr','EDR',`EDR${D('내용 확인 필요')}`,'위협이 단말 안에서 무엇을 했는지 알아야 합니다.',
+   ['Endpoint','Asset','Defense','Investigation','Insight'],' (추정)',
+   '단말의 실행·접속 기록과 상태를 수집하고, 격리·프로세스 종료·파일 격리·실행 전 차단을 정책에 따라 단말에서 실행합니다.',
+   'Clumit Sensor를 더하면 네트워크까지 이어집니다.',['endpoint','asset','defense','investigation','insight']],
+  ['siem','SIEM',`SIEM${TODO()}`,null,null,'',null,null,[]],
+  ['aiu','AI 에이전트 통제',`AI 에이전트 통제${D('내용 확인 필요')}`,'업무에 LLM과 AI 에이전트를 많이 쓸수록 민감정보 유출과 프롬프트 인젝션 위험이 커집니다.',
+   ['Guard'],'',
+   'AI 에이전트의 정책 이탈 행동을 찾아내고, 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다.',
+   `플랫폼의 다른 모듈과 함께 쓰면 AI 에이전트 활동도 같은 위협 흐름에서 봅니다.${D()}`,['guard']]
+];
+P.editions = () => {
+  const ROWS=['Sensor','Endpoint','클라우드','데이터 저장소','Asset','Defense','Investigation','Insight','Guard'];
+  const ALL=['all','플랫폼 전체','','여러 보안 제품을 따로 운영하지 않고, 수집부터 AI 에이전트 통제까지 한 플랫폼에서 다룹니다.',ROWS,'','모든 모듈을 함께 써서 네트워크·단말·클라우드의 탐지를 하나의 위협 흐름으로 잇고, 조사·보고·대응과 AI 에이전트 통제까지 이어서 처리합니다.','—'];
+  const COLS=[ALL,...ED];
+  const mob=`<div class="cfgm"><div class="cfgm-tabs" role="tablist">${COLS.map((e,n)=>`<button type="button" class="cfgm-t${n?'':' on'}" data-k="${e[0]}">${e[1]}</button>`).join('')}</div>`+COLS.map((e,n)=>`<div class="cfgm-c${n?'':' on'}" data-k="${e[0]}"><h3>${e[1]}</h3><div class="cfgm-f"><div class="k">풀어 주는 문제</div><p>${e[3]??TODO()}</p></div><div class="cfgm-f"><div class="k">포함 모듈</div>${e[4]?`<div class="cfgm-ch">${ROWS.map(r=>`<span class="${e[4].includes(r)?'in':''}">${r}</span>`).join('')}</div>`:`<p>${TODO()}</p>`}</div><div class="cfgm-f"><div class="k">작동 방식</div><p>${e[6]??TODO()}</p></div></div>`).join('')+`</div>`;
+  const head=COLS.map(e=>`<th class="c${e[0]==='all'?' all':''}">${e[1]}${e[0]==='xdr'||e[0]==='all'?'':e[0]==='siem'?TODO():D('내용 확인 필요')}</th>`).join('');
+  const txt=(i,label)=>`<tr><th scope="row">${label}</th>${COLS.map(e=>`<td${e[0]==='all'?' class="all"':''}>${e[i]??TODO()}</td>`).join('')}</tr>`;
+  const mark=r=>`<tr><th scope="row" class="sub">${r}</th>${COLS.map(e=>`<td class="c${e[0]==='all'?' all':''}">${e[4]?(e[4].includes(r)?'<i class="dot"></i>':'<i class="dash"></i>'):''}</td>`).join('')}</tr>`;
+  return phero('플랫폼 · 구성 방법',`<span class="ln">모든 모듈을 갖춘</span> <span class="ln">하나의 플랫폼</span>`,`플랫폼 전체를 그대로 쓰고, 필요에 따라 XDR, NDR, EDR, SIEM, AI 에이전트 통제 등으로 활용할 수 있습니다.`) + `
+<section class="tight" style="padding-top:0"><div class="wrap">
+  <div class="tbl-wrap"><table class="tbl cfgt">
+    <thead><tr><th></th>${head}</tr></thead>
+    <tbody>
+      ${txt(3,'풀어 주는 문제')}
+      <tr class="grp"><th scope="row">포함 요소</th><td colspan="6" class="muted">NDR·EDR은 추정 구성입니다</td></tr>
+      ${ROWS.map(mark).join('')}
+      ${txt(6,'작동 방식')}
+    </tbody>
+  </table></div>
+  ${mob}
+  <p class="note" style="margin-top:28px">AI 보안은 Clumit Guard로 더합니다. <a href="#/guard" style="color:var(--tx)">Clumit Guard →</a></p>
+</div></section>${nextStep('poc')}`;
+};
+function bindCfg(sel){
+  const tabs=document.getElementById('cfgTabs'); if(!tabs)return;
+  const set=k=>{
+    const e=ED.find(x=>x[0]===k)||ED[0];
+    tabs.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===e[0]));
+    document.querySelectorAll('[data-h]').forEach(h=>{const on=e[8].includes(h.dataset.h);h.classList.toggle('lit',on);h.classList.toggle('dim',!on)});
+    document.getElementById('cfgDetail').innerHTML=`
+      <div class="tag">${e[1]}</div><p class="muted">${e[2]}</p>
+      <div class="f"><div class="k">포함 요소${e[5]}</div>${e[4]?`<div class="pills">${e[4].map(x=>`<span>${x}</span>`).join('')}</div>`:`<p>${TODO()}</p>`}</div>
+      <div class="f"><div class="k">풀어 주는 문제</div><p>${e[3]??TODO()}</p></div>
+      <div class="f"><div class="k">작동 방식</div><p>${e[6]??TODO()}</p></div>
+      <div class="f"><div class="k">넓히기</div><p>${e[7]??TODO()}</p></div>`;
+    history.replaceState(null,'','#/editions/'+e[0]);
+  };
+  tabs.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>set(b.dataset.c));
+  set(sel||'xdr');
+}
+
+P.guard = () => phero('Clumit Guard','<span class="ln"><span class="ln">AI 에이전트로부터</span> <span class="ln">기업 자산을 지킵니다</span></span>','업무에 LLM과 AI 에이전트를 많이 쓸수록 민감정보 유출과 프롬프트 인젝션 위험도 커집니다. Clumit Guard는 AI 에이전트의 행동을 감시하고 정책에 따라 제어합니다.',`<div><a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a></div>`) + `
+<section class="tight"><div class="wrap">
+  <div class="grid g2 rv">
+    <div class="cell"><h3>AI의 행동을 감시합니다</h3><p class="body">LLM과 AI 에이전트의 정책 이탈 행동을 찾아냅니다.</p></div>
+    <div class="cell"><h3>보내는 내용을 검사합니다</h3><p class="body">AI에 전달되는 내용에서 민감정보와 프롬프트 인젝션을 검사합니다.</p></div>
+    <div class="cell"><h3>정책에 따라 제어합니다</h3><p class="body">정책에 따라 경고·차단·마스킹을 적용하고, AI 에이전트는 허용된 권한 안에서만 움직입니다.</p></div>
+    <div class="cell"><h3>쓰던 AI 그대로 씁니다</h3><p class="body">지원하는 AI 앱·서비스에 보안 정책을 더합니다. 업무 방식은 바꾸지 않습니다.</p></div>
+  </div>
+  <div class="quote rv" style="margin-top:40px">
+    <p><span class="ln"><span class="ln">하나의 플랫폼에서</span> <span class="ln">AI로 기업을 지키고,</span></span> <span class="ln"><span class="ln">기업이 사용하는 AI 에이전트로부터도</span> <span class="ln">기업을 지킵니다.</span></span></p>
+    <p>Clumit Guard는 플랫폼의 일부이며 단독으로도 도입할 수 있습니다.</p>
+    <div style="margin-top:24px"><a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a></div>
+  </div>
+</div></section>`;
+
+const TECH = [
+  ['비지도학습 클러스터링','네트워크 원천 데이터는 위협 여부를 미리 알 수 없어 정답(라벨)을 만들 수 없고, 지도학습만으로는 탐지하기 어렵습니다. HTTP·TLS·DNS·연결 기록의 정상 패턴을 여러 클러스터링 모델로 스스로 학습해 벗어난 행위를 군집화하고, 룰과 시그니처가 없는 신·변종 위협 의심 이벤트를 탐지합니다. 인바운드·아웃바운드·내부 이동까지 전 방향을 분석합니다.'],
+  ['실시간 증분 클러스터링','모델을 주기마다 처음부터 다시 만들지 않고, 미국 특허 기반 자체 고속 알고리즘으로 새 데이터를 기존 모델에 계속 반영합니다. 최신 데이터가 반영된 모델로 탐지하므로 야간·주말 같은 환경 변화도 반영합니다.'],
+  ['자동 라벨링과 신·변종 판별','비정상 데이터의 변하는 영역과 변하지 않는 영역을 구분해 토큰과 벡터를 분석합니다. 오토마타 이론으로 정규 패턴을 인식하고, 유전 알고리즘으로 정규표현식을 자동 생성한 뒤 위협 인텔리전스 DB와 비교합니다. 라벨이 있으면 알려진 위협, 없으면 신·변종 위협 후보입니다.'],
+  ['다중 탐지 모델과 교차 확인','유형별 모델(DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등), 공개 규칙(Suricata·Sigma·YARA·Zeek 형식), 위협 피드, AI 에이전트 공격 시그니처, 고객 규칙, IP별 시계열 분석을 함께 씁니다. 서로 다른 모델이 같은 대상을 가리키면 우선순위를 올리고, 사이버 킬 체인 앞 단계를 탐지하는 모델로 피해 전 징후를 포착합니다.'],
+  ['위협 인텔리전스 기반 판정','10개 제공처의 15개 피드, 1,000만 건 이상의 침해 지표(IOC), 약 70만 건의 취약점 카탈로그(NVD·KEV·EPSS)를 활용합니다. 알려진 악성 지표와 일치하면 근거와 함께 확정하고, 전체 지표와 대조해도 일치하지 않는 최고 위험(CRITICAL) 위협은 신·변종 의심으로 분류합니다.'],
+  ['위협 스토리와 2단계 선별','같은 장치·계정, 같은 위협, 이어지는 행위를 기준으로 탐지를 묶고, 행위자와 표적을 구분해 교차 확인·저속 다단계·반복·역할 전환 패턴을 표시합니다. 규칙으로 우선순위를 정한 뒤 LLM 분석을 거쳐 다시 정렬하며, 우선순위가 낮은 위협도 숨기지 않습니다.'],
+  ['통제되는 조사 에이전트','질의·규칙·AI 모델·사람 검토를 결합하고, 언어 모델은 필요한 단계에서만 호출합니다. 수행할 수 있는 작업은 허용 목록으로 제한하며, 다음 조사 단계는 언어 모델과 분리된 검증 장치가 승인해야 실행됩니다. 사용한 모델과 버전, 입력·출력, 질의 내역, 수행자를 덮어쓰지 않고 기록합니다.'],
+  ['탐지는 전용 AI 모델이, 설명은 LLM이','LLM만으로 탐지하면 비용·처리량·일관성에 한계가 있습니다. 탐지는 비지도·준지도학습 기반 AI 모델이 하고, LLM은 그 결과를 설명합니다.']
+];
+P.tech = () => phero('기술','Clumit의 핵심 기술','탐지 원리, 판정 근거, 조사 통제를 소개합니다.') + `
+<section class="tight"><div class="wrap"><div class="nlist rv">${TECH.map((t,i)=>`<div class="it"><span class="no mono">0${i+1}</span><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div></div></section>${nextStep('tech')}`;
+
+P.deploy = () => phero('도입','<span class="ln">폐쇄망부터 클라우드까지,</span><br><span class="ln"><span class="ln">같은 기능으로</span> <span class="ln">도입합니다</span></span>','보안 수준과 운영 환경에 따라 운영 모델을 고릅니다. 탐지·조사·대응 기능은 같고, 보고용 LLM과 필요한 장비는 운영 모델에 따라 다릅니다.') + `
+<section class="tight"><div class="wrap">
+  <div class="dep rv">
+    <div class="card"><h3>On-premises<br><span class="muted" style="font-weight:500;font-size:14px">완전 폐쇄망</span></h3><p class="body">탐지·조사·보고를 모두 고객 장비에서 운영합니다. 데이터가 외부로 나가지 않는 운영입니다.</p><div class="row"><b>보고용 LLM</b>고객 장비의 오픈 모델</div><div class="row"><b>적용 대상</b>국방·안보, 국가 핵심 인프라</div></div>
+    <div class="card"><h3>SaaS<br><span class="muted" style="font-weight:500;font-size:14px">인터넷 가능 환경</span></h3><p class="body">서비스형으로 제공해 고객의 설치·운영 부담이 최소입니다. 빠른 도입, 낮은 운영 부담, 초기 비용 절감이 장점입니다.</p><div class="row"><b>보고용 LLM</b>해외 프론티어 모델 또는 소버린 모델</div><div class="row"><b>적용 대상</b>일반 민간 기업</div></div>
+    <div class="card rec"><span class="badge">금융·망분리 기관 권장</span><h3>Hybrid</h3><p class="body">탐지·조사는 폐쇄망에 두고, 가명 처리한 결과만 외부망의 보고용 LLM으로 보냅니다. 한국 망분리 환경과 N2SF 기준에 맞춰 설계했습니다.</p><div class="row"><b>보고용 LLM</b>소버린 모델</div><div class="row"><b>적용 대상</b>금융 기관, 망분리 기업·기관</div></div>
+  </div>
+</div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">영역을 나누고,</span> <span class="ln">오가는 데이터를 통제합니다</span></h2></div>
+  <div class="flow3 rv">
+    <div class="st in"><div class="t">고객 영역 · 탐지·조사</div><p>원천 기록을 저장하고 탐지·조사합니다. 조사용 SLM도 이 영역 안에서 쓰며, 원천 기록은 이 영역 안에 그대로 둡니다.</p></div>
+    <div class="st mid"><div class="t">보낼 때</div>
+      <div class="it"><b>가명 처리</b><p>IP·계정·호스트 이름·자격 증명을 토큰으로 바꿔서 보냅니다.</p></div>
+      <div class="it"><b>전송 통제</b><p>보낼지, 어떤 경로로 보낼지 고객이 정합니다. 망 사이 서버 직접 연결 없이 보내는 방식도 고를 수 있습니다.</p></div>
+      <div class="it"><b>기록과 검증</b><p>모든 전송은 서명으로 검증하고, 누가 무엇을 보냈는지 감사 기록으로 남깁니다.</p></div>
+    </div>
+    <div class="st out"><div class="t">보고 영역</div><p>가명 처리된 탐지·위협 스토리만 받습니다. 자체·소버린·해외 프론티어 모델 중 고객이 고른 LLM이 보고서를 씁니다.</p></div>
+  </div>
+</div></section>
+<section class="final divider"><div class="wrap">
+  <div class="sec-head rv" style="align-items:center"><h2 class="sec"><span class="ln">귀사 환경에서</span> <span class="ln">탐지·조사·보고를</span> <span class="ln">직접 확인하세요</span></h2><p class="lead" style="margin:0 auto">2~4주 동안 진행하며, 환경 구성부터 결과 분석까지 지원하고, 상세한 분석 보고서를 제공합니다. 결과를 확인한 뒤 도입을 결정하세요.</p><a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a></div>
+</div></section>`;
+
+const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td class="us">${c}</td></tr>`;
+P.compare = () => phero('비교','<span class="ln"><span class="ln">룰 기반 탐지와</span> <span class="ln">Clumit,</span></span><br><span class="ln"><span class="ln">클라우드 SaaS와</span> <span class="ln">Clumit</span></span>','') + `
+<section class="tight" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec" style="font-size:24px"><span class="ln"><span class="ln">시그니처·룰 기반 탐지</span> <span class="ln">vs Clumit Defense</span></span></h2></div>
+  <div class="tbl-wrap rv"><table class="tbl"><thead><tr><th>구분</th><th>시그니처·룰 기반 탐지</th><th class="us">Clumit Defense</th></tr></thead><tbody>
+    ${row('데이터 활용','시그니처·룰 기반 매칭','AI 기반 패턴 학습')}
+    ${row('탐지 방식','등록된 시그니처·룰과 일치하는 위협 탐지','신·변종 위협 발견 + 알려진 위협은 시그니처·유형별 모델')}
+    ${row('탐지 신호','단일 룰의 경보','여러 모델의 교차 확인')}
+    ${row('기능 범위','탐지·경보','탐지·선별·대응까지 + 자산 식별·조사·보고 모듈과 한 흐름')}
+  </tbody></table></div>
+  <div class="sec-head rv" style="margin-top:80px"><h2 class="sec" style="font-size:24px"><span class="ln"><span class="ln">퍼블릭 클라우드 전용 SaaS</span> <span class="ln">vs Clumit Security Platform</span></span></h2></div>
+  <div class="tbl-wrap rv"><table class="tbl"><thead><tr><th>비교 항목</th><th>퍼블릭 클라우드 전용 SaaS</th><th class="us">Clumit Security Platform</th></tr></thead><tbody>
+    ${row('데이터 이동 방식','벤더 클라우드로 데이터를 보내 분석','가명 처리 후 고객이 정한 경로로 전송, 원천 기록은 탐지·조사 영역에 둠')}
+    ${row('망분리 환경','외부 클라우드 연결 필요','망분리 환경에 설치, 탐지·조사는 폐쇄망 안에서 수행')}
+    ${row('N2SF 정합','제품마다 다름','N2SF 기준에 맞춰 설계, 현행 망분리와 전환 후 모두 지원')}
+    ${row('데이터 거버넌스','벤더 클라우드 정책에 따름','사용자 통제, 보낼 범위와 LLM을 고객이 정함')}
+    ${row('Sovereign LLM','제품마다 다름','기본 지원 (HyperCLOVA X, LG Exaone 등)')}
+    ${row('한국 네트워크 환경','제품마다 다름','한국 네트워크 환경에 맞춰 설계')}
+  </tbody></table></div>
+</div></section>${nextStep('poc')}`;
+
+const SHOTS=[
+  ['수집','단말·네트워크·클라우드의 기록을 하나의 저장소에','모든 원천 데이터를 하나의 저장소에 보관하고, 필요한 조건에 따라 직접 조회할 수 있습니다.'],
+  ['탐지','룰 없이 찾고, 여러 모델이 확인한 탐지','룰 없이 찾은 위협과 여러 모델이 확인한 탐지를 실시간으로 확인합니다.'],
+  ['선별 · 자산 토폴로지','','통신 관계 그래프에서 이상 자산을 한눈에 식별합니다.'],
+  ['선별 · 위협 스토리','','대량 이벤트가 소수의 위협 스토리로 압축되는 과정을 보여줍니다.'],
+  ['판정 · AI 위협 스토리 판정','','MITRE 매핑·근거 지표와 함께 AI 분석 결과를 제시합니다.'],
+  ['보고 · 자동 리포트','','일간·주간·월간 보고서가 자동 생성되어 목록으로 관리됩니다.']
+];
+P.demo = () => phero('제품 둘러보기','<span class="ln"><span class="ln">신·변종 위협 하나,</span></span><br><span class="ln"><span class="ln">찾아서 막기까지</span></span>','사내 PC 한 대에서 시작된 신·변종 위협을 Clumit Security Platform이 처리하는 순서입니다. 이해를 돕기 위한 예시입니다.') + `
+<section class="tight"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec" style="font-size:26px">시나리오</h2></div>
+  <div class="rv">${stepper('demoSteps')}</div>
+</div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec" style="font-size:26px">제품 화면 둘러보기</h2></div>
+  <div class="shots rv">${SHOTS.map((s,i)=>`<div class="shotc"><div class="ph">화면 캡처 ${i+1} 자리 ${D('캡처 가림 여부 확인')}</div><div class="tx"><div class="s">${s[0]}</div>${s[1]?`<h3>${s[1]}</h3>`:''}<p>${s[2]}</p></div></div>`).join('')}</div>
+</div></section>${nextStep('poc')}`;
+
+P.resources = () => phero('자료실','자료실','') + `
+<section class="tight" style="padding-top:0"><div class="wrap">
+  <div class="res rv">
+    ${[['리플렛','Clumit Security Platform 소개'],['제품 소개서','모듈별 역할, 핵심 기술, 도입 구성'],['백서','AI for Anomaly Detection']].map(r=>`
+    <div class="card"><div class="pdf"><img src="assets/clumit-logo-dark.svg" alt=""><b>${r[0]==='백서'?r[1]:r[0]}</b></div><span class="type">PDF</span><h3>${r[0]}</h3><p class="body">${r[1]}</p><button type="button" class="btn btn-g dl" data-doc="${r[0]}">다운로드</button></div>`).join('')}
+  </div>
+  <div class="dlm" hidden><div class="dlm-box" role="dialog" aria-modal="true" aria-label="자료 다운로드"><button type="button" class="dlm-x" aria-label="닫기">×</button>
+    <h3>자료 다운로드 · <span class="doc"></span></h3><p class="sub">아래 정보를 남기시면 바로 내려받을 수 있습니다.</p>
+    <form class="form" onsubmit="return fakeSubmit(event)">
+      <div class="dlm-grid"><label>이름<input name="name" required autocomplete="name"></label><label>전화번호<input name="phone" type="tel" required autocomplete="tel"></label><label>이메일<input name="email" type="email" required autocomplete="email"></label><label>회사명<input name="company" required autocomplete="organization"></label></div>
+      <div class="dlm-agree"><label><input type="checkbox" name="agree" required>개인정보 수집에 동의합니다</label><a href="https://www.cluml.com/ko/privacy-policy" target="_blank" rel="noopener">더 보기 ▸</a></div>
+      <div class="dlm-bot">자동 입력 방지 확인 ${D('Cloudflare Turnstile 연결 예정')}</div>
+      <button class="btn btn-p btn-lg" type="submit">다운로드</button>
+    </form></div></div>
+</div></section>`;
+
+P.contact = (q) => {
+  const t=new URLSearchParams(q).get('t')||'poc';
+  const opt=(v,l)=>`<label><input type="radio" name="type" value="${v}" ${t===v?'checked':''}><span>${l}</span></label>`;
+  const chk=(n,l)=>`<label><input type="checkbox" name="${n}" value="${l}"><span>${l}</span></label>`;
+  return phero('문의','<span class="ln">귀사 환경에서</span> <span class="ln">직접 확인하세요</span>','') + `
+<section class="tight" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <form class="form card rv" style="padding:36px" onsubmit="return fakeSubmit(event)">
+    <label class="full">문의 유형<div class="seg">${opt('poc','PoC 신청')}${opt('tech','기술 미팅 (아키텍처 심화, 2시간)')}${opt('exec','임원 브리핑 (1시간)')}${opt('etc','기타')}</div></label>
+    <label>회사명<input required></label>
+    <label>이름<input required></label>
+    <label>이메일<input type="email" required></label>
+    <label>연락처<input type="tel"></label>
+    <label class="full">관심 구성<div class="seg">${['플랫폼 전체','XDR','NDR','EDR','SIEM','AI 에이전트 통제','기타'].map(x=>chk('ed',x)).join('')}</div></label>
+    <label class="full">환경<div class="seg">${['SaaS','설치형','하이브리드'].map(x=>chk('env',x)).join('')}</div></label>
+    <label class="full">문의 내용<textarea></textarea></label>
+    <p class="note full">기술 미팅은 NDA 후 구체적인 기술 디테일을 공유하며, 보안 검증 결과와 인증 자료, 맞춤형 솔루션 설계를 제공합니다.</p>
+    <div class="full"><button class="btn btn-p btn-lg" type="submit">문의 보내기</button></div>
+  </form>
+</div></section>`;
+};
+
+P.login = () => `<section style="min-height:70vh;display:grid;place-items:center"><div class="hero-bg"></div><div class="wrap" style="text-align:center;display:flex;flex-direction:column;gap:22px;align-items:center;position:relative">
+  
+  <h1 class="page"><span class="ln"><span class="ln">Clumit 서비스는</span> <span class="ln">준비 중입니다</span></span></h1>
+  <p class="lead">출시되면 가장 먼저 알려 드립니다. 이메일을 남겨 주세요.</p>
+  <form style="display:flex;gap:8px;width:100%;max-width:440px" class="form" onsubmit="return fakeSubmit(event)"><input type="email" required placeholder="name@company.com" style="flex:1"><button class="btn btn-p btn-lg">출시 알림 받기</button></form>
+</div></section>`;
+
+/* ---------- router ---------- */
+function fakeSubmit(e){e.preventDefault();toast('접수 기능은 연결 전입니다. 화면 확인용입니다.');return false}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function render(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const [path,q='']=h.split('?');
+  const [page,sub]=path.split('/');
+  const key=P[page]?page:'home';
+  document.getElementById('app').innerHTML=P[key](q);
+  const GRP={platform:'platform',guard:'platform',tech:'tech',editions:'deploy',deploy:'deploy',compare:'deploy'};
+  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===(GRP[key]||key)));
+  document.getElementById('nav').classList.remove('open');document.documentElement.classList.remove('menu-open');
+  bindArch(); bindStepper('homeSteps'); bindStepper('demoSteps');
+  bindCfg(key==='editions'?sub:null);
+  if(sub&&key==='platform'){const el=document.getElementById(sub==='modules'?'modules':sub);window.scrollTo(0,0);if(el)setTimeout(()=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY-70),60)}
+  else window.scrollTo(0,0);
+}
+addEventListener('hashchange',render); render();
+function navState(){
+  const home=!location.hash||location.hash==='#/'||location.hash==='#';
+  document.documentElement.classList.toggle('is-home',home);
+  const h=document.querySelector('h1.hero');
+  const at=home&&h&&(h.getBoundingClientRect().top>64);
+  document.querySelector('header.top').classList.toggle('clear',!!at);
+}
+addEventListener('scroll',navState,{passive:true});addEventListener('hashchange',()=>setTimeout(navState,0));addEventListener('resize',navState);navState();
+
+/* 관심 구성: 플랫폼 전체와 개별 구성은 함께 고를 수 없음 */
+addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('input[name=ed]')||!t.checked)return;const all=t.value==='플랫폼 전체';document.querySelectorAll('input[name=ed]').forEach(x=>{if(x!==t&&(all||x.value==='플랫폼 전체'))x.checked=false})});
+
+/* 자료 다운로드 모달 */
+function dlModal(){let m=[...document.querySelectorAll('.dlm')].find(x=>x.parentElement!==document.body);if(m){document.querySelectorAll('body>.dlm').forEach(x=>x.remove());document.body.appendChild(m)}return m||document.querySelector('body>.dlm')}
+addEventListener('hashchange',()=>document.querySelectorAll('body>.dlm').forEach(x=>x.remove()));
+addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('.dl');if(b){const m=dlModal();if(!m)return;m.querySelector('.doc').textContent=b.dataset.doc;m.hidden=false;m.querySelector('input').focus({preventScroll:true});return}const m=document.querySelector('body>.dlm');if(m&&(t===m||t.closest('.dlm-x')))m.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.dlm');if(m)m.hidden=true}});
+
+/* 구성 페이지 모바일 탭 */
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cfgm-t');if(!b)return;const w=b.closest('.cfgm');w.querySelectorAll('.cfgm-t').forEach(t=>t.classList.toggle('on',t===b));w.querySelectorAll('.cfgm-c').forEach(c=>c.classList.toggle('on',c.dataset.k===b.dataset.k))});
+
+/* 플랫폼 → 구성 애니메이션 */
+(function(){
+  let i=0,timer=null,paused=false;
+  function show(f,b){
+    const use=b.dataset.use?b.dataset.use.split(' '):[];const k=b.dataset.k;
+    f.querySelectorAll('.pt').forEach(t=>t.classList.toggle('on',t===b));
+    f.querySelectorAll('.mt').forEach(t=>{const on=use.includes(t.dataset.m);t.classList.toggle('pick',on);t.classList.toggle('drop',!!use.length&&!on)});
+    const r=f.querySelector('.pres');r.classList.remove('swap');void r.offsetWidth;r.classList.add('swap');
+    r.querySelector('.pn').textContent=b.textContent;
+    r.querySelector('.pu').textContent=use.map(m=>m[0].toUpperCase()+m.slice(1)).join(' + ');
+    r.querySelector('.pd').innerHTML=b.dataset.d;
+    r.querySelector('.pl').setAttribute('href',b.dataset.href);
+  }
+  function tick(){
+    const f=document.querySelector('.pframe[data-auto]');if(!f){i=0;return}
+    if(!f.dataset.ready){f.dataset.ready=1;i=0;
+      f.addEventListener('mouseenter',()=>paused=true);f.addEventListener('mouseleave',()=>paused=false);
+      f.querySelectorAll('.pt').forEach((t,n)=>t.addEventListener('click',()=>{i=n;show(f,t);f.dataset.hold=1}));
+      show(f,f.querySelector('.pt'));return}
+    if(paused||f.dataset.hold||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const seq=[...f.querySelectorAll('.pt')].filter(t=>t.dataset.use);
+    i=(i+1)%seq.length;show(f,seq[i]);
+  }
+  setInterval(tick,2600);addEventListener('hashchange',()=>setTimeout(tick,50));setTimeout(tick,50);
+})();
+
+/* hero parallax */
+(function(){
+  const rm=matchMedia('(prefers-reduced-motion:reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+  let mx=0,my=0,tick=false;
+  function apply(){
+    tick=false; if(rm.matches)return;
+    const sec=document.querySelector('.hero-sec'); if(!sec)return;
+    const y=Math.max(0,scrollY), h=sec.offsetHeight||innerHeight;
+    if(y>h)return;
+    const img=sec.querySelector('.hero-art img'), w=sec.querySelector('.hero-wrap');
+    img.style.setProperty('--py',y.toFixed(1)+'px');
+    img.style.setProperty('--sc',(1+Math.min(y/h,1)*0.15).toFixed(4));
+  }
+  const req=()=>{if(!tick){tick=true;requestAnimationFrame(apply)}};
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req);
+  addEventListener('hashchange',()=>setTimeout(req,0));
+  req();
+})();
+</script>
+</body>
+</html>
