@@ -651,6 +651,14 @@ li:has(> a[href$="#/resources"]){display:none!important}
 /* 위협 정보 수치 4개 */
 .stats.s4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1020px){.stats.s4{grid-template-columns:repeat(2,1fr)}}
+
+/* 구성: 선택 모듈 표시 */
+.cfgt .dot.opt{background:none;border:1.5px solid var(--blue);box-shadow:none}
+.cfgt .grp .dot{width:8px;height:8px;vertical-align:0;margin:0 2px 0 6px}
+.cfgm-ch span.opt{border-style:dashed;background:none}
+.cfgm-ch span em{font-style:normal;font-size:11.5px;color:var(--blue);margin-left:2px}
+.mt.pick.opt{border-style:dashed;background:rgba(47,147,208,.06);box-shadow:none}
+.mt.opt b::after{content:"Optional";margin-left:6px;font-size:11px;font-weight:600;color:var(--blue);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -883,7 +891,7 @@ P.home = () => `
 
 <section class="g-r"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">Every area of security,</span> <span class="ln">on one platform</span></h2><p class="lead">One platform with every module. Run all of it, or put it to work as XDR, NDR, EDR, AI agent control, and more.</p></div>
-  <div class="pframe rv" data-auto="1"><div class="ph"><b>Clumit Security Platform</b></div><div class="ptabs" role="tablist"><button type="button" class="pt" data-k="all" data-use="sensor endpoint asset defense investigation insight guard" data-href="#/platform" data-d="Every module together, from data collection to AI agent control.">Full platform</button><button type="button" class="pt" data-k="xdr" data-use="sensor endpoint asset defense investigation insight" data-href="#/editions/xdr" data-d="Connects network, endpoint, and cloud.">XDR</button><button type="button" class="pt" data-k="ndr" data-use="sensor asset defense investigation insight" data-href="#/editions/ndr" data-d="Finds and investigates threats in network traffic.">NDR</button><button type="button" class="pt" data-k="edr" data-use="endpoint asset defense investigation insight" data-href="#/editions/edr" data-d="Sees inside endpoints and responds on the spot.">EDR</button><button type="button" class="pt" data-k="ext" data-use="defense" data-href="#/platform/m-defense" data-d="Connects with the security tools you already run, such as firewalls, SIEM, and SOAR.">Integrations</button><button type="button" class="pt" data-k="aiu" data-use="guard" data-href="#/guard" data-d="Monitors what your company’s AI agents do and stops sensitive data leaks and prompt injection.">AI agent control</button><button type="button" class="pt" data-k="mix" data-use="" data-href="#/editions" data-d="You can also put it to work in other configurations as you need.">+ More configurations</button></div><div class="mtiles"><div class="mt" data-m="sensor"><b>Sensor</b><span>Network and cloud sensor</span></div><div class="mt" data-m="endpoint"><b>Endpoint</b><span>Endpoint and server collection and response</span></div><div class="mt" data-m="asset"><b>Asset</b><span>Identifies and tracks devices and accounts</span></div><div class="mt" data-m="defense"><b>Defense</b><span>Threat detection, triage, and response</span></div><div class="mt" data-m="investigation"><b>Investigation</b><span>AI agent for threat investigation</span></div><div class="mt" data-m="insight"><b>Insight</b><span>LLM-based analysis and reporting</span></div><div class="mt" data-m="guard"><b>Guard</b><span>Monitors and controls AI agent behavior</span></div></div><div class="pres"><div class="pn"></div><div class="pu"></div><div class="pd"></div><a class="pl" href="#/platform">Learn more →</a></div></div>
+  <div class="pframe rv" data-auto="1"><div class="ph"><b>Clumit Security Platform</b></div><div class="ptabs" role="tablist"><button type="button" class="pt" data-k="all" data-use="sensor endpoint asset defense investigation insight guard" data-href="#/platform" data-d="Every module together, from data collection to AI agent control.">Full platform</button><button type="button" class="pt" data-k="xdr" data-use="sensor endpoint asset defense investigation insight" data-href="#/editions/xdr" data-d="Connects network, endpoint, and cloud.">XDR</button><button type="button" class="pt" data-k="ndr" data-opt="asset investigation" data-use="sensor asset defense investigation insight" data-href="#/editions/ndr" data-d="Finds and investigates threats in network traffic.">NDR</button><button type="button" class="pt" data-k="edr" data-opt="asset defense investigation" data-use="endpoint asset defense investigation insight" data-href="#/editions/edr" data-d="Sees inside endpoints and responds on the spot.">EDR</button><button type="button" class="pt" data-k="aiu" data-use="guard" data-href="#/guard" data-d="Monitors what your company’s AI agents do and stops sensitive data leaks and prompt injection.">AI agent control</button></div><div class="mtiles"><div class="mt" data-m="sensor"><b>Sensor</b><span>Network and cloud sensor</span></div><div class="mt" data-m="endpoint"><b>Endpoint</b><span>Endpoint and server collection and response</span></div><div class="mt" data-m="asset"><b>Asset</b><span>Identifies and tracks devices and accounts</span></div><div class="mt" data-m="defense"><b>Defense</b><span>Threat detection, triage, and response</span></div><div class="mt" data-m="investigation"><b>Investigation</b><span>AI agent for threat investigation</span></div><div class="mt" data-m="insight"><b>Insight</b><span>LLM-based analysis and reporting</span></div><div class="mt" data-m="guard"><b>Guard</b><span>Monitors and controls AI agent behavior</span></div></div><div class="pres"><div class="pn"></div><div class="pu"></div><div class="pd"></div><a class="pl" href="#/platform">Learn more →</a></div></div>
   <div class="rv" style="margin-top:32px"><a class="btn btn-g btn-lg" href="#/editions">See configurations →</a></div>
 </div></section>
 
@@ -940,34 +948,34 @@ const ED = [
    ['Sensor','Endpoint','Cloud','Data store','Asset','Defense','Investigation','Insight'],'',
    'Correlates network activity, endpoint behavior, and cloud activity on the same raw data to reveal how a threat unfolds. It connects raw signals around devices and accounts, isolates and blocks endpoints, and ingests alerts from existing endpoint security products.',
    'Add Clumit Guard to also protect company assets from AI agents.',['sensor','endpoint','asset','defense','investigation','insight']],
-  ['ndr','NDR',`NDR${D('To be confirmed')}`,'Rules only know attacks they have seen.',
-   ['Sensor','Asset','Defense','Investigation','Insight'],' (tentative)',
+  ['ndr','NDR',`NDR`,'Rules only know attacks they have seen.',
+   ['Sensor','Asset','Defense','Investigation','Insight'],'',
    'Learns what normal looks like on your network through unsupervised clustering, and keeps updating with new data. Never-seen attacks and attacks disguised as normal traffic both stand out.',
-   'Add Clumit Endpoint and cloud to make it XDR.',['sensor','asset','defense','investigation','insight']],
-  ['edr','EDR',`EDR${D('To be confirmed')}`,'You need to know what a threat did inside the endpoint.',
-   ['Endpoint','Asset','Defense','Investigation','Insight'],' (tentative)',
+   'Add Clumit Endpoint and cloud to make it XDR.',['sensor','asset','defense','investigation','insight'],['Asset','Investigation']],
+  ['edr','EDR',`EDR`,'You need to know what a threat did inside the endpoint.',
+   ['Endpoint','Asset','Defense','Investigation','Insight'],'',
    'Collects endpoint execution and logon history and status, and isolates hosts, kills processes, quarantines files, and blocks execution on the endpoint by policy.',
-   'Add Clumit Sensor to extend to the network.',['endpoint','asset','defense','investigation','insight']],
-  ['aiu','AI agent control',`AI agent control${D('To be confirmed')}`,'The more your teams rely on LLMs and AI agents, the higher the risk of sensitive data leaks and prompt injection.',
+   'Add Clumit Sensor to extend to the network.',['endpoint','asset','defense','investigation','insight'],['Asset','Defense','Investigation']],
+  ['aiu','AI agent control',`AI agent control`,'The more your teams rely on LLMs and AI agents, the higher the risk of sensitive data leaks and prompt injection.',
    ['Guard'],'',
    'Detects AI agents acting outside policy, and inspects for sensitive data and prompt injection to warn, block, or mask.',
-   `Used with the platform's other modules, AI agent activity is seen in the same threat flow.${D()}`,['guard']]
+   `Used with the platform's other modules, AI agent activity is seen in the same threat flow.`,['guard']]
 ];
 P.editions = () => {
   const ROWS=['Sensor','Endpoint','Cloud','Data store','Asset','Defense','Investigation','Insight','Guard'];
   const ALL=['all','Full platform','','Instead of running separate security products, handle everything from data collection to AI agent control on one platform.',ROWS,'','All modules work together: detections across network, endpoint, and cloud are linked into one threat flow, then carried through investigation, reporting, response, and AI agent control.','—'];
   const COLS=[ALL,...ED];
-  const mob=`<div class="cfgm"><div class="cfgm-tabs" role="tablist">${COLS.map((e,n)=>`<button type="button" class="cfgm-t${n?'':' on'}" data-k="${e[0]}">${e[1]}</button>`).join('')}</div>`+COLS.map((e,n)=>`<div class="cfgm-c${n?'':' on'}" data-k="${e[0]}"><h3>${e[1]}</h3><div class="cfgm-f"><div class="k">Problem it solves</div><p>${e[3]??TODO()}</p></div><div class="cfgm-f"><div class="k">Included</div>${e[4]?`<div class="cfgm-ch">${ROWS.map(r=>`<span class="${e[4].includes(r)?'in':''}">${r}</span>`).join('')}</div>`:`<p>${TODO()}</p>`}</div><div class="cfgm-f"><div class="k">How it works</div><p>${e[6]??TODO()}</p></div></div>`).join('')+`</div>`;
-  const head=COLS.map(e=>`<th class="c${e[0]==='all'?' all':''}">${e[1]}${e[0]==='xdr'||e[0]==='all'?'':e[0]==='siem'?TODO():D('To be confirmed')}</th>`).join('');
+  const mob=`<div class="cfgm"><div class="cfgm-tabs" role="tablist">${COLS.map((e,n)=>`<button type="button" class="cfgm-t${n?'':' on'}" data-k="${e[0]}">${e[1]}</button>`).join('')}</div>`+COLS.map((e,n)=>`<div class="cfgm-c${n?'':' on'}" data-k="${e[0]}"><h3>${e[1]}</h3><div class="cfgm-f"><div class="k">Problem it solves</div><p>${e[3]??TODO()}</p></div><div class="cfgm-f"><div class="k">Included</div>${e[4]?`<div class="cfgm-ch">${ROWS.map(r=>`<span class="${e[4].includes(r)?((e[9]||[]).includes(r)?'in opt':'in'):''}">${r}${(e[9]||[]).includes(r)?' <em>Optional</em>':''}</span>`).join('')}</div>`:`<p>${TODO()}</p>`}</div><div class="cfgm-f"><div class="k">How it works</div><p>${e[6]??TODO()}</p></div></div>`).join('')+`</div>`;
+  const head=COLS.map(e=>`<th class="c${e[0]==='all'?' all':''}">${e[1]}${e[0]==='xdr'||e[0]==='all'?'':e[0]==='siem'?TODO():''}</th>`).join('');
   const txt=(i,label)=>`<tr><th scope="row">${label}</th>${COLS.map(e=>`<td${e[0]==='all'?' class="all"':''}>${e[i]??TODO()}</td>`).join('')}</tr>`;
-  const mark=r=>`<tr><th scope="row" class="sub">${r}</th>${COLS.map(e=>`<td class="c${e[0]==='all'?' all':''}">${e[4]?(e[4].includes(r)?'<i class="dot"></i>':'<i class="dash"></i>'):''}</td>`).join('')}</tr>`;
+  const mark=r=>`<tr><th scope="row" class="sub">${r}</th>${COLS.map(e=>`<td class="c${e[0]==='all'?' all':''}">${e[4]?(e[4].includes(r)?((e[9]||[]).includes(r)?'<i class="dot opt" title="Optional"></i>':'<i class="dot"></i>'):'<i class="dash"></i>'):''}</td>`).join('')}</tr>`;
   return phero('Configurations',`<span class="ln">One platform</span> <span class="ln">with every module</span>`,`Run the whole platform as is, or put it to work as XDR, NDR, EDR, AI agent control, and more as your needs call for.`) + `
 <section class="tight" style="padding-top:0"><div class="wrap">
   <div class="tbl-wrap"><table class="tbl cfgt">
     <thead><tr><th></th>${head}</tr></thead>
     <tbody>
       ${txt(3,'Problem it solves')}
-      <tr class="grp"><th scope="row">Included</th><td colspan="6" class="muted">NDR and EDR configurations are tentative</td></tr>
+      <tr class="grp"><th scope="row">Included</th><td colspan="5" class="muted"><i class="dot"></i> Included <i class="dot opt"></i> Optional</td></tr>
       ${ROWS.map(mark).join('')}
       ${txt(6,'How it works')}
     </tbody>
@@ -1210,12 +1218,12 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cfgm-t
 (function(){
   let i=0,timer=null,paused=false;
   function show(f,b){
-    const use=b.dataset.use?b.dataset.use.split(' '):[];const k=b.dataset.k;
+    const use=b.dataset.use?b.dataset.use.split(' '):[];const opt=b.dataset.opt?b.dataset.opt.split(' '):[];const k=b.dataset.k;
     f.querySelectorAll('.pt').forEach(t=>t.classList.toggle('on',t===b));
-    f.querySelectorAll('.mt').forEach(t=>{const on=use.includes(t.dataset.m);t.classList.toggle('pick',on);t.classList.toggle('drop',!!use.length&&!on)});
+    f.querySelectorAll('.mt').forEach(t=>{const on=use.includes(t.dataset.m);t.classList.toggle('pick',on);t.classList.toggle('opt',on&&opt.includes(t.dataset.m));t.classList.toggle('drop',!!use.length&&!on)});
     const r=f.querySelector('.pres');r.classList.remove('swap');void r.offsetWidth;r.classList.add('swap');
     r.querySelector('.pn').textContent=b.textContent;
-    r.querySelector('.pu').textContent=use.map(m=>m[0].toUpperCase()+m.slice(1)).join(' + ');
+    const C=m=>m[0].toUpperCase()+m.slice(1);r.querySelector('.pu').textContent=use.filter(m=>!opt.includes(m)).map(C).join(' + ')+(opt.length?' · Optional: '+opt.map(C).join(', '):'');
     r.querySelector('.pd').innerHTML=b.dataset.d;
     r.querySelector('.pl').setAttribute('href',b.dataset.href);
   }
