@@ -662,6 +662,11 @@ li:has(> a[href$="#/resources"]){display:none!important}
 .cfgm-ch span em{font-style:normal;font-size:11.5px;color:var(--blue);margin-left:2px}
 .mt.pick.opt{border-style:dashed;background:rgba(47,147,208,.06);box-shadow:none}
 .mt.opt b::after{content:"선택";margin-left:6px;font-size:11px;font-weight:600;color:var(--blue);vertical-align:1px}
+
+/* 푸터: Company 열 */
+.foot2 .fco{margin-right:auto;margin-left:clamp(40px,10vw,160px)}
+.foot2 .fco ul{display:flex;flex-direction:column;gap:0}
+@media (max-width:680px){.foot2{flex-direction:column;align-items:flex-start}.foot2 .fco{margin:8px 0 0}}
 </style>
 </head>
 <body>
@@ -712,15 +717,18 @@ li:has(> a[href$="#/resources"]){display:none!important}
       <img src="assets/clumit-logo-dark.svg" alt="Clumit Security">
       <p>Clumit Security Platform · Full-stack AI Security Platform</p>
     </div>
+    <div class="fco"><h4>Company</h4><ul><li><a data-co="about" href="../cluml-site/#/about" target="_blank" rel="noopener">클럼엘 소개 ↗</a></li><li><a data-co="research" href="../cluml-site/#/research" target="_blank" rel="noopener">연구 ↗</a></li></ul></div>
     <div class="fr">
       <a href="#/contact">문의하기 →</a>
-      <p>© 2026 Clumit Security</p>
+      <p>© 2026 클럼엘(ClumL) · Clumit Security</p>
     </div>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
 
 <script>
+// 푸터 Company 링크: 로컬 미리보기(8000)에서는 회사 사이트(8001)로
+if(location.port==='8000')document.querySelectorAll('[data-co]').forEach(a=>a.href=`${location.protocol}//${location.hostname}:8001/#/${a.dataset.co}`);
 const D = s => `<span class="draft">${s||'초안'}</span>`;
 const TODO = s => `<span class="draft todo">${s||'작성 필요'}</span>`;
 const IC = {
