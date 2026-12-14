@@ -944,26 +944,26 @@ ${nextStep('platform')}`;
 
 const ED = [
   ['xdr','XDR',`XDR across network, endpoint, and cloud`,
-   'Attacks move across environments. Activity that starts on the network continues on endpoints and in the cloud, and watching one place hides the full picture.',
+   'Attacks start on the network and move on to endpoints and the cloud. Even if you gather alerts from separately bought products onto one screen, signals too minor for any single product to alert on never meet.',
    ['Sensor','Endpoint','Cloud','Data store','Asset','Defense','Investigation','Insight'],'',
-   'Correlates network activity, endpoint behavior, and cloud activity on the same raw data to reveal how a threat unfolds. It connects raw signals around devices and accounts, isolates and blocks endpoints, and ingests alerts from existing endpoint security products.',
+   'Raw records from network, endpoint, and cloud go into one store and are tied to the same devices and accounts. AI detects and analyzes these records together, and its decisions lead straight to isolating and blocking endpoints. Alerts from the endpoint security products you already run are gathered too.',
    'Add Clumit Guard to also protect company assets from AI agents.',['sensor','endpoint','asset','defense','investigation','insight']],
-  ['ndr','NDR',`NDR`,'Rules only know attacks they have seen.',
+  ['ndr','NDR',`NDR`,'Most traffic is encrypted, and attacks disguise themselves as normal traffic and change shape every time. Rules only know attacks they have seen. And servers, network devices, and IoT that cannot run an agent are visible only on the network.',
    ['Sensor','Asset','Defense','Investigation','Insight'],'',
-   'Learns what normal looks like on your network through unsupervised clustering, and keeps updating with new data. Never-seen attacks and attacks disguised as normal traffic both stand out.',
+   'Parses traffic without decryption to collect raw records. Unsupervised clustering learns what normal looks like on your network and finds never-seen attacks and attacks disguised as normal traffic. Public signature rules and indicators of compromise catch known attacks too, and devices and accounts are tracked even when IP addresses change.',
    'Add Clumit Endpoint and cloud to make it XDR.',['sensor','asset','defense','investigation','insight'],['Asset','Investigation']],
-  ['edr','EDR',`EDR`,'You need to know what a threat did inside the endpoint.',
+  ['edr','EDR',`EDR`,'Only the endpoint knows which process opened an encrypted connection and what ran inside it. If a threat is found but cannot be stopped on the endpoint, the attack moves to its next stage.',
    ['Endpoint','Asset','Defense','Investigation','Insight'],'',
-   'Collects endpoint execution and logon history and status, and isolates hosts, kills processes, quarantines files, and blocks execution on the endpoint by policy.',
+   'Collects endpoint execution and connection records and status. It learns what normal commands, process relationships, and logons look like to find unfamiliar behavior, and catches known attacks with Sigma rules and indicators of compromise. Isolation, process termination, file quarantine, and pre-execution blocking run on the endpoint by policy.',
    'Add Clumit Sensor to extend to the network.',['endpoint','asset','defense','investigation','insight'],['Asset','Defense','Investigation']],
-  ['aiu','AI agent control',`AI agent control`,'The more your teams rely on LLMs and AI agents, the higher the risk of sensitive data leaks and prompt injection.',
+  ['aiu','AI agent control',`AI agent control`,'As more LLMs and AI agents are used at work, the risk grows that sensitive data leaks out and that prompt injection makes an agent do the wrong thing. If you cannot see what an agent is doing, you cannot stop it either.',
    ['Guard'],'',
-   'Detects AI agents acting outside policy, and inspects for sensitive data and prompt injection to warn, block, or mask.',
+   'Watches the requests and actions of the AI agents your organization uses. It inspects for sensitive data and prompt injection to mask or block them, and finds actions outside policy to warn and block.',
    `Used with the platform's other modules, AI agent activity is seen in the same threat flow.`,['guard']]
 ];
 P.editions = () => {
   const ROWS=['Sensor','Endpoint','Cloud','Data store','Asset','Defense','Investigation','Insight','Guard'];
-  const ALL=['all','Full platform','','Instead of running separate security products, handle everything from data collection to AI agent control on one platform.',ROWS,'','All modules work together: detections across network, endpoint, and cloud are linked into one threat flow, then carried through investigation, reporting, response, and AI agent control.','—'];
+  const ALL=['all','Full platform','','Buy network, endpoint, and cloud security separately, and people have to fill the gaps between products. Attacks now move at AI speed, but alert review, investigation, and reporting still move at human speed.',ROWS,'','Seven modules connect everything from collection to identification, detection, triage, investigation, reporting, response, and AI agent control. Unsupervised clustering finds attacks no one has seen before, and signatures and indicators of compromise catch known ones. AI agents then investigate on their own, report with evidence, and respond.','—'];
   const COLS=[ALL,...ED];
   const mob=`<div class="cfgm"><div class="cfgm-tabs" role="tablist">${COLS.map((e,n)=>`<button type="button" class="cfgm-t${n?'':' on'}" data-k="${e[0]}">${e[1]}</button>`).join('')}</div>`+COLS.map((e,n)=>`<div class="cfgm-c${n?'':' on'}" data-k="${e[0]}"><h3>${e[1]}</h3><div class="cfgm-f"><div class="k">Problem it solves</div><p>${e[3]??TODO()}</p></div><div class="cfgm-f"><div class="k">Included</div>${e[4]?`<div class="cfgm-ch">${ROWS.map(r=>`<span class="${e[4].includes(r)?((e[9]||[]).includes(r)?'in opt':'in'):''}">${r}${(e[9]||[]).includes(r)?' <em>Optional</em>':''}</span>`).join('')}</div>`:`<p>${TODO()}</p>`}</div><div class="cfgm-f"><div class="k">How it works</div><p>${e[6]??TODO()}</p></div></div>`).join('')+`</div>`;
   const head=COLS.map(e=>`<th class="c${e[0]==='all'?' all':''}">${e[1]}${e[0]==='xdr'||e[0]==='all'?'':e[0]==='siem'?TODO():''}</th>`).join('');
@@ -981,7 +981,6 @@ P.editions = () => {
     </tbody>
   </table></div>
   ${mob}
-  <p class="note" style="margin-top:28px">Add AI security with Clumit Guard. <a href="#/guard" style="color:var(--tx)">Clumit Guard →</a></p>
 </div></section>${nextStep('poc')}`;
 };
 function bindCfg(sel){
