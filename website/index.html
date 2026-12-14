@@ -717,7 +717,7 @@ li:has(> a[href$="#/resources"]){display:none!important}
       <img src="assets/clumit-logo-dark.svg" alt="Clumit Security">
       <p>Clumit Security Platform · Full-stack AI Security Platform</p>
     </div>
-    <div class="fco"><h4>Company</h4><ul><li><a data-co="about" href="../cluml-site/#/about" target="_blank" rel="noopener">클럼엘 소개 ↗</a></li><li><a data-co="research" href="../cluml-site/#/research" target="_blank" rel="noopener">연구 ↗</a></li></ul></div>
+    <div class="fco"><h4>Company</h4><ul><li><a data-co="about" href="../cluml-site/#/about" target="cluml">클럼엘 소개 ↗</a></li><li><a data-co="research" href="../cluml-site/#/research" target="cluml">연구 ↗</a></li></ul></div>
     <div class="fr">
       <a href="#/contact">문의하기 →</a>
       <p>© 2026 클럼엘(ClumL) · Clumit Security</p>
@@ -729,6 +729,8 @@ li:has(> a[href$="#/resources"]){display:none!important}
 <script>
 // 푸터 Company 링크: 로컬 미리보기(8000)에서는 회사 사이트(8001)로
 if(location.port==='8000')document.querySelectorAll('[data-co]').forEach(a=>a.href=`${location.protocol}//${location.hostname}:8001/#/${a.dataset.co}`);
+// 이 탭에 'clumit' 이름을 붙여, 다른 사이트에서 오는 링크가 새 탭 대신 이 탭을 다시 씀
+if(!window.name)window.name='clumit';
 const D = s => `<span class="draft">${s||'초안'}</span>`;
 const TODO = s => `<span class="draft todo">${s||'작성 필요'}</span>`;
 const IC = {

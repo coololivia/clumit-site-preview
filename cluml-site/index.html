@@ -279,7 +279,7 @@ html.menu-open .cue{display:none}
 </header>
 <main id="app"></main>
 <footer id="ftr"></footer>
-<div class="cue" id="cue"><a class="cue-a" id="cue-a" target="_blank" rel="noopener"><span class="cue-l">Clumit Security</span><span class="cue-t" id="cue-t"></span><span class="cue-ar">→</span></a><button class="cue-x" id="cue-x" aria-label="닫기">×</button></div>
+<div class="cue" id="cue"><a class="cue-a" id="cue-a" target="clumit"><span class="cue-l">Clumit Security</span><span class="cue-t" id="cue-t"></span><span class="cue-ar">→</span></a><button class="cue-x" id="cue-x" aria-label="닫기">×</button></div>
 
 <script>
 /* 제품 사이트 주소: 정해지면 아래 한 줄만 바꿉니다. 지금은 같은 Mac의 8000번(제품 사이트)으로 연결합니다. */
@@ -291,7 +291,7 @@ const T = (ko, en) => L === 'en' ? en : ko;
 const href = p => (L === 'en' ? '#/en' : '#') + (p === '/' ? '/' : p);
 const prod = (h = '') => PRODUCT_BASE + (L === 'en' ? 'en.html' : 'index.html') + h;
 const ar = '<span class="ar">→</span>';
-const btn = (url, txt, cls = '', ext = false) => `<a class="btn ${cls}" href="${url}"${ext ? ' target="_blank" rel="noopener"' : ''}>${txt}${ar}</a>`;
+const btn = (url, txt, cls = '', ext = false) => `<a class="btn ${cls}" href="${url}"${ext ? ' target="clumit"' : ''}>${txt}${ar}</a>`;
 const vid = (f, cls = '') => `<div class="media ${cls}"><video src="assets/${f}" autoplay muted loop playsinline preload="metadata"></video></div>`;
 const card = (h, p, k = '') => `<div class="card rv">${k ? `<div class="k">${k}</div>` : ''}<h3>${h}</h3><p class="small">${p}</p></div>`;
 
@@ -702,7 +702,7 @@ function chrome(route) {
   <div class="wrap">
     <img src="assets/logo-footer.svg" alt="ClumL" width="162" height="48">
     <ul>
-      <li><a href="${prod()}" target="_blank" rel="noopener">Clumit Security Platform</a></li>
+      <li><a href="${prod()}" target="clumit">Clumit Security Platform</a></li>
       <li><a href="https://www.cluml.com/${L}/privacy-policy" target="_blank" rel="noopener">${T('개인정보 처리방침', 'Privacy Policy')}</a></li>
       <li><a href="mailto:contact@cluml.com">contact@cluml.com</a></li>
     </ul>
@@ -738,6 +738,9 @@ function onScroll() { document.getElementById('hdr').classList.toggle('solid', s
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('hashchange', render);
 
+// 이 탭에 'cluml' 이름을 붙여, 다른 사이트에서 오는 링크가 새 탭 대신 이 탭을 다시 씀
+if(!window.name)window.name='cluml';
+// 제품 사이트 링크는 'clumit'이라는 이름의 탭 하나에서 계속 열림
 // 제품 사이트 안내 카드: 섹션을 어느 정도 읽으면 그 내용에 맞는 제품 페이지를 권함
 const CUES = {
   unsup:    ['이 기술로 위협을 찾는 방법 보기', 'See how this finds threats', '#/tech/unsupervised'],
