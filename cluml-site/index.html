@@ -244,6 +244,26 @@ footer .cp{width:100%;font-size:13.5px;color:rgba(152,168,182,.6);margin-top:8px
 
 /* 제품 둘러보기 버튼 숨김 (다시 보이려면 이 줄 삭제) */
 a[href$="#/demo"]{display:none!important}
+
+/* 제품 사이트 안내 카드: 읽는 섹션에 맞춰 나타남 */
+.cue{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;max-width:380px;background:rgba(12,18,30,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(60,170,240,.28);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .35s,transform .35s}
+.cue.on{opacity:1;transform:none;pointer-events:auto}
+.cue-a{display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center;padding:14px 4px 14px 18px;flex:1;min-width:0}
+.cue-l{font-size:12px;letter-spacing:.04em;color:var(--acc2);font-weight:600}
+.cue-t{grid-column:1;font-size:15px;font-weight:600;color:#fff;margin-top:3px;transition:opacity .2s}
+.cue-ar{grid-column:2;grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:15px;transition:transform .2s}
+.cue-a:hover .cue-ar{transform:translateX(3px)}
+.cue-x{align-self:flex-start;background:none;border:0;color:var(--tx3);font-size:18px;line-height:1;padding:10px 12px;cursor:pointer}
+.cue-x:hover{color:#fff}
+html.menu-open .cue{display:none}
+@media (max-width:860px){
+  .cue{left:12px;right:12px;bottom:12px;max-width:none;border-radius:12px}
+  .cue-a{padding:10px 4px 10px 16px}
+  .cue-l{display:none}
+  .cue-t{margin:0;font-size:14.5px}
+  .cue-ar{grid-row:1;width:30px;height:30px}
+  .cue-x{align-self:center}
+}
 </style>
 </head>
 <body>
@@ -259,6 +279,7 @@ a[href$="#/demo"]{display:none!important}
 </header>
 <main id="app"></main>
 <footer id="ftr"></footer>
+<div class="cue" id="cue"><a class="cue-a" id="cue-a" target="_blank" rel="noopener"><span class="cue-l">Clumit Security</span><span class="cue-t" id="cue-t"></span><span class="cue-ar">→</span></a><button class="cue-x" id="cue-x" aria-label="닫기">×</button></div>
 
 <script>
 /* 제품 사이트 주소: 정해지면 아래 한 줄만 바꿉니다. 지금은 같은 Mac의 8000번(제품 사이트)으로 연결합니다. */
@@ -349,12 +370,12 @@ P.home = () => `
   <div class="wrap">
     <h1>${T('<span class="nw">독자적인 원천기술로</span> 만든<br class="dk"> <span class="nw">풀스택 AI 보안</span>', '<span class="nw">Full-stack AI security,</span><br class="dk"> built on our own <span class="nw">core technology</span>')}</h1>
     <p class="lead">${T('위협 탐지부터 조사, 분석, 대응까지 보안 운영 전 과정을 혁신하는 보안 기술 전문기업입니다.', 'We’re a security technology company reinventing the entire security operation, from threat detection to investigation, analysis, and response.')}</p>
-    <div class="btns">${btn(href('/products'), T('Clumit Security Platform 보기', 'Explore Clumit Security Platform'))}${btn(href('/research'), T('연구 소개', 'Our research'), 'ghost')}</div>
+    <div class="btns">${btn(prod(), T('Clumit Security Platform 보기', 'Explore Clumit Security Platform'), '', true)}${btn(href('/research'), T('연구 소개', 'Our research'), 'ghost')}</div>
   </div>
   <a class="scrolldown" href="javascript:void(0)" onclick="const h=this.closest('.hero');window.scrollTo({top:h.offsetTop+h.offsetHeight-60,behavior:'smooth'})" aria-label="${T('아래로 스크롤', 'Scroll down')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
-<section>
+<section data-cue="home">
   <div class="wrap split">
     <div class="rv">
       <div class="label">Full-stack AI Security Platform</div>
@@ -366,13 +387,13 @@ P.home = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="unsup" class="grad-soft">
   <div class="wrap split rev">
     <div class="rv">
       <div class="label">Research</div>
       <h2>${T('정답 없는 데이터에서 위협을 찾습니다', 'Finding threats in data with no answer key')}</h2>
-      <p class="body" style="margin-top:18px">${T('미국 특허를 획득한 비지도학습 클러스터링 엔진을 미국과 한국 연구진이 직접 연구해 만들었습니다. 스스로 패턴을 학습해 신·변종 위협을 포착합니다. 자체 학습한 SLM을 이용해 AI 에이전트가 상시 조사하고, 보안팀의 판단과 대응을 돕습니다.', 'Our unsupervised clustering engine was researched and built in-house by our teams in the US and Korea. It learns patterns on its own to catch new and evolving threats. AI agents running our own trained SLM investigate around the clock, helping security teams decide and respond.')}</p>
-      ${T('<div class="stat"><div><b>미국 특허</b><span>실시간 증분 클러스터링</span></div></div>', '')}
+      <p class="body" style="margin-top:18px">${T('미국 특허를 획득한 비지도학습 클러스터링 엔진을 미국과 한국 연구진이 직접 연구해 만들었습니다. 스스로 패턴을 학습해 신·변종 위협을 포착합니다. 자체 학습한 SLM을 이용해 AI 에이전트가 상시 조사하고, 보안팀의 판단과 대응을 돕습니다.', 'Our U.S.-patented unsupervised clustering engine was researched and built in-house by our teams in the US and Korea. It learns patterns on its own to catch new and evolving threats. AI agents running our own trained SLM investigate around the clock, helping security teams decide and respond.')}</p>
+      ${T('<div class="stat"><div><b>미국 특허</b><span>실시간 증분 클러스터링</span></div></div>', '<div class="stat"><div><b>U.S. patent</b><span>Real-time incremental clustering</span></div></div>')}
       <a class="link" href="${href('/research')}">${T('연구 자세히 보기', 'Explore our research')} →</a>
     </div>
     ${vid('home-04.mp4', 'rv')}
@@ -399,7 +420,7 @@ P.about = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="home" class="grad-soft">
   <div class="wrap">
     <div class="sec-h rv" style="margin-bottom:0">
       <div class="label">Vision</div>
@@ -409,7 +430,7 @@ P.about = () => `
   </div>
 </section>
 
-<section>
+<section data-cue="home">
   <div class="wrap">
     <div class="sec-h rv">
       <div class="label">How we work</div>
@@ -423,7 +444,7 @@ P.about = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="home" class="grad-soft">
   <div class="wrap">
     <div class="rv" style="max-width:760px">
       <div class="label">Locations</div>
@@ -447,7 +468,7 @@ P.research = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="unsup" class="grad-soft">
   <div class="wrap split">
     <div class="rv">
       <div class="label">${T('왜 비지도학습인가', 'Why unsupervised learning')}</div>
@@ -460,7 +481,7 @@ P.research = () => `
   </div>
 </section>
 
-<section>
+<section data-cue="unsup">
   <div class="wrap split rev">
     <div class="rv">
       <div class="label">${T('클러스터링으로 이상 찾기', 'Anomaly detection with clustering')}</div>
@@ -472,10 +493,10 @@ P.research = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="incr" class="grad-soft">
   <div class="wrap">
     <div class="sec-h rv" style="max-width:none;margin-bottom:0">
-      <div class="label">${T('실시간 증분 클러스터링 · 미국 특허', 'Incremental clustering')}</div>
+      <div class="label">${T('실시간 증분 클러스터링 · 미국 특허', 'Incremental clustering · U.S. patent')}</div>
       <h2>${T('새 데이터를 계속 배우는 실시간 클러스터링', 'Clustering that keeps learning from new data in real time')}</h2>
       <div class="grid g2" style="margin-top:20px;gap:clamp(20px,3vw,48px)">
         <p class="body">${T('일반적인 방식은 모델을 주기마다 처음부터 다시 만듭니다. 그 사이에 들어온 데이터는 다음 재학습 때까지 반영되지 않고, 그동안은 이전 모델로 판단합니다.', 'The usual approach rebuilds models from scratch on a schedule. Data that arrives in between waits for the next rebuild, and until then decisions rest on an outdated model.')}</p>
@@ -499,7 +520,7 @@ P.research = () => `
   </div>
 </section>
 
-<section>
+<section data-cue="invest">
   <div class="wrap">
     <div class="sec-h rv">
       <div class="label">${T('AI와 사람의 역할', 'AI and people')}</div>
@@ -577,12 +598,12 @@ P.products = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="platform" class="grad-soft">
   <div class="wrap">
     <div class="sec-h rv">
       <div class="label">Full-stack</div>
       <h2>${T('풀스택 보안 플랫폼으로 빈틈없이 안전하게', 'Full-stack security. No blind spots.')}</h2>
-      <p class="body" style="margin-top:18px">${T('NDR과 EDR, 클라우드를 잇는 XDR 구조에서 AI가 위협을 찾고 스스로 조사하여 흩어진 보안을 하나의 플랫폼으로 연결합니다. AI가 스스로 배우고 조사해 보안팀의 판단을 돕고, 조직이 쓰는 AI 에이전트로부터도 자산을 지킵니다.', 'In an XDR architecture that ties together NDR, EDR, and the cloud, AI finds threats and investigates them on its own, bringing scattered security onto one platform. It learns and investigates by itself to support your security team’s decisions, and protects your assets from the AI agents your organization uses.')}</p>
+      <p class="body" style="margin-top:18px">${T('네트워크·단말·클라우드를 하나의 플랫폼에서 보고, AI가 위협을 찾고 스스로 조사하여 흩어진 보안을 하나로 연결합니다. AI가 스스로 배우고 조사해 보안팀의 판단을 돕고, 조직이 쓰는 AI 에이전트로부터도 자산을 지킵니다.', 'Network, endpoint, and cloud in one platform: AI finds threats and investigates them on its own, bringing scattered security together. It learns and investigates by itself to support your security team’s decisions, and protects your assets from the AI agents your organization uses.')}</p>
     </div>
     <div class="rows rv">
       <div class="r"><b>${T('보호 범위', 'Coverage')}</b><span>${T('네트워크 · 클라우드 · 단말', 'Network · Cloud · Endpoint')}</span></div>
@@ -593,7 +614,7 @@ P.products = () => `
   </div>
 </section>
 
-<section>
+<section data-cue="invest">
   <div class="wrap">
     <div class="sec-h rv">
       <div class="label">AI Agent</div>
@@ -607,7 +628,7 @@ P.products = () => `
   </div>
 </section>
 
-<section class="grad-soft">
+<section data-cue="platform" class="grad-soft">
   <div class="wrap">
     <div class="grid g3">
       ${card(T('흩어진 신호를 이어 위협의 흐름을 봅니다', 'Connect scattered signals to see how a threat moves'), T('네트워크의 의심 활동을 단말 내부 기록, 클라우드 활동과 함께 살피고, 비지도학습 클러스터링으로 평소 모습을 배워 처음 보는 공격도 찾아냅니다.', 'It reviews suspicious network activity alongside endpoint records and cloud activity, and uses unsupervised clustering to learn what normal looks like, so even never-before-seen attacks surface.'), T('탐지', 'Detection'))}
@@ -617,7 +638,7 @@ P.products = () => `
   </div>
 </section>
 
-<section>
+<section data-cue="modules">
   <div class="wrap">
     <div class="sec-h rv">
       <div class="label">Modules</div>
@@ -627,7 +648,7 @@ P.products = () => `
   </div>
 </section>
 
-<section class="tight">
+<section data-cue="unsup" class="tight">
   <div class="wrap grid g2">
     <div class="card rv" style="padding:40px 36px">
       <div class="k">${T('원천기술', 'Core technology')}</div>
@@ -658,7 +679,7 @@ P.news = () => `
     ${T('', '<p class="lead">Articles are in Korean.</p>')}
   </div>
 </section>
-<section class="grad" style="padding-top:24px">
+<section data-cue="home" class="grad" style="padding-top:24px">
   <div class="wrap">${newsList(NEWS.length)}</div>
 </section>`;
 
@@ -704,6 +725,7 @@ function render() {
   window.scrollTo(0, 0);
   observe();
   onScroll();
+  cueKey = null; document.getElementById('cue').classList.remove('on'); setTimeout(cueTick, 50);
 }
 
 let io;
@@ -715,6 +737,53 @@ function observe() {
 function onScroll() { document.getElementById('hdr').classList.toggle('solid', scrollY > 24); }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('hashchange', render);
+
+// 제품 사이트 안내 카드: 섹션을 어느 정도 읽으면 그 내용에 맞는 제품 페이지를 권함
+const CUES = {
+  unsup:    ['이 기술로 위협을 찾는 방법 보기', 'See how this finds threats', '#/tech/unsupervised'],
+  incr:     ['제품에서는 이렇게 씁니다', 'See how the product uses it', '#/tech/unsupervised'],
+  invest:   ['AI가 스스로 조사하는 방식 보기', 'See how the AI investigates on its own', '#/tech/investigation'],
+  platform: ['플랫폼 구성 자세히 보기', 'Explore the platform', '#/platform'],
+  modules:  ['모듈별 기능 자세히 보기', 'See what each module does', '#/platform/modules'],
+  home:     ['클럼엘이 만든 제품 보기', 'See the product ClumL built', ''],
+};
+let cueKey = null, cueOff = sessionStorage.getItem('cueOff') === '1', cueRaf = 0;
+function cueSet() {
+  const c = CUES[cueKey];
+  document.getElementById('cue-a').href = prod(c[2]);
+  document.getElementById('cue-t').textContent = T(c[0], c[1]);
+}
+function cueTick() {
+  cueRaf = 0;
+  const el = document.getElementById('cue');
+  if (cueOff) { el.classList.remove('on'); return; }
+  const vh = innerHeight, y = vh * 0.6;
+  // 읽던 섹션을 충분히 읽었으면 그 섹션의 안내로 바꿈
+  for (const s of document.querySelectorAll('#app section')) {
+    const r = s.getBoundingClientRect();
+    if (r.top < y && r.bottom > y) {
+      const k = s.dataset.cue;
+      if (k && k !== cueKey && (y - r.top) >= Math.min(r.height * 0.35, 420)) { cueKey = k; cueSet(); }
+      break;
+    }
+  }
+  let show = !!cueKey;
+  // 첫 화면, 푸터 근처, 페이지 안의 제품 버튼이 보일 때는 숨김
+  const first = document.querySelector('#app section');
+  if (first && first.getBoundingClientRect().bottom > vh * 0.5) show = false;
+  if (document.getElementById('ftr').getBoundingClientRect().top < vh - 40) show = false;
+  if (show) for (const a of document.querySelectorAll('#app a')) {
+    if (!(a.getAttribute('href') || '').startsWith(PRODUCT_BASE) || a.offsetParent === null) continue;
+    const r = a.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) { show = false; break; }
+  }
+  el.classList.toggle('on', show);
+}
+const cueSoon = () => { if (!cueRaf) cueRaf = requestAnimationFrame(cueTick); };
+addEventListener('scroll', cueSoon, { passive: true });
+addEventListener('resize', cueSoon);
+document.getElementById('cue-x').onclick = () => { cueOff = true; sessionStorage.setItem('cueOff', '1'); cueTick(); };
+
 document.getElementById('burger').onclick = () => {
   const n = document.getElementById('nav');
   n.classList.toggle('open');
