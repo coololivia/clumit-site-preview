@@ -684,6 +684,15 @@ ul.thr li{display:flex;align-items:center;gap:10px;padding:16px 18px;border:1px 
 .thr-note a{color:var(--blue)}
 @media (max-width:1024px){ul.thr{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:420px){ul.thr li{padding:14px;font-size:14.5px}}
+
+/* 도입 페이지: 지원 환경 */
+.spec{margin-top:48px;padding:28px 32px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.02)}
+.spec>b{display:block;font-size:17px;margin-bottom:16px}
+.spec dl{display:grid;grid-template-columns:160px 1fr;gap:12px 24px;margin:0}
+.spec dt{font-size:14px;color:var(--tx3)}
+.spec dd{margin:0;font-size:15px;color:var(--tx2);line-height:1.6}
+.spec .more{display:inline-block;margin-top:18px;font-size:14px;color:var(--blue)}
+@media (max-width:680px){.spec{padding:22px 20px}.spec dl{grid-template-columns:1fr;gap:4px}.spec dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -778,10 +787,10 @@ const FLOW = [
 const MODS = {
   sensor:['Clumit Sensor','Network and cloud sensor','Collects network traffic and cloud activity logs. It captures HTTP, TLS, DNS, and connection records for analysis, and keeps all raw data in a single store you can query by any condition. It parses traffic at the protocol level and analyzes encrypted traffic without decryption. Every module shares this store.',70.6,22.1],
   endpoint:['Clumit Endpoint','Endpoint and server collection and response','Collects execution and logon history, installed software, open ports, and local account status. It isolates hosts, kills processes, quarantines files, and blocks execution on the endpoint according to policy, and accepts only signed commands. It also gathers alerts from existing security products, installs with your current deployment tools, and supports VDI. Endpoint behavior is correlated with the same device’s network activity.',58.5,12.8],
-  asset:['Clumit Asset','Identifies and tracks devices and accounts','Identifies the device and account behind each event from network traffic alone, even when IPs change. It builds the asset inventory automatically, classifies type, OS, and role (DC, DNS, web, DB, and more), and alerts on new devices and services, role changes, and accounts signing in from new devices. It also detects ARP/DHCP mismatches and rogue DHCP servers.',50.6,36],
+  asset:['Clumit Asset','Identifies and tracks devices and accounts','Identifies the device and account behind each event from network traffic alone, even when IPs change. It builds the asset inventory automatically, classifies type, OS, and role (DC, DNS, web, DB, and more), and alerts on new devices and services, role changes, and accounts signing in from new devices. It also detects ARP/DHCP mismatches and rogue DHCP servers, and shows known vulnerabilities (CVEs) for open services and software versions.',50.6,36],
   defense:['Clumit Defense','Threat detection, triage, and response','AI detection models based on unsupervised, semi-supervised, and supervised learning, together with scenario, signature, and IoC detection, find both novel and known threats, group related detections into threat stories, and surface first what several models agree on. When policy allows, it blocks and isolates automatically through firewall, SOAR, and endpoint integrations; other actions run after approval, every execution is logged, and repeated responses run as playbooks.',23.8,56.2],
   investigation:['Clumit Investigation','AI agent for threat investigation','Starts investigating as soon as a detection appears, without being asked, and decides whether it is a real threat or a false positive. It checks raw data that was never flagged and extends the investigation to related devices, finding threats the initial detection missed. It reasons with an SLM, attaches evidence, a risk rating, and recommended actions to every conclusion, and marks anything it could not verify as unverified.',67.5,55.4],
-  insight:['Clumit Insight','LLM-based analysis and reporting','Explains what happened, how serious it is, and what to do, in that order. It rates risk with MITRE ATT&CK mapping and supporting indicators, and produces daily, weekly, and monthly reports automatically. You can drill from the executive summary to the threat story and down to raw events, using the language model you choose: a frontier LLM, a customer-hosted model, or an open-weight model.',39.4,67.9],
+  insight:['Clumit Insight','LLM-based analysis and reporting','Explains what happened, how serious it is, and what to do, in that order. It rates risk with MITRE ATT&CK mapping and supporting indicators, and produces daily, weekly, and monthly reports automatically. You can drill from the executive summary to the threat story and down to raw events; every sentence links to its source records through verified citations, and reports read in expert or plain-language view. It uses the language model you choose: a frontier LLM, a customer-hosted model, or an open-weight model.',39.4,67.9],
   guard:['Clumit Guard','Monitors and controls AI agent behavior','Detects LLMs and AI agents acting outside policy, and inspects what is sent to AI for sensitive data and prompt injection, then warns, blocks, or masks it. <a href="#/guard" style="color:var(--blue)">Clumit Guard →</a>',21.9,15.1]
 };
 const MOD_ORDER=['sensor','endpoint','asset','defense','investigation','insight','guard'];
@@ -1073,7 +1082,8 @@ const TECH = [
     'Scenario-based detection: DNS tunneling, Tor connections, domain generation algorithms (DGA), RDP/FTP/LDAP brute force, port scans, external DDoS, crypto-mining pool connections, and more',
     'Signature and indicator of compromise (IoC) detection: more than 40,000 public detection rules in Suricata, Sigma, and YARA formats, 25 feeds from 17 providers, more than 1.3 million IoCs',
     'Cross-validation across multiple detection models, with higher priority for threats several models agree on',
-    'Correlation of related detection events into threat stories, ranked by rules and then re-ranked by LLM analysis',
+    'Correlation of related detection events into threat stories, ranked by rules and then re-ranked by LLM analysis; the same attack across many devices is merged into one campaign',
+    'No detection model is switched off to cut volume, and low-ranked detections are never deleted',
     'Integration with firewalls, SOAR, and endpoints; automated response within policy, human approval outside it, and response execution logging']],
   ['data','One dataset, one identity framework','Natively built from collection to response, so every module works from the same raw data and the same device and account identities.',[
     'Unified telemetry across networks, endpoints, cloud, and applications',
@@ -1113,6 +1123,11 @@ P.deploy = () => phero('Deployment','<span class="ln">Air-gapped or cloud.</span
     <div class="card rec"><span class="badge">Recommended for finance and segregated networks</span><h3>Hybrid</h3><p class="body">Detection and investigation stay on the isolated network; only pseudonymized results go to the reporting LLM on the external network. Designed for network-segregated environments and Korea’s N2SF framework.</p><div class="row"><b>Reporting LLM</b>Customer-hosted model or frontier LLM</div><div class="row"><b>Best for</b>Financial institutions, network-segregated organizations</div></div>
   </div>
   <div class="card rv tsec"><div><b>Transport security</b><p class="body">Every Clumit-controlled connection is TLS 1.3-only and uses hybrid classical and post-quantum key exchange (ML-KEM). The ML-DSA standard signature algorithm is applied, and software packages are dual-signed.</p></div><a class="more" href="#/tech/pqc">Post-quantum cryptography →</a></div>
+</div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">Your running environment</span> <span class="ln">stays as it is</span></h2></div>
+  <div class="grid g3 rv"><div class="cell"><h3>Out of the traffic path</h3><p class="body">Sensors receive only copied traffic, so a sensor failure never affects the production network.</p></div><div class="cell"><h3>No kernel driver</h3><p class="body">The endpoint agent runs in user space and uses no kernel driver of its own.</p></div><div class="cell"><h3>Alongside your EDR</h3><p class="body">Runs on endpoints that already have another EDR.</p></div><div class="cell"><h3>Your deployment tools</h3><p class="body">Installs through your existing tools such as GPO, MDM, or PMS.</p></div><div class="cell"><h3>No internet to install</h3><p class="body">A single installer holds every component, so installation needs no internet.</p></div><div class="cell"><h3>Rolls back on failure</h3><p class="body">A failed update returns to the previous version automatically.</p></div></div>
+  <div class="spec rv"><b>Supported environments</b><dl><dt>Endpoints</dt><dd>Windows 10 and 11, Windows Server 2019, 2022, 2025, Linux (Ubuntu, Debian, RHEL family), macOS (Apple Silicon)</dd><dt>Virtual and containers</dt><dd>VDI (Citrix, VMware Horizon, Azure Virtual Desktop), containers and Kubernetes</dd><dt>Network capture</dt><dd>Mirror port, TAP, NPB · 1/10/40GbE · IPv4 and IPv6</dd><dt>AI inference</dt><dd>Apple Silicon Mac or Linux server with GPU</dd><dt>Console</dt><dd>Web (HTTPS) · Chrome, Edge, Firefox, Safari</dd></dl></div>
 </div></section>
 <section class="divider"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">Keep zones separate.</span> <span class="ln"><span class="ln">Control</span> <span class="ln">every transfer.</span></span></h2></div>

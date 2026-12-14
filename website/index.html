@@ -696,6 +696,15 @@ ul.thr li{display:flex;align-items:center;gap:10px;padding:16px 18px;border:1px 
 .thr-note a{color:var(--blue)}
 @media (max-width:1024px){ul.thr{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:420px){ul.thr li{padding:14px;font-size:14.5px}}
+
+/* 도입 페이지: 지원 환경 */
+.spec{margin-top:48px;padding:28px 32px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.02)}
+.spec>b{display:block;font-size:17px;margin-bottom:16px}
+.spec dl{display:grid;grid-template-columns:160px 1fr;gap:12px 24px;margin:0}
+.spec dt{font-size:14px;color:var(--tx3)}
+.spec dd{margin:0;font-size:15px;color:var(--tx2);line-height:1.6}
+.spec .more{display:inline-block;margin-top:18px;font-size:14px;color:var(--blue)}
+@media (max-width:680px){.spec{padding:22px 20px}.spec dl{grid-template-columns:1fr;gap:4px}.spec dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -790,10 +799,10 @@ const FLOW = [
 const MODS = {
   sensor:['Clumit Sensor','네트워크·클라우드 센서','네트워크 트래픽과 클라우드 활동 로그를 수집합니다. HTTP, TLS, DNS, 연결 기록 등 분석용 데이터를 확보하고, 원천 데이터를 하나의 저장소에 보관해 조건별로 조회합니다. 프로토콜 단위로 파싱해 수집하고, 암호화된 트래픽은 복호화 없이 분석합니다. 모든 모듈이 이 저장소를 함께 씁니다.',79,22],
   endpoint:['Clumit Endpoint','단말·서버 수집 및 대응','실행·접속 기록, 설치 프로그램, 열린 포트, 로컬 계정 상태를 수집합니다. 격리, 프로세스 종료, 파일 격리, 실행 전 차단을 정책에 따라 단말에서 하고, 서명된 명령만 받습니다. 기존 보안 제품이 있는 단말은 그 제품의 경보도 함께 모으고, 쓰던 배포 도구로 설치하며 VDI도 지원합니다. 단말 내부 행위를 같은 장치의 네트워크 활동과 이어 분석합니다.',65,11],
-  asset:['Clumit Asset','장치·계정 식별 및 추적','IP가 바뀌어도 그 시각의 장치와 계정을 네트워크 트래픽만으로 찾아냅니다. 자산 목록을 자동으로 만들고 종류·OS·역할(DC·DNS·웹·DB 등)을 분류하며, 새 장치·서비스, 역할 변화, 계정의 새 장치 접속을 알립니다. ARP와 DHCP의 불일치, 허가되지 않은 DHCP 서버도 탐지합니다.',57,40],
+  asset:['Clumit Asset','장치·계정 식별 및 추적','IP가 바뀌어도 그 시각의 장치와 계정을 네트워크 트래픽만으로 찾아냅니다. 자산 목록을 자동으로 만들고 종류·OS·역할(DC·DNS·웹·DB 등)을 분류하며, 새 장치·서비스, 역할 변화, 계정의 새 장치 접속을 알립니다. ARP와 DHCP의 불일치, 허가되지 않은 DHCP 서버도 탐지합니다. 열린 서비스와 소프트웨어 버전별 알려진 취약점(CVE)도 보여 줍니다.',57,40],
   defense:['Clumit Defense','위협 탐지·선별·대응','비지도·준지도·지도학습 기반 AI 탐지 모델과 시나리오·시그니처·침해 지표(IoC) 탐지로 신·변종과 알려진 위협을 찾고, 연관된 탐지를 위협 스토리로 묶어 여러 모델이 확인한 위협을 먼저 보여 줍니다. 정책에 맞으면 방화벽·SOAR·단말 연동으로 자동 차단·격리하고, 그 밖은 담당자 승인 후 실행하며, 실행 결과를 기록합니다. 반복되는 대응은 플레이북으로 처리합니다.',30,66],
   investigation:['Clumit Investigation','위협 조사 AI 에이전트','탐지가 나오면 요청 없이 조사를 시작해 진짜 위협인지 오탐인지 가립니다. 탐지되지 않은 원천 데이터까지 확인하고 관련 장치로 조사를 넓혀, 처음 탐지에서 놓친 위협까지 찾습니다. SLM으로 추론하고, 모든 판단에 근거를 붙여 위험도와 권고 대응 조치를 함께 남기며, 확인하지 못한 범위도 그대로 표시합니다.',75,64],
-  insight:['Clumit Insight','LLM 기반 분석 보고','무슨 일이 있었는지, 얼마나 위험한지, 무엇을 해야 하는지 차례로 씁니다. MITRE ATT&CK 매핑과 근거 지표로 위험도를 판정하고, 일·주·월 보고서를 자동으로 만듭니다. 경영진 요약에서 위협 스토리, 원천 이벤트까지 한 흐름으로 확인하며, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 고객이 고른 언어 모델을 씁니다.',45,80],
+  insight:['Clumit Insight','LLM 기반 분석 보고','무슨 일이 있었는지, 얼마나 위험한지, 무엇을 해야 하는지 차례로 씁니다. MITRE ATT&CK 매핑과 근거 지표로 위험도를 판정하고, 일·주·월 보고서를 자동으로 만듭니다. 경영진 요약에서 위협 스토리, 원천 이벤트까지 한 흐름으로 확인합니다. 보고서의 문장은 검증된 인용으로 원천 기록에 이어지고, 전문가용과 쉽게 보기 중에서 골라 읽으며, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 고객이 고른 언어 모델을 씁니다.',45,80],
   guard:['Clumit Guard','AI 에이전트 행동 감시 및 제어','LLM과 AI 에이전트의 정책 이탈 행동을 찾아내고, AI에 전달되는 내용에서 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다. <a href="#/guard" style="color:var(--blue)">Clumit Guard 페이지 →</a>',26,15]
 };
 const MOD_ORDER=['sensor','endpoint','asset','defense','investigation','insight','guard'];
@@ -1086,7 +1095,8 @@ const TECH = [
     '시나리오 기반 탐지: DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등',
     '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA 형식의 공개 탐지 규칙 4만 개 이상, 17개 제공처의 25개 피드, 130만 건 이상의 IoC',
     '복수 탐지 모델의 결과를 교차 검증하고, 여러 모델이 함께 가리킨 위협의 우선순위를 올림',
-    '연관 탐지 이벤트를 하나의 위협 스토리로 통합, 규칙으로 정렬한 뒤 LLM 분석으로 다시 정렬',
+    '연관 탐지 이벤트를 하나의 위협 스토리로 통합, 규칙으로 정렬한 뒤 LLM 분석으로 다시 정렬. 여러 장치에 걸친 같은 공격은 캠페인으로 통합',
+    '탐지를 줄이려고 탐지 모델을 끄지 않고, 순위가 낮은 탐지도 지우지 않음',
     '방화벽·SOAR·엔드포인트 연동, 정책에 따른 자동 대응과 정책 밖 조치의 승인 절차, 대응 실행 결과 기록']],
   ['data','하나의 데이터, 하나의 식별 체계','수집부터 대응까지 자체 개발한 구조라, 모든 모듈이 같은 원천 데이터와 같은 장치·계정 식별 체계를 씁니다.',[
     '네트워크·단말·클라우드·애플리케이션 데이터 통합 수집',
@@ -1126,6 +1136,11 @@ P.deploy = () => phero('도입','<span class="ln">폐쇄망부터 클라우드�
     <div class="card rec"><span class="badge">금융·망분리 기관 권장</span><h3>Hybrid</h3><p class="body">탐지·조사는 폐쇄망에 두고, 가명 처리한 결과만 외부망의 보고용 LLM으로 보냅니다. 한국 망분리 환경과 N2SF 기준에 맞춰 설계했습니다.</p><div class="row"><b>보고용 LLM</b>고객 구축 모델 또는 프런티어 LLM</div><div class="row"><b>적용 대상</b>금융 기관, 망분리 기업·기관</div></div>
   </div>
   <div class="card rv tsec"><div><b>전송 보안</b><p class="body">Clumit이 통제하는 모든 연결은 TLS 1.3 전용이며, 기존 암호와 양자내성암호를 결합한 키 교환(ML-KEM)을 씁니다. 표준 서명 알고리즘 ML-DSA를 적용하고, 설치 패키지는 이중 서명합니다.</p></div><a class="more" href="#/tech/pqc">양자내성암호 →</a></div>
+</div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">운영 중인 환경은</span> <span class="ln">그대로 둡니다</span></h2></div>
+  <div class="grid g3 rv"><div class="cell"><h3>운영 트래픽에 끼지 않습니다</h3><p class="body">센서는 복사된 트래픽만 받아, 센서에 장애가 나도 운영망에 영향이 없습니다.</p></div><div class="cell"><h3>커널 드라이버 없이</h3><p class="body">단말 에이전트는 사용자 공간에서 동작하고 자체 커널 드라이버를 쓰지 않습니다.</p></div><div class="cell"><h3>쓰던 EDR과 함께</h3><p class="body">기존 EDR이 있는 단말에서도 함께 운영합니다.</p></div><div class="cell"><h3>쓰던 배포 도구로</h3><p class="body">GPO, MDM, PMS 등 고객의 배포 도구로 단말에 설치합니다.</p></div><div class="cell"><h3>인터넷 없이 설치</h3><p class="body">실행 파일 하나에 모든 구성 요소가 들어 있어 설치에 인터넷이 필요 없습니다.</p></div><div class="cell"><h3>실패하면 되돌립니다</h3><p class="body">갱신에 실패하면 이전 판으로 자동으로 돌아갑니다.</p></div></div>
+  <div class="spec rv"><b>지원 환경</b><dl><dt>단말</dt><dd>Windows 10·11, Windows Server 2019·2022·2025, Linux(Ubuntu·Debian·RHEL 계열), macOS(Apple Silicon)</dd><dt>가상화·컨테이너</dt><dd>VDI(Citrix, VMware Horizon, Azure Virtual Desktop), 컨테이너·Kubernetes</dd><dt>네트워크 수집</dt><dd>미러 포트, TAP, NPB · 1/10/40GbE · IPv4·IPv6</dd><dt>AI 추론 장비</dt><dd>Apple Silicon Mac 또는 GPU를 갖춘 Linux 서버</dd><dt>관리 화면</dt><dd>웹(HTTPS) · Chrome, Edge, Firefox, Safari</dd></dl><a class="more" href="#/resources">상세 사양은 데이터시트 →</a></div>
 </div></section>
 <section class="divider"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">영역을 나누고,</span> <span class="ln">오가는 데이터를 통제합니다</span></h2></div>
