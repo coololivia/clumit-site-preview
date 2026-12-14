@@ -1185,7 +1185,7 @@ P.demo = () => phero('제품 둘러보기','<span class="ln"><span class="ln">�
 P.resources = () => phero('자료실','자료실','') + `
 <section class="tight" style="padding-top:0"><div class="wrap">
   <div class="res rv">
-    ${[['Clumit Security Platform 제품 소개','풀스택 보안 플랫폼 모듈 구성과 핵심 기술 요약','assets/docs/clumit-security-platform-leaflet.pdf','assets/docs/clumit-leaflet-cover.jpg'],['Clumit Security Platform Datasheet','도입 검토를 위한 기능·아키텍처·기술 사양',null,null]].map(r=>`
+    ${[['Clumit Security Platform 제품 소개','풀스택 보안 플랫폼 모듈 구성과 핵심 기술 요약','assets/docs/clumit-security-platform-leaflet.pdf','assets/docs/clumit-leaflet-cover.jpg'],['Clumit Security Platform Datasheet','도입 검토를 위한 기능·아키텍처·기술 사양','assets/docs/clumit-security-platform-datasheet.pdf','assets/docs/clumit-datasheet-cover.jpg']].map(r=>`
     <div class="card">${r[3]?`<div class="pdf cov"><img src="${r[3]}" alt="${r[0]} 표지" loading="lazy"></div>`:`<div class="pdf"><img src="assets/clumit-logo-dark.svg" alt=""><b>${r[0]}</b></div>`}<h3>${r[0]}</h3>${r[1]?`<p class="body">${r[1]}</p>`:''}${r[2]?`<button type="button" class="btn btn-g dl" data-doc="${r[0]}" data-file="${r[2]}">다운로드</button>`:`<button type="button" class="btn btn-g dl-soon" disabled>준비 중</button>`}</div>`).join('')}
   </div>
   <div class="dlm" hidden><div class="dlm-box" role="dialog" aria-modal="true" aria-label="자료 다운로드"><button type="button" class="dlm-x" aria-label="닫기">×</button>
