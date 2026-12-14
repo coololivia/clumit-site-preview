@@ -648,8 +648,7 @@ h1.hero,h1.page,.slogan p b,.stat .num{background:none;-webkit-background-clip:b
 header.top{font-family:"Google Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 
 /* 제품 둘러보기·로그인·자료실 숨김 (다시 보이려면 이 줄 삭제) */
-a[href$="#/demo"],a[href$="#/login"],a[href$="#/resources"]{display:none!important}
-li:has(> a[href$="#/resources"]){display:none!important}
+a[href$="#/demo"],a[href$="#/login"]{display:none!important}
 
 /* 위협 정보 수치 4개 */
 .stats.s4{grid-template-columns:repeat(4,1fr)}
@@ -667,6 +666,16 @@ li:has(> a[href$="#/resources"]){display:none!important}
 .foot2 .fco{margin-right:auto;margin-left:clamp(40px,10vw,160px)}
 .foot2 .fco ul{display:flex;flex-direction:column;gap:0}
 @media (max-width:680px){.foot2{flex-direction:column;align-items:flex-start}.foot2 .fco{margin:8px 0 0}}
+
+/* 자료실: 표지 이미지 */
+.pdf.cov{padding:0;overflow:hidden;background:#0c0d0e}
+.pdf.cov::after{display:none}
+.pdf.cov img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:1;margin:0}
+.res .card .dl-soon{margin-top:auto;width:max-content;opacity:.5;cursor:default}
+@media (max-width:680px){.res .card .pdf.cov{padding:0}.res .card .pdf.cov img{height:100%}.res .card .dl-soon{margin-top:6px;padding:7px 14px;font-size:14px}}
+
+/* 자료실 표지: 사방 1px 테두리 */
+.res .card .pdf{border:1px solid var(--line2)}
 </style>
 </head>
 <body>
@@ -825,7 +834,7 @@ const nextStep = (kind) => {
   const C={
     platform:{h:LN('귀사 환경에서','직접 확인하세요'),p:'환경 구성부터 결과 분석까지 지원, 상세한 분석 보고서 제공',b:`<a class="btn btn-p btn-lg" href="#/demo">제품 둘러보기</a><a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a>`},
     poc:{h:LN('귀사 환경에서','직접 확인하세요'),p:'환경 구성부터 결과 분석까지 지원, 상세한 분석 보고서 제공',b:`<a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a>`},
-    tech:{h:'기술 미팅',p:'CISO·보안실 대상 아키텍처 심화 세션 (2시간)<br><span class="muted">기술 미팅은 NDA 후 구체적인 기술 디테일을 공유하며, 보안 검증 결과와 인증 자료, 맞춤형 솔루션 설계를 제공합니다.</span>',b:`<a class="btn btn-p btn-lg" href="#/contact?t=tech">기술 미팅 신청</a><a class="btn btn-g btn-lg" href="#/resources">백서 · AI for Anomaly Detection</a>`}
+    tech:{h:'기술 미팅',p:'CISO·보안실 대상 아키텍처 심화 세션 (2시간)<br><span class="muted">기술 미팅은 NDA 후 구체적인 기술 디테일을 공유하며, 보안 검증 결과와 인증 자료, 맞춤형 솔루션 설계를 제공합니다.</span>',b:`<a class="btn btn-p btn-lg" href="#/contact?t=tech">기술 미팅 신청</a>`}
   }[kind];
   return `<section class="final next"><div class="wrap"><h2 class="sec">${C.h}</h2><p class="lead">${C.p}</p><div class="hero-ctas">${C.b}</div></div></section>`;
 };
@@ -1146,15 +1155,14 @@ P.demo = () => phero('제품 둘러보기','<span class="ln"><span class="ln">�
 P.resources = () => phero('자료실','자료실','') + `
 <section class="tight" style="padding-top:0"><div class="wrap">
   <div class="res rv">
-    ${[['리플렛','Clumit Security Platform 소개'],['제품 소개서','모듈별 역할, 핵심 기술, 도입 구성'],['백서','AI for Anomaly Detection']].map(r=>`
-    <div class="card"><div class="pdf"><img src="assets/clumit-logo-dark.svg" alt=""><b>${r[0]==='백서'?r[1]:r[0]}</b></div><span class="type">PDF</span><h3>${r[0]}</h3><p class="body">${r[1]}</p><button type="button" class="btn btn-g dl" data-doc="${r[0]}">다운로드</button></div>`).join('')}
+    ${[['Clumit Security Platform 제품 소개','풀스택 보안 플랫폼 모듈 구성과 핵심 기술 요약','assets/docs/clumit-security-platform-leaflet.pdf','assets/docs/clumit-leaflet-cover.jpg'],['Clumit Security Platform Datasheet','도입 검토를 위한 기능·아키텍처·기술 사양',null,null]].map(r=>`
+    <div class="card">${r[3]?`<div class="pdf cov"><img src="${r[3]}" alt="${r[0]} 표지" loading="lazy"></div>`:`<div class="pdf"><img src="assets/clumit-logo-dark.svg" alt=""><b>${r[0]}</b></div>`}<h3>${r[0]}</h3>${r[1]?`<p class="body">${r[1]}</p>`:''}${r[2]?`<button type="button" class="btn btn-g dl" data-doc="${r[0]}" data-file="${r[2]}">다운로드</button>`:`<button type="button" class="btn btn-g dl-soon" disabled>준비 중</button>`}</div>`).join('')}
   </div>
   <div class="dlm" hidden><div class="dlm-box" role="dialog" aria-modal="true" aria-label="자료 다운로드"><button type="button" class="dlm-x" aria-label="닫기">×</button>
     <h3>자료 다운로드 · <span class="doc"></span></h3><p class="sub">아래 정보를 남기시면 바로 내려받을 수 있습니다.</p>
-    <form class="form" onsubmit="return fakeSubmit(event)">
+    <form class="form" onsubmit="return dlSubmit(event)">
       <div class="dlm-grid"><label>이름<input name="name" required autocomplete="name"></label><label>전화번호<input name="phone" type="tel" required autocomplete="tel"></label><label>이메일<input name="email" type="email" required autocomplete="email"></label><label>회사명<input name="company" required autocomplete="organization"></label></div>
       <div class="dlm-agree"><label><input type="checkbox" name="agree" required>개인정보 수집에 동의합니다</label><a href="https://www.cluml.com/ko/privacy-policy" target="_blank" rel="noopener">더 보기 ▸</a></div>
-      <div class="dlm-bot">자동 입력 방지 확인 ${D('Cloudflare Turnstile 연결 예정')}</div>
       <button class="btn btn-p btn-lg" type="submit">다운로드</button>
     </form></div></div>
 </div></section>`;
@@ -1188,6 +1196,7 @@ P.login = () => `<section style="min-height:70vh;display:grid;place-items:center
 </div></section>`;
 
 /* ---------- router ---------- */
+function dlSubmit(e){e.preventDefault();const m=e.target.closest('.dlm');const a=document.createElement('a');a.href=m.dataset.file;a.download=m.dataset.name;document.body.appendChild(a);a.click();a.remove();m.hidden=true;e.target.reset();toast('다운로드를 시작합니다.');return false}
 function fakeSubmit(e){e.preventDefault();toast('접수 기능은 연결 전입니다. 화면 확인용입니다.');return false}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
 function render(){
@@ -1220,7 +1229,7 @@ addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('input[
 /* 자료 다운로드 모달 */
 function dlModal(){let m=[...document.querySelectorAll('.dlm')].find(x=>x.parentElement!==document.body);if(m){document.querySelectorAll('body>.dlm').forEach(x=>x.remove());document.body.appendChild(m)}return m||document.querySelector('body>.dlm')}
 addEventListener('hashchange',()=>document.querySelectorAll('body>.dlm').forEach(x=>x.remove()));
-addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('.dl');if(b){const m=dlModal();if(!m)return;m.querySelector('.doc').textContent=b.dataset.doc;m.hidden=false;m.querySelector('input').focus({preventScroll:true});return}const m=document.querySelector('body>.dlm');if(m&&(t===m||t.closest('.dlm-x')))m.hidden=true});
+addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('.dl');if(b){const m=dlModal();if(!m)return;m.querySelector('.doc').textContent=b.dataset.doc;m.dataset.file=b.dataset.file||'';m.dataset.name=b.dataset.doc+'.pdf';m.hidden=false;m.querySelector('input').focus({preventScroll:true});return}const m=document.querySelector('body>.dlm');if(m&&(t===m||t.closest('.dlm-x')))m.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.dlm');if(m)m.hidden=true}});
 
 /* 구성 페이지 모바일 탭 */
