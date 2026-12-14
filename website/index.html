@@ -674,7 +674,7 @@ li:has(> a[href$="#/resources"]){display:none!important}
       <li><a href="#/tech" data-r="tech">Technology</a></li>
       <li><button data-r="deploy" onclick="location.hash='#/editions'">Deployment<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
         <div class="dd">
-          <a href="#/editions">구성 방법<span>플랫폼 전체 또는 XDR · NDR · EDR · SIEM · AI 에이전트 통제 등</span></a>
+          <a href="#/editions">구성 방법<span>플랫폼 전체 또는 XDR · NDR · EDR · AI 에이전트 통제 등</span></a>
           <a href="#/deploy">도입 방식<span>On-premises · SaaS · Hybrid</span></a>
           <a href="#/compare">비교<span>시그니처·룰 기반 탐지, 퍼블릭 클라우드 전용 SaaS와 비교</span></a>
         </div>
@@ -833,14 +833,6 @@ P.home = () => `
 </div></section>
 
 <section class="band g-r"><div class="wrap">
-  <div class="sec-head rv"><h2 class="sec"><span class="ln"><span class="ln">미국 특허를 획득한</span> <span class="ln">비지도학습 원천기술</span></span></h2><p class="lead">클러스터링 엔진을 미국과 한국 연구진이 직접 연구하고 만들었습니다.</p></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">위협 인텔리전스 규모</div> <div class="stats rv">
-    <div class="stat"><div class="num">15개</div><div class="cap">위협 인텔리전스 피드 (10개 제공처)</div></div>
-    <div class="stat"><div class="num">1,000만+</div><div class="cap">침해 지표(IOC)</div></div>
-    <div class="stat"><div class="num">약 70만</div><div class="cap">취약점 카탈로그 (NVD·KEV·EPSS)</div></div>
-  </div>
-</div></section>
-
-<section class="g-l"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">공격은 AI로 빨라지는데,</span> <span class="ln"><span class="ln">보안은 아직</span> <span class="ln">사람의 속도로 움직입니다</span></span></h2></div>
   <div class="grid g4 rv">
     <div class="cell"><h3>룰은 이미 본 공격만 압니다</h3><p class="body">시그니처와 룰은 등록된 패턴에 반응합니다. AI로 매번 모양을 바꾸는 공격이나 정상 통신으로 꾸민 공격은 경보 없이 지나가기 쉽습니다.</p></div>
@@ -848,6 +840,10 @@ P.home = () => `
     <div class="cell"><h3>경보 확인과 보고는 사람 몫입니다</h3><p class="body">여러 시스템의 기록을 대조하고 보고서를 쓰는 사이, 공격은 다음 단계로 넘어갑니다.</p></div>
     <div class="cell"><h3>업무에 쓰는 AI도 위협이 됩니다</h3><p class="body">AI에 민감정보가 전달되거나 프롬프트 인젝션 공격을 받을 수 있습니다.</p></div>
   </div>
+</div></section>
+
+<section class="g-l"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln"><span class="ln">미국 특허를 획득한</span> <span class="ln">비지도학습 원천기술</span></span></h2><p class="lead">클러스터링 엔진을 미국과 한국 연구진이 직접 연구하고 만들었습니다.</p></div>
 </div></section>
 
 <section class="connect band"><div class="wrap">
@@ -876,17 +872,17 @@ P.home = () => `
 <section class="g-r"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">이를 가능하게 하는</span> <span class="ln">핵심 기술</span></h2></div>
   <div class="grid g4 rv">
-    <div class="cell"><span class="n mono">01</span><h3>AI 자율 조사</h3><p class="body">AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.</p><a class="more" href="#/tech/investigation">자세히 →</a></div>
+    <div class="cell"><span class="n mono">01</span><h3>AI 에이전트 위협 조사</h3><p class="body">AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.</p><a class="more" href="#/tech/investigation">자세히 →</a></div>
     <div class="cell"><span class="n mono">02</span><h3>특허 기반 비지도학습</h3><p class="body">정답 없는 보안 데이터에서 정상 패턴을 스스로 학습해, 시그니처 없이 신·변종 위협을 찾습니다.</p><a class="more" href="#/tech/unsupervised">자세히 →</a></div>
     <div class="cell"><span class="n mono">03</span><h3>하나의 데이터, 하나의 식별 체계</h3><p class="body">모든 모듈이 같은 원천 데이터와 같은 장치·계정 식별 체계로 탐지부터 대응까지 이어 처리합니다.</p><a class="more" href="#/tech/data">자세히 →</a></div>
-    <div class="cell"><span class="n mono">04</span><h3>폐쇄망 AI와 자체 SLM</h3><p class="body">보안 특화 SLM으로 폐쇄망 안에서 조사하고 보고합니다. 보안 데이터는 밖으로 나가지 않습니다.</p><a class="more" href="#/tech/ai">자세히 →</a></div>
+    <div class="cell"><span class="n mono">04</span><h3>Clumit 특화 모델과 폐쇄망 AI</h3><p class="body">위협 조사용, AI 에이전트 제어용 특화 모델을 Clumit이 직접 제공합니다. 폐쇄망 안에서 조사하고 보고하며, 보안 데이터는 밖으로 나가지 않습니다.</p><a class="more" href="#/tech/ai">자세히 →</a></div>
   </div>
   <div class="rv" style="margin-top:20px"><a class="more" href="#/tech">핵심 기술 전체 보기 →</a></div>
 </div></section>
 
 <section class="g-r"><div class="wrap">
-  <div class="sec-head rv"><h2 class="sec"><span class="ln">보안의 모든 영역을</span> <span class="ln">하나의 플랫폼에서</span></h2><p class="lead">모든 모듈을 갖춘 하나의 플랫폼입니다. 전체를 쓰거나, XDR · NDR · EDR · SIEM · AI 에이전트 통제 등으로 활용합니다.</p></div>
-  <div class="pframe rv" data-auto="1"><div class="ph"><b>Clumit Security Platform</b></div><div class="ptabs" role="tablist"><button type="button" class="pt" data-k="all" data-use="sensor endpoint asset defense investigation insight guard" data-href="#/platform" data-d="수집부터 AI 에이전트 통제까지, 모든 모듈을 함께 씁니다.">플랫폼 전체</button><button type="button" class="pt" data-k="xdr" data-use="sensor endpoint asset defense investigation insight" data-href="#/editions/xdr" data-d="네트워크, 단말, 클라우드를 연결합니다.">XDR</button><button type="button" class="pt" data-k="ndr" data-use="sensor asset defense investigation insight" data-href="#/editions/ndr" data-d="네트워크 트래픽에서 위협을 찾아 조사합니다.">NDR</button><button type="button" class="pt" data-k="edr" data-use="endpoint asset defense investigation insight" data-href="#/editions/edr" data-d="단말 안의 기록까지 보고 그 자리에서 대응합니다.">EDR</button><button type="button" class="pt" data-k="siem" data-use="" data-href="#/editions/siem" data-d="&lt;span class=&quot;draft todo&quot;&gt;작성 필요&lt;/span&gt;">SIEM</button><button type="button" class="pt" data-k="aiu" data-use="guard" data-href="#/guard" data-d="기업이 쓰는 AI 에이전트의 행동을 감시하고, 민감정보 유출과 프롬프트 인젝션을 막습니다.">AI 에이전트 통제</button><button type="button" class="pt" data-k="mix" data-use="" data-href="#/editions" data-d="이 밖에도 필요한 구성으로 활용할 수 있습니다.">+ 그 밖의 구성</button></div><div class="mtiles"><div class="mt" data-m="sensor"><b>Sensor</b><span>네트워크·클라우드 센서</span></div><div class="mt" data-m="endpoint"><b>Endpoint</b><span>단말·서버 수집 및 대응</span></div><div class="mt" data-m="asset"><b>Asset</b><span>장치·계정 식별 및 추적</span></div><div class="mt" data-m="defense"><b>Defense</b><span>위협 탐지·선별·대응</span></div><div class="mt" data-m="investigation"><b>Investigation</b><span>위협 조사 AI 에이전트</span></div><div class="mt" data-m="insight"><b>Insight</b><span>LLM 기반 분석 보고</span></div><div class="mt" data-m="guard"><b>Guard</b><span>AI 에이전트 행동 감시 및 제어</span></div></div><div class="pres"><div class="pn"></div><div class="pu"></div><div class="pd"></div><a class="pl" href="#/platform">자세히 보기 →</a></div></div>
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">보안의 모든 영역을</span> <span class="ln">하나의 플랫폼에서</span></h2><p class="lead">모든 모듈을 갖춘 하나의 플랫폼입니다. 전체를 쓰거나, XDR · NDR · EDR · AI 에이전트 통제 등으로 활용합니다.</p></div>
+  <div class="pframe rv" data-auto="1"><div class="ph"><b>Clumit Security Platform</b></div><div class="ptabs" role="tablist"><button type="button" class="pt" data-k="all" data-use="sensor endpoint asset defense investigation insight guard" data-href="#/platform" data-d="수집부터 AI 에이전트 통제까지, 모든 모듈을 함께 씁니다.">플랫폼 전체</button><button type="button" class="pt" data-k="xdr" data-use="sensor endpoint asset defense investigation insight" data-href="#/editions/xdr" data-d="네트워크, 단말, 클라우드를 연결합니다.">XDR</button><button type="button" class="pt" data-k="ndr" data-use="sensor asset defense investigation insight" data-href="#/editions/ndr" data-d="네트워크 트래픽에서 위협을 찾아 조사합니다.">NDR</button><button type="button" class="pt" data-k="edr" data-use="endpoint asset defense investigation insight" data-href="#/editions/edr" data-d="단말 안의 기록까지 보고 그 자리에서 대응합니다.">EDR</button><button type="button" class="pt" data-k="ext" data-use="defense" data-href="#/platform/m-defense" data-d="방화벽·SIEM·SOAR 등 이미 쓰는 보안 장비와 연동합니다.">외부 연동</button><button type="button" class="pt" data-k="aiu" data-use="guard" data-href="#/guard" data-d="기업이 쓰는 AI 에이전트의 행동을 감시하고, 민감정보 유출과 프롬프트 인젝션을 막습니다.">AI 에이전트 통제</button><button type="button" class="pt" data-k="mix" data-use="" data-href="#/editions" data-d="이 밖에도 필요한 구성으로 활용할 수 있습니다.">+ 그 밖의 구성</button></div><div class="mtiles"><div class="mt" data-m="sensor"><b>Sensor</b><span>네트워크·클라우드 센서</span></div><div class="mt" data-m="endpoint"><b>Endpoint</b><span>단말·서버 수집 및 대응</span></div><div class="mt" data-m="asset"><b>Asset</b><span>장치·계정 식별 및 추적</span></div><div class="mt" data-m="defense"><b>Defense</b><span>위협 탐지·선별·대응</span></div><div class="mt" data-m="investigation"><b>Investigation</b><span>위협 조사 AI 에이전트</span></div><div class="mt" data-m="insight"><b>Insight</b><span>LLM 기반 분석 보고</span></div><div class="mt" data-m="guard"><b>Guard</b><span>AI 에이전트 행동 감시 및 제어</span></div></div><div class="pres"><div class="pn"></div><div class="pu"></div><div class="pd"></div><a class="pl" href="#/platform">자세히 보기 →</a></div></div>
   <div class="rv" style="margin-top:32px"><a class="btn btn-g btn-lg" href="#/editions">구성 방법 보기 →</a></div>
 </div></section>
 
@@ -909,6 +905,14 @@ P.home = () => `
   </div>
 </div></section>
 
+
+<section class="band g-l"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">이미 알려진 위협도</span> <span class="ln">함께 막습니다</span></h2><p class="lead">처음 보는 공격은 비지도학습으로 찾고, 알려진 위협은 공개 위협 인텔리전스로 함께 걸러 냅니다.</p></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">위협 인텔리전스 규모</div> <div class="stats rv">
+    <div class="stat"><div class="num">15개</div><div class="cap">위협 인텔리전스 피드 (10개 제공처)</div></div>
+    <div class="stat"><div class="num">1,000만+</div><div class="cap">침해 지표(IOC)</div></div>
+    <div class="stat"><div class="num">약 70만</div><div class="cap">취약점 카탈로그 (NVD·KEV·EPSS)</div></div>
+  </div>
+</div></section>
 
 ${closing()}`;
 
@@ -942,7 +946,6 @@ const ED = [
    ['Endpoint','Asset','Defense','Investigation','Insight'],' (추정)',
    '단말의 실행·접속 기록과 상태를 수집하고, 격리·프로세스 종료·파일 격리·실행 전 차단을 정책에 따라 단말에서 실행합니다.',
    'Clumit Sensor를 더하면 네트워크까지 이어집니다.',['endpoint','asset','defense','investigation','insight']],
-  ['siem','SIEM',`SIEM${TODO()}`,null,null,'',null,null,[]],
   ['aiu','AI 에이전트 통제',`AI 에이전트 통제${D('내용 확인 필요')}`,'업무에 LLM과 AI 에이전트를 많이 쓸수록 민감정보 유출과 프롬프트 인젝션 위험이 커집니다.',
    ['Guard'],'',
    'AI 에이전트의 정책 이탈 행동을 찾아내고, 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다.',
@@ -956,7 +959,7 @@ P.editions = () => {
   const head=COLS.map(e=>`<th class="c${e[0]==='all'?' all':''}">${e[1]}${e[0]==='xdr'||e[0]==='all'?'':e[0]==='siem'?TODO():D('내용 확인 필요')}</th>`).join('');
   const txt=(i,label)=>`<tr><th scope="row">${label}</th>${COLS.map(e=>`<td${e[0]==='all'?' class="all"':''}>${e[i]??TODO()}</td>`).join('')}</tr>`;
   const mark=r=>`<tr><th scope="row" class="sub">${r}</th>${COLS.map(e=>`<td class="c${e[0]==='all'?' all':''}">${e[4]?(e[4].includes(r)?'<i class="dot"></i>':'<i class="dash"></i>'):''}</td>`).join('')}</tr>`;
-  return phero('플랫폼 · 구성 방법',`<span class="ln">모든 모듈을 갖춘</span> <span class="ln">하나의 플랫폼</span>`,`플랫폼 전체를 그대로 쓰고, 필요에 따라 XDR, NDR, EDR, SIEM, AI 에이전트 통제 등으로 활용할 수 있습니다.`) + `
+  return phero('플랫폼 · 구성 방법',`<span class="ln">모든 모듈을 갖춘</span> <span class="ln">하나의 플랫폼</span>`,`플랫폼 전체를 그대로 쓰고, 필요에 따라 XDR, NDR, EDR, AI 에이전트 통제 등으로 활용할 수 있습니다.`) + `
 <section class="tight" style="padding-top:0"><div class="wrap">
   <div class="tbl-wrap"><table class="tbl cfgt">
     <thead><tr><th></th>${head}</tr></thead>
@@ -992,7 +995,7 @@ function bindCfg(sel){
 P.guard = () => phero('Clumit Guard','<span class="ln"><span class="ln">AI 에이전트로부터</span> <span class="ln">기업 자산을 지킵니다</span></span>','업무에 LLM과 AI 에이전트를 많이 쓸수록 민감정보 유출과 프롬프트 인젝션 위험도 커집니다. Clumit Guard는 AI 에이전트의 행동을 감시하고 정책에 따라 제어합니다.',`<div><a class="btn btn-p btn-lg" href="#/contact?t=poc">PoC 신청</a></div>`) + `
 <section class="tight"><div class="wrap">
   <div class="grid g2 rv">
-    <div class="cell"><h3>AI의 행동을 감시합니다</h3><p class="body">LLM과 AI 에이전트의 정책 이탈 행동을 찾아냅니다.</p></div>
+    <div class="cell"><h3>AI의 행동을 감시합니다</h3><p class="body">Clumit이 제공하는 AI 에이전트 제어용 특화 모델로 LLM과 AI 에이전트의 정책 이탈 행동을 찾아냅니다.</p></div>
     <div class="cell"><h3>보내는 내용을 검사합니다</h3><p class="body">AI에 전달되는 내용에서 민감정보와 프롬프트 인젝션을 검사합니다.</p></div>
     <div class="cell"><h3>정책에 따라 제어합니다</h3><p class="body">정책에 따라 경고·차단·마스킹을 적용하고, AI 에이전트는 허용된 권한 안에서만 움직입니다.</p></div>
     <div class="cell"><h3>쓰던 AI 그대로 씁니다</h3><p class="body">지원하는 AI 앱·서비스에 보안 정책을 더합니다. 업무 방식은 바꾸지 않습니다.</p></div>
@@ -1005,7 +1008,7 @@ P.guard = () => phero('Clumit Guard','<span class="ln"><span class="ln">AI 에�
 </div></section>`;
 
 const TECH = [
-  ['investigation','AI 자율 조사','AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.',[
+  ['investigation','AI 에이전트 위협 조사','AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.',[
     '조사할 가치가 있는 위협을 AI가 자동 선별',
     '사람의 요청 없이 AI 에이전트가 자율적으로 조사 수행',
     '탐지 이벤트와 연관 이벤트의 원천 데이터까지 조사',
@@ -1024,7 +1027,7 @@ const TECH = [
   ['detection','다중 모델 탐지와 선별','여러 탐지 방식을 함께 쓰고, 서로 교차 확인된 위협부터 먼저 올립니다.',[
     '비지도학습·준지도학습·지도학습 기반 탐지',
     '시나리오 기반 탐지: DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등',
-    '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA·Zeek 형식 규칙, 10개 제공처의 15개 피드, 1,000만 건 이상의 IoC',
+    '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA 형식 규칙, 10개 제공처의 15개 피드, 1,000만 건 이상의 IoC',
     '복수 탐지 모델의 결과를 교차 검증하고, 여러 모델이 함께 가리킨 위협의 우선순위를 올림',
     '연관 탐지 이벤트를 하나의 위협 스토리로 통합, 규칙으로 정렬한 뒤 LLM 분석으로 다시 정렬',
     '방화벽·SOAR·엔드포인트 연동, 정책에 따른 자동 대응과 정책 밖 조치의 승인 절차, 대응 실행 결과 기록']],
@@ -1036,9 +1039,9 @@ const TECH = [
     '네트워크 트래픽만으로 장치와 계정을 자동 식별하고, IP 주소가 바뀌어도 계속 추적',
     '특정 시점의 IP·장치·계정 관계 식별, 자산 목록 자동 생성',
     '네트워크와 단말 데이터를 자산 단위로 연결해 수집·식별·탐지·선별·조사·보고·대응을 자동으로 이어 처리']],
-  ['ai','폐쇄망 AI와 자체 SLM','탐지는 전용 AI 모델이, 분석과 보고는 언어 모델이 맡고, 폐쇄망에서도 보안 데이터를 밖으로 보내지 않습니다.',[
+  ['ai','Clumit 특화 모델과 폐쇄망 AI','탐지는 전용 AI 모델이, 분석과 보고는 언어 모델이 맡고, 폐쇄망에서도 보안 데이터를 밖으로 보내지 않습니다.',[
     'LLM만으로 탐지하면 비용·처리량·일관성에 한계가 있어, 탐지는 비지도·준지도학습 기반 AI 모델이 담당',
-    `Clumit이 직접 학습시킨 보안 특화 SLM`,
+    `Clumit이 특화 모델을 직접 제공: 위협 조사용 모델, AI 에이전트 제어용 모델`,
     '폐쇄망 안에서 AI 기반 위협 조사와 보고, 보안 데이터의 외부 전송 없음',
     '프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택',
     '위협 내용·위험도·대응 방향을 자동 작성하고, 일간·주간·월간 보안 보고서 자동 생성',
@@ -1146,7 +1149,7 @@ P.contact = (q) => {
     <label>이름<input required></label>
     <label>이메일<input type="email" required></label>
     <label>연락처<input type="tel"></label>
-    <label class="full">관심 구성<div class="seg">${['플랫폼 전체','XDR','NDR','EDR','SIEM','AI 에이전트 통제','기타'].map(x=>chk('ed',x)).join('')}</div></label>
+    <label class="full">관심 구성<div class="seg">${['플랫폼 전체','XDR','NDR','EDR','AI 에이전트 통제','기타'].map(x=>chk('ed',x)).join('')}</div></label>
     <label class="full">환경<div class="seg">${['SaaS','설치형','하이브리드'].map(x=>chk('env',x)).join('')}</div></label>
     <label class="full">문의 내용<textarea></textarea></label>
     <p class="note full">기술 미팅은 NDA 후 구체적인 기술 디테일을 공유하며, 보안 검증 결과와 인증 자료, 맞춤형 솔루션 설계를 제공합니다.</p>
