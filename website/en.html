@@ -671,6 +671,19 @@ li:has(> a[href$="#/resources"]){display:none!important}
 .cfg-leg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(47,147,208,.6)}
 .cfg-leg .dot.opt{background:none;border:1.5px solid var(--blue);box-shadow:none}
 @media (max-width:1024px){.cfg-leg{display:none}}
+
+/* 탐지 대상 위협 · 신뢰 장치 */
+.thr-leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px;font-size:13px;color:var(--tx3)}
+.thr-leg span{display:inline-flex;align-items:center;gap:8px}
+ul.thr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+ul.thr li{display:flex;align-items:center;gap:10px;padding:16px 18px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.02);font-size:15.5px;color:var(--tx)}
+.thr .dot,.thr-leg .dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(47,147,208,.6)}
+.thr .ep,.thr-leg .ep{color:var(--blue);font-weight:700;font-size:15px}
+.thr .ep{margin-left:auto}
+.thr-note{margin-top:20px;font-size:14px;color:var(--tx3)}
+.thr-note a{color:var(--blue)}
+@media (max-width:1024px){ul.thr{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){ul.thr li{padding:14px;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -998,6 +1011,11 @@ P.editions = () => {
     </tbody>
   </table></div>
   ${mob}
+</div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec">Threats detected</h2><p class="lead">Every threat type is detected from the network alone. Add Clumit Endpoint and the evidence from inside the device joins in.</p></div>
+  <div class="thr-leg rv"><span><i class="dot"></i>Detected from the network</span><span><b class="ep">＋</b>Endpoint adds device evidence</span></div>
+  <ul class="thr rv"><li><i class="dot"></i>Malware<b class="ep">＋</b></li><li><i class="dot"></i>Ransomware<b class="ep">＋</b></li><li><i class="dot"></i>Lateral movement<b class="ep">＋</b></li><li><i class="dot"></i>Command and control<b class="ep">＋</b></li><li><i class="dot"></i>Data exfiltration</li><li><i class="dot"></i>Account compromise<b class="ep">＋</b></li><li><i class="dot"></i>Insider threat<b class="ep">＋</b></li><li><i class="dot"></i>Reconnaissance</li><li><i class="dot"></i>New and variant threats<b class="ep">＋</b></li><li><i class="dot"></i>AI-driven attacks<b class="ep">＋</b></li><li><i class="dot"></i>Policy violations</li><li><i class="dot"></i>Denial of service</li></ul>
 </div></section>${nextStep('poc')}`;
 };
 function bindCfg(sel){
@@ -1081,7 +1099,11 @@ const TECH = [
     'Explicit management of cryptographic exceptions for external integrations']]
 ];
 P.tech = () => phero('Technology','<span class="ln">The technology</span> <span class="ln">behind Clumit</span>','Six core technologies behind Clumit Security Platform.') + `
-<section class="tight"><div class="wrap"><div class="nlist tl6 rv">${TECH.map((t,i)=>`<div class="it" id="t-${t[0]}"><span class="no mono">0${i+1}</span><h3>${t[1]}</h3><div class="tx"><p>${t[2]}</p><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div></div></section>${nextStep('tech')}`;
+<section class="tight"><div class="wrap"><div class="nlist tl6 rv">${TECH.map((t,i)=>`<div class="it" id="t-${t[0]}"><span class="no mono">0${i+1}</span><h3>${t[1]}</h3><div class="tx"><p>${t[2]}</p><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div></div></section>
+<section class="divider"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">AI does the work,</span> <span class="ln">people stay in control</span></h2></div>
+  <div class="grid g3 rv"><div class="cell"><h3>Cites its evidence</h3><p class="body">Every finding carries the original records behind it.</p></div><div class="cell"><h3>Says what it doesn't know</h3><p class="body">Nothing unchecked is reported as "no issue."</p></div><div class="cell"><h3>People decide first</h3><p class="body">Analyst verdicts override automated ones.</p></div><div class="cell"><h3>Automates only what you approve</h3><p class="body">Automated response runs only within the scope approved in advance.</p></div><div class="cell"><h3>Caps and exclusions</h3><p class="body">Targets per hour are capped, and protected devices are excluded.</p></div><div class="cell"><h3>One switch to stop</h3><p class="body">A single global switch halts all automated response.</p></div></div>
+</div></section>${nextStep('tech')}`;
 
 P.deploy = () => phero('Deployment','<span class="ln">Air-gapped or cloud.</span><br><span class="ln">Same capabilities.</span>','Choose an operating model that fits your security level and environment. Detection, investigation, and response are the same in every model; the reporting LLM and required hardware vary by model.') + `
 <section class="tight"><div class="wrap">
