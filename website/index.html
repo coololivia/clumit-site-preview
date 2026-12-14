@@ -650,6 +650,10 @@ header.top{font-family:"Google Sans","Pretendard Variable",Pretendard,-apple-sys
 /* 제품 둘러보기·로그인·자료실 숨김 (다시 보이려면 이 줄 삭제) */
 a[href$="#/demo"],a[href$="#/login"],a[href$="#/resources"]{display:none!important}
 li:has(> a[href$="#/resources"]){display:none!important}
+
+/* 위협 정보 수치 4개 */
+.stats.s4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1020px){.stats.s4{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -907,10 +911,11 @@ P.home = () => `
 
 
 <section class="band g-l"><div class="wrap">
-  <div class="sec-head rv"><h2 class="sec"><span class="ln">이미 알려진 위협도</span> <span class="ln">함께 막습니다</span></h2><p class="lead">처음 보는 공격은 비지도학습으로 찾고, 알려진 위협은 공개 위협 인텔리전스로 함께 걸러 냅니다.</p></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">위협 인텔리전스 규모</div> <div class="stats rv">
-    <div class="stat"><div class="num">15개</div><div class="cap">위협 인텔리전스 피드 (10개 제공처)</div></div>
-    <div class="stat"><div class="num">1,000만+</div><div class="cap">침해 지표(IOC)</div></div>
-    <div class="stat"><div class="num">약 70만</div><div class="cap">취약점 카탈로그 (NVD·KEV·EPSS)</div></div>
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">이미 알려진 공격은</span> <span class="ln">위협 정보와 규칙도 사용하여</span> <span class="ln">탐지합니다</span></h2></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">위협 정보와 탐지 규칙</div> <div class="stats s4 rv">
+    <div class="stat"><div class="num">25개</div><div class="cap">위협 인텔리전스 피드 (17개 제공처)</div></div>
+    <div class="stat"><div class="num">130만+</div><div class="cap">침해 지표(IOC)</div></div>
+    <div class="stat"><div class="num">약 45만</div><div class="cap">취약점 카탈로그 (NVD·KEV·EPSS)</div></div>
+    <div class="stat"><div class="num">4만+</div><div class="cap">공개 탐지 규칙</div></div>
   </div>
 </div></section>
 
@@ -1027,7 +1032,7 @@ const TECH = [
   ['detection','다중 모델 탐지와 선별','여러 탐지 방식을 함께 쓰고, 서로 교차 확인된 위협부터 먼저 올립니다.',[
     '비지도학습·준지도학습·지도학습 기반 탐지',
     '시나리오 기반 탐지: DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등',
-    '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA 형식 규칙, 10개 제공처의 15개 피드, 1,000만 건 이상의 IoC',
+    '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA 형식의 공개 탐지 규칙 4만 개 이상, 17개 제공처의 25개 피드, 130만 건 이상의 IoC',
     '복수 탐지 모델의 결과를 교차 검증하고, 여러 모델이 함께 가리킨 위협의 우선순위를 올림',
     '연관 탐지 이벤트를 하나의 위협 스토리로 통합, 규칙으로 정렬한 뒤 LLM 분석으로 다시 정렬',
     '방화벽·SOAR·엔드포인트 연동, 정책에 따른 자동 대응과 정책 밖 조치의 승인 절차, 대응 실행 결과 기록']],

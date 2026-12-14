@@ -647,6 +647,10 @@ h1.hero,h1.page,.slogan p b,.stat .num{background:none;-webkit-background-clip:b
 /* 제품 둘러보기·로그인·자료실 숨김 (다시 보이려면 이 줄 삭제) */
 a[href$="#/demo"],a[href$="#/login"],a[href$="#/resources"]{display:none!important}
 li:has(> a[href$="#/resources"]){display:none!important}
+
+/* 위협 정보 수치 4개 */
+.stats.s4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1020px){.stats.s4{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -904,10 +908,11 @@ P.home = () => `
 
 
 <section class="band g-l"><div class="wrap">
-  <div class="sec-head rv"><h2 class="sec"><span class="ln">Known threats</span> <span class="ln">are covered too</span></h2><p class="lead">Unsupervised learning finds attacks no one has seen before, and public threat intelligence screens out the ones already known.</p></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">Threat intelligence coverage</div> <div class="stats rv">
-    <div class="stat"><div class="num">15</div><div class="cap">Threat intelligence feeds (10 providers)</div></div>
-    <div class="stat"><div class="num">10M+</div><div class="cap">Indicators of compromise (IOCs)</div></div>
-    <div class="stat"><div class="num">~700K</div><div class="cap">Vulnerability catalog entries (NVD, KEV, EPSS)</div></div>
+  <div class="sec-head rv"><h2 class="sec"><span class="ln"><span class="ln">Known attacks</span> <span class="ln">are also detected</span></span> <span class="ln"><span class="ln">with threat intelligence</span> <span class="ln">and rules</span></span></h2></div> <div class="rv" style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">Threat intelligence and detection rules</div> <div class="stats s4 rv">
+    <div class="stat"><div class="num">25</div><div class="cap">Threat intelligence feeds (17 providers)</div></div>
+    <div class="stat"><div class="num">1.3M+</div><div class="cap">Indicators of compromise (IOCs)</div></div>
+    <div class="stat"><div class="num">~450K</div><div class="cap">Vulnerability catalog entries (NVD, KEV, EPSS)</div></div>
+    <div class="stat"><div class="num">40K+</div><div class="cap">Public detection rules</div></div>
   </div>
 </div></section>
 
@@ -1024,7 +1029,7 @@ const TECH = [
   ['detection','Multi-model detection and triage','Runs several detection methods together and surfaces cross-validated threats first.',[
     'Unsupervised, semi-supervised, and supervised learning-based detection',
     'Scenario-based detection: DNS tunneling, Tor connections, domain generation algorithms (DGA), RDP/FTP/LDAP brute force, port scans, external DDoS, crypto-mining pool connections, and more',
-    'Signature and indicator of compromise (IoC) detection: Suricata, Sigma, and YARA format rules, 15 feeds from 10 providers, more than 10 million IoCs',
+    'Signature and indicator of compromise (IoC) detection: more than 40,000 public detection rules in Suricata, Sigma, and YARA formats, 25 feeds from 17 providers, more than 1.3 million IoCs',
     'Cross-validation across multiple detection models, with higher priority for threats several models agree on',
     'Correlation of related detection events into threat stories, ranked by rules and then re-ranked by LLM analysis',
     'Integration with firewalls, SOAR, and endpoints; automated response within policy, human approval outside it, and response execution logging']],
