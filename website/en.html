@@ -798,7 +798,7 @@ function bindStepper(id){
 const LN=(...p)=>p.map(x=>`<span class="ln">${x}</span>`).join(' ');
 const nextStep = (kind) => {
   const C={
-    platform:{h:LN('<span class="ln">Prove it</span> <span class="ln">on your own network</span>'),p:'We support setup through results analysis and deliver a detailed analysis report.',b:`<a class="btn btn-p btn-lg" href="#/demo">See how it works</a><a class="btn btn-g btn-lg" href="#/contact?t=poc">Request a PoC</a>`},
+    platform:{h:LN('<span class="ln">Prove it</span> <span class="ln">on your own network</span>'),p:'We support setup through results analysis and deliver a detailed analysis report.',b:`<a class="btn btn-p btn-lg" href="#/demo">See how it works</a><a class="btn btn-p btn-lg" href="#/contact?t=poc">Request a PoC</a>`},
     poc:{h:LN('<span class="ln">Prove it</span> <span class="ln">on your own network</span>'),p:'We support setup through results analysis and deliver a detailed analysis report.',b:`<a class="btn btn-p btn-lg" href="#/contact?t=poc">Request a PoC</a>`},
     tech:{h:'Technical deep dive',p:'An architecture session for CISOs and security teams (2 hours)<br><span class="muted">Under NDA, we share technical details, security validation results, and certification materials, and design a solution for your environment.</span>',b:`<a class="btn btn-p btn-lg" href="#/contact?t=tech">Book a technical deep dive</a><a class="btn btn-g btn-lg" href="#/resources">White paper · AI for Anomaly Detection</a>`}
   }[kind];
@@ -826,7 +826,7 @@ P.home = () => `
   
   <h1 class="hero"><span class="ln">Full-stack security.</span><br><span class="ln">No blind spots.</span></h1>
   <p class="lead">Clumit connects detections scattered across network, endpoint, and cloud into one threat story. When a detection appears, it starts investigating without waiting to be asked, reports with evidence, and responds by policy. It also protects your assets from the AI agents your organization uses.</p>
-  <div class="hero-ctas"><a class="btn btn-p btn-lg" href="#/demo">See how it works</a><a class="btn btn-g btn-lg" href="#/contact?t=poc">Request a PoC</a></div>
+  <div class="hero-ctas"><a class="btn btn-p btn-lg" href="#/demo">See how it works</a><a class="btn btn-p btn-lg" href="#/contact?t=poc">Request a PoC</a></div>
 </div></section>
 
 <section class="band g-r"><div class="wrap">
