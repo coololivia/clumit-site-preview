@@ -1034,12 +1034,12 @@ const TECH = [
     '네트워크와 단말 데이터를 자산 단위로 연결해 수집·식별·탐지·선별·조사·보고·대응을 자동으로 이어 처리']],
   ['ai','폐쇄망 AI와 자체 SLM','탐지는 전용 AI 모델이, 분석과 보고는 언어 모델이 맡고, 폐쇄망에서도 보안 데이터를 밖으로 보내지 않습니다.',[
     'LLM만으로 탐지하면 비용·처리량·일관성에 한계가 있어, 탐지는 비지도·준지도학습 기반 AI 모델이 담당',
-    `Clumit이 직접 학습시킨 보안 특화 SLM ${D('제공 시점 확인 필요')}`,
+    `Clumit이 직접 학습시킨 보안 특화 SLM`,
     '폐쇄망 안에서 AI 기반 위협 조사와 보고, 보안 데이터의 외부 전송 없음',
     '프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택',
     '위협 내용·위험도·대응 방향을 자동 작성하고, 일간·주간·월간 보안 보고서 자동 생성',
     'SaaS와 설치형 배포 모두 지원']],
-  ['pqc','양자내성암호',`Clumit이 통제하는 모든 연결을 양자 컴퓨터 이후에도 안전한 방식으로 보호합니다. ${D('적용 범위 확인 필요')}`,[
+  ['pqc','양자내성암호',`Clumit이 통제하는 모든 연결을 양자 컴퓨터 이후에도 안전한 방식으로 보호합니다.`,[
     'Clumit이 통제하는 모든 연결에 양자내성 키 교환 적용',
     '기존 암호와 양자내성암호를 결합한 하이브리드 방식',
     '표준 알고리즘 ML-KEM, ML-DSA 적용',
@@ -1057,7 +1057,7 @@ P.deploy = () => phero('도입','<span class="ln">폐쇄망부터 클라우드�
     <div class="card"><h3>SaaS<br><span class="muted" style="font-weight:500;font-size:14px">인터넷 가능 환경</span></h3><p class="body">서비스형으로 제공해 고객의 설치·운영 부담이 최소입니다. 빠른 도입, 낮은 운영 부담, 초기 비용 절감이 장점입니다.</p><div class="row"><b>보고용 LLM</b>프런티어 LLM 또는 고객 구축 모델</div><div class="row"><b>적용 대상</b>일반 민간 기업</div></div>
     <div class="card rec"><span class="badge">금융·망분리 기관 권장</span><h3>Hybrid</h3><p class="body">탐지·조사는 폐쇄망에 두고, 가명 처리한 결과만 외부망의 보고용 LLM으로 보냅니다. 한국 망분리 환경과 N2SF 기준에 맞춰 설계했습니다.</p><div class="row"><b>보고용 LLM</b>고객 구축 모델 또는 프런티어 LLM</div><div class="row"><b>적용 대상</b>금융 기관, 망분리 기업·기관</div></div>
   </div>
-  <div class="card rv tsec"><div><b>전송 보안</b><p class="body">Clumit이 통제하는 모든 연결은 TLS 1.3 전용이며, 기존 암호와 양자내성암호를 결합한 키 교환(ML-KEM)을 씁니다. 표준 서명 알고리즘 ML-DSA를 적용하고, 설치 패키지는 이중 서명합니다. ${D('적용 범위 확인 필요')}</p></div><a class="more" href="#/tech/pqc">양자내성암호 →</a></div>
+  <div class="card rv tsec"><div><b>전송 보안</b><p class="body">Clumit이 통제하는 모든 연결은 TLS 1.3 전용이며, 기존 암호와 양자내성암호를 결합한 키 교환(ML-KEM)을 씁니다. 표준 서명 알고리즘 ML-DSA를 적용하고, 설치 패키지는 이중 서명합니다.</p></div><a class="more" href="#/tech/pqc">양자내성암호 →</a></div>
 </div></section>
 <section class="divider"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">영역을 나누고,</span> <span class="ln">오가는 데이터를 통제합니다</span></h2></div>
@@ -1091,7 +1091,7 @@ P.compare = () => phero('비교','<span class="ln"><span class="ln">룰 기반 �
     ${row('망분리 환경','외부 클라우드 연결 필요','망분리 환경에 설치, 탐지·조사는 폐쇄망 안에서 수행')}
     ${row('N2SF 정합','제품마다 다름','N2SF 기준에 맞춰 설계, 현행 망분리와 전환 후 모두 지원')}
     ${row('데이터 거버넌스','벤더 클라우드 정책에 따름','사용자 통제, 보낼 범위와 LLM을 고객이 정함')}
-    ${row('언어 모델 선택','제품마다 다름',`자체 SLM${D('제공 시점 확인 필요')}, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택 (HyperCLOVA X, LG EXAONE 등 국산 모델 포함)`)}
+    ${row('언어 모델 선택','제품마다 다름',`자체 SLM, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택 (HyperCLOVA X, LG EXAONE 등 국산 모델 포함)`)}
     ${row('한국 네트워크 환경','제품마다 다름','한국 네트워크 환경에 맞춰 설계')}
   </tbody></table></div>
 </div></section>${nextStep('poc')}`;

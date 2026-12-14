@@ -1031,12 +1031,12 @@ const TECH = [
     'Asset-level correlation of network and endpoint data, linking collection, identification, detection, triage, investigation, reporting, and response automatically']],
   ['ai','On-premises AI and proprietary SLM','Purpose-built AI models detect, language models analyze and report, and security data stays inside even air-gapped networks.',[
     'Detection with LLMs alone hits limits in cost, throughput, and consistency, so AI models based on unsupervised and semi-supervised learning handle detection',
-    `Proprietary security-specific small language model ${D('Verify availability')}`,
+    `Proprietary security-specific small language model`,
     'AI-powered investigation and reporting in air-gapped environments, with no external transfer of security data',
     'Choice of frontier, customer-hosted, or open-weight language models',
     'Automated threat summaries, risk assessments, and response guidance, plus daily, weekly, and monthly security reports',
     'SaaS and on-premises deployment options']],
-  ['pqc','Post-quantum cryptography',`Protects every Clumit-controlled connection with cryptography built to stay secure after quantum computers. ${D('Verify scope')}`,[
+  ['pqc','Post-quantum cryptography',`Protects every Clumit-controlled connection with cryptography built to stay secure after quantum computers.`,[
     'Post-quantum key exchange across all Clumit-controlled connections',
     'Hybrid classical and post-quantum cryptography',
     'ML-KEM and ML-DSA standardized algorithms',
@@ -1054,7 +1054,7 @@ P.deploy = () => phero('Deployment','<span class="ln">Air-gapped or cloud.</span
     <div class="card"><h3>SaaS<br><span class="muted" style="font-weight:500;font-size:14px">Internet-connected</span></h3><p class="body">Delivered as a service, with minimal installation and operations on your side. Fast rollout, low overhead, and lower upfront cost.</p><div class="row"><b>Reporting LLM</b>Frontier LLM or customer-hosted model</div><div class="row"><b>Best for</b>Private-sector companies</div></div>
     <div class="card rec"><span class="badge">Recommended for finance and segregated networks</span><h3>Hybrid</h3><p class="body">Detection and investigation stay on the isolated network; only pseudonymized results go to the reporting LLM on the external network. Designed for network-segregated environments and Korea’s N2SF framework.</p><div class="row"><b>Reporting LLM</b>Customer-hosted model or frontier LLM</div><div class="row"><b>Best for</b>Financial institutions, network-segregated organizations</div></div>
   </div>
-  <div class="card rv tsec"><div><b>Transport security</b><p class="body">Every Clumit-controlled connection is TLS 1.3-only and uses hybrid classical and post-quantum key exchange (ML-KEM). The ML-DSA standard signature algorithm is applied, and software packages are dual-signed. ${D('Verify scope')}</p></div><a class="more" href="#/tech/pqc">Post-quantum cryptography →</a></div>
+  <div class="card rv tsec"><div><b>Transport security</b><p class="body">Every Clumit-controlled connection is TLS 1.3-only and uses hybrid classical and post-quantum key exchange (ML-KEM). The ML-DSA standard signature algorithm is applied, and software packages are dual-signed.</p></div><a class="more" href="#/tech/pqc">Post-quantum cryptography →</a></div>
 </div></section>
 <section class="divider"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">Keep zones separate.</span> <span class="ln"><span class="ln">Control</span> <span class="ln">every transfer.</span></span></h2></div>
@@ -1088,7 +1088,7 @@ P.compare = () => phero('Compare','<span class="ln">How Clumit</span> <span clas
     ${row('Segregated networks','Requires a connection to an external cloud','Installs on segregated networks; detection and investigation stay on the isolated network')}
     ${row('Korea N2SF alignment','Varies by product','Designed to N2SF, for today’s network segregation and after the transition')}
     ${row('Data governance','Governed by the vendor’s cloud policies','Customer-controlled; you decide what to send and which LLM to use')}
-    ${row('Language model choice','Varies by product',`Choice of proprietary SLM${D('Verify availability')}, frontier LLM, customer-hosted, or open-weight models (including Korean models such as HyperCLOVA X and LG EXAONE)`)}
+    ${row('Language model choice','Varies by product',`Choice of proprietary SLM, frontier LLM, customer-hosted, or open-weight models (including Korean models such as HyperCLOVA X and LG EXAONE)`)}
     ${row('Local network environments','Varies by product','Designed for Korean network environments')}
   </tbody></table></div>
 </div></section>${nextStep('poc')}`;
