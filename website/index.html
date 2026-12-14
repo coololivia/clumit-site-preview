@@ -282,6 +282,17 @@ span.hot{cursor:default}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
 /* resources */
+.tsec{margin-top:16px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tsec b{display:block;font-size:15px;margin-bottom:6px}
+.tsec p{margin:0;max-width:820px}
+.tsec .more{margin:0;padding:0;white-space:nowrap}
+/* ---- 기술 페이지: 주제 + 사실 목록 ---- */
+.tl6 .it .tx p{color:var(--tx2);font-size:18px;line-height:1.7;margin:0}
+.tl6 .it .tx ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.tl6 .it .tx li{position:relative;padding-left:18px;color:var(--tx3);font-size:16px;line-height:1.65}
+.tl6 .it .tx li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.7}
+.tl6 .it{scroll-margin-top:96px}
+@media (max-width:760px){.tl6 .it .tx{grid-column:2}.tl6 .it .tx p{font-size:16px}.tl6 .it .tx li{font-size:15px}}
 /* ---- 자료 다운로드 모달 ---- */
 .res .card .dl{margin-top:auto;width:max-content}
 .dlm{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
@@ -722,12 +733,12 @@ const FLOW = [
   ['막습니다','정책에 맞아 그 PC를 자동으로 격리합니다. 피해로 번지기 전에 확산을 끊습니다.',['Defense','Endpoint']]
 ];
 const MODS = {
-  sensor:['Clumit Sensor','네트워크·클라우드 센서','네트워크 트래픽과 클라우드 활동 로그를 수집합니다. HTTP, TLS, DNS, 연결 기록 등 분석용 데이터를 확보하고, 원천 데이터를 하나의 저장소에 보관해 조건별로 조회합니다.',79,22],
-  endpoint:['Clumit Endpoint','단말·서버 수집 및 대응','실행·접속 기록, 설치 프로그램, 열린 포트, 로컬 계정 상태를 수집합니다. 격리, 프로세스 종료, 파일 격리, 실행 전 차단을 정책에 따라 단말에서 하고, 서명된 명령만 받습니다. 기존 보안 제품이 있는 단말은 그 제품의 경보도 함께 모으고, 쓰던 배포 도구로 설치하며 VDI도 지원합니다.',65,11],
+  sensor:['Clumit Sensor','네트워크·클라우드 센서','네트워크 트래픽과 클라우드 활동 로그를 수집합니다. HTTP, TLS, DNS, 연결 기록 등 분석용 데이터를 확보하고, 원천 데이터를 하나의 저장소에 보관해 조건별로 조회합니다. 프로토콜 단위로 파싱해 수집하고, 암호화된 트래픽은 복호화 없이 분석합니다. 모든 모듈이 이 저장소를 함께 씁니다.',79,22],
+  endpoint:['Clumit Endpoint','단말·서버 수집 및 대응','실행·접속 기록, 설치 프로그램, 열린 포트, 로컬 계정 상태를 수집합니다. 격리, 프로세스 종료, 파일 격리, 실행 전 차단을 정책에 따라 단말에서 하고, 서명된 명령만 받습니다. 기존 보안 제품이 있는 단말은 그 제품의 경보도 함께 모으고, 쓰던 배포 도구로 설치하며 VDI도 지원합니다. 단말 내부 행위를 같은 장치의 네트워크 활동과 이어 분석합니다.',65,11],
   asset:['Clumit Asset','장치·계정 식별 및 추적','IP가 바뀌어도 그 시각의 장치와 계정을 네트워크 트래픽만으로 찾아냅니다. 자산 목록을 자동으로 만들고 종류·OS·역할(DC·DNS·웹·DB 등)을 분류하며, 새 장치·서비스, 역할 변화, 계정의 새 장치 접속을 알립니다. ARP와 DHCP의 불일치, 허가되지 않은 DHCP 서버도 탐지합니다.',57,40],
-  defense:['Clumit Defense','위협 탐지·선별·대응','AI 탐지 모델이 신·변종과 알려진 위협을 찾고, 연관된 탐지를 위협 스토리로 묶어 여러 모델이 확인한 위협을 먼저 보여 줍니다. 정책에 맞으면 방화벽·단말 연동으로 자동 차단·격리하고, 그 밖은 담당자 승인 후 실행하며, 반복되는 대응은 플레이북으로 처리합니다.',30,66],
-  investigation:['Clumit Investigation','위협 조사 AI 에이전트','탐지가 나오면 요청 없이 조사를 시작해 진짜 위협인지 오탐인지 가립니다. 탐지되지 않은 원천 데이터까지 확인하고 관련 장치로 조사를 넓힙니다. SLM으로 추론하고, 모든 판단에 근거를 붙이며, 확인하지 못한 범위는 「이상 없음」이 아니라 그대로 표시합니다.',75,64],
-  insight:['Clumit Insight','LLM 기반 분석 보고','무슨 일이 있었는지, 얼마나 위험한지, 무엇을 해야 하는지 차례로 씁니다. MITRE ATT&CK 매핑과 근거 지표로 위험도를 판정하고, 일·주·월 보고서를 자동으로 만듭니다. 경영진 요약에서 위협 스토리, 원천 이벤트까지 한 흐름으로 확인하며, 자체 모델·소버린 모델·해외 프론티어 모델 중 고객이 고른 LLM을 씁니다.',45,80],
+  defense:['Clumit Defense','위협 탐지·선별·대응','비지도·준지도·지도학습 기반 AI 탐지 모델과 시나리오·시그니처·침해 지표(IoC) 탐지로 신·변종과 알려진 위협을 찾고, 연관된 탐지를 위협 스토리로 묶어 여러 모델이 확인한 위협을 먼저 보여 줍니다. 정책에 맞으면 방화벽·SOAR·단말 연동으로 자동 차단·격리하고, 그 밖은 담당자 승인 후 실행하며, 실행 결과를 기록합니다. 반복되는 대응은 플레이북으로 처리합니다.',30,66],
+  investigation:['Clumit Investigation','위협 조사 AI 에이전트','탐지가 나오면 요청 없이 조사를 시작해 진짜 위협인지 오탐인지 가립니다. 탐지되지 않은 원천 데이터까지 확인하고 관련 장치로 조사를 넓혀, 처음 탐지에서 놓친 위협까지 찾습니다. SLM으로 추론하고, 모든 판단에 근거를 붙여 위험도와 권고 대응 조치를 함께 남기며, 확인하지 못한 범위도 그대로 표시합니다.',75,64],
+  insight:['Clumit Insight','LLM 기반 분석 보고','무슨 일이 있었는지, 얼마나 위험한지, 무엇을 해야 하는지 차례로 씁니다. MITRE ATT&CK 매핑과 근거 지표로 위험도를 판정하고, 일·주·월 보고서를 자동으로 만듭니다. 경영진 요약에서 위협 스토리, 원천 이벤트까지 한 흐름으로 확인하며, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 고객이 고른 언어 모델을 씁니다.',45,80],
   guard:['Clumit Guard','AI 에이전트 행동 감시 및 제어','LLM과 AI 에이전트의 정책 이탈 행동을 찾아내고, AI에 전달되는 내용에서 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다. <a href="#/guard" style="color:var(--blue)">Clumit Guard 페이지 →</a>',26,15]
 };
 const MOD_ORDER=['sensor','endpoint','asset','defense','investigation','insight','guard'];
@@ -858,6 +869,16 @@ P.home = () => `
     <div class="cell"><h3>AI 에이전트로부터 기업 자산을 지킵니다</h3><p class="body">AI 에이전트의 정책 이탈 행동을 찾아내고, 민감정보와 프롬프트 인젝션을 검사해 경고·차단·마스킹합니다.</p><a class="more" href="#/guard">Clumit Guard →</a></div>
   </div>
 </div></section>
+<section class="g-r"><div class="wrap">
+  <div class="sec-head rv"><h2 class="sec"><span class="ln">이를 가능하게 하는</span> <span class="ln">핵심 기술</span></h2></div>
+  <div class="grid g4 rv">
+    <div class="cell"><span class="n mono">01</span><h3>AI 자율 조사</h3><p class="body">AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.</p><a class="more" href="#/tech/investigation">자세히 →</a></div>
+    <div class="cell"><span class="n mono">02</span><h3>특허 기반 비지도학습</h3><p class="body">정답 없는 보안 데이터에서 정상 패턴을 스스로 학습해, 시그니처 없이 신·변종 위협을 찾습니다.</p><a class="more" href="#/tech/unsupervised">자세히 →</a></div>
+    <div class="cell"><span class="n mono">03</span><h3>하나의 데이터, 하나의 식별 체계</h3><p class="body">모든 모듈이 같은 원천 데이터와 같은 장치·계정 식별 체계로 탐지부터 대응까지 이어 처리합니다.</p><a class="more" href="#/tech/data">자세히 →</a></div>
+    <div class="cell"><span class="n mono">04</span><h3>폐쇄망 AI와 자체 SLM</h3><p class="body">보안 특화 SLM으로 폐쇄망 안에서 조사하고 보고합니다. 보안 데이터는 밖으로 나가지 않습니다.</p><a class="more" href="#/tech/ai">자세히 →</a></div>
+  </div>
+  <div class="rv" style="margin-top:20px"><a class="more" href="#/tech">핵심 기술 전체 보기 →</a></div>
+</div></section>
 
 <section class="g-r"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">보안의 모든 영역을</span> <span class="ln">하나의 플랫폼에서</span></h2><p class="lead">모든 모듈을 갖춘 하나의 플랫폼입니다. 전체를 쓰거나, XDR · NDR · EDR · SIEM · AI 에이전트 통제 등으로 활용합니다.</p></div>
@@ -907,7 +928,7 @@ const ED = [
   ['xdr','XDR',`네트워크, 단말, 클라우드를 잇는 XDR`,
    '공격은 여러 환경을 오갑니다. 네트워크에서 시작된 활동이 단말과 클라우드로 이어지는데, 한 곳만 봐서는 흐름이 보이지 않습니다.',
    ['Sensor','Endpoint','클라우드','데이터 저장소','Asset','Defense','Investigation','Insight'],'',
-   '네트워크의 의심 활동을 단말 내부 기록, 클라우드 활동과 함께 살펴 위협의 흐름을 파악합니다. 장치와 계정 중심으로 원천 신호를 연결합니다.',
+   '네트워크 활동과 단말 내부 행위, 클라우드 활동을 같은 원천 데이터에서 연관 분석해 위협의 흐름을 파악합니다. 장치와 계정 중심으로 원천 신호를 연결하고, 단말 격리·차단까지 실행하며, 기존 엔드포인트 보안 제품의 경보도 함께 모읍니다.',
    'Clumit Guard를 더하면 AI 에이전트로부터 기업 자산까지 보호합니다.',['sensor','endpoint','asset','defense','investigation','insight']],
   ['ndr','NDR',`NDR${D('내용 확인 필요')}`,'룰은 이미 본 공격만 압니다.',
    ['Sensor','Asset','Defense','Investigation','Insight'],' (추정)',
@@ -980,25 +1001,63 @@ P.guard = () => phero('Clumit Guard','<span class="ln"><span class="ln">AI 에�
 </div></section>`;
 
 const TECH = [
-  ['비지도학습 클러스터링','네트워크 원천 데이터는 위협 여부를 미리 알 수 없어 정답(라벨)을 만들 수 없고, 지도학습만으로는 탐지하기 어렵습니다. HTTP·TLS·DNS·연결 기록의 정상 패턴을 여러 클러스터링 모델로 스스로 학습해 벗어난 행위를 군집화하고, 룰과 시그니처가 없는 신·변종 위협 의심 이벤트를 탐지합니다. 인바운드·아웃바운드·내부 이동까지 전 방향을 분석합니다.'],
-  ['실시간 증분 클러스터링','모델을 주기마다 처음부터 다시 만들지 않고, 미국 특허 기반 자체 고속 알고리즘으로 새 데이터를 기존 모델에 계속 반영합니다. 최신 데이터가 반영된 모델로 탐지하므로 야간·주말 같은 환경 변화도 반영합니다.'],
-  ['자동 라벨링과 신·변종 판별','비정상 데이터의 변하는 영역과 변하지 않는 영역을 구분해 토큰과 벡터를 분석합니다. 오토마타 이론으로 정규 패턴을 인식하고, 유전 알고리즘으로 정규표현식을 자동 생성한 뒤 위협 인텔리전스 DB와 비교합니다. 라벨이 있으면 알려진 위협, 없으면 신·변종 위협 후보입니다.'],
-  ['다중 탐지 모델과 교차 확인','유형별 모델(DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등), 공개 규칙(Suricata·Sigma·YARA·Zeek 형식), 위협 피드, AI 에이전트 공격 시그니처, 고객 규칙, IP별 시계열 분석을 함께 씁니다. 서로 다른 모델이 같은 대상을 가리키면 우선순위를 올리고, 사이버 킬 체인 앞 단계를 탐지하는 모델로 피해 전 징후를 포착합니다.'],
-  ['위협 인텔리전스 기반 판정','10개 제공처의 15개 피드, 1,000만 건 이상의 침해 지표(IOC), 약 70만 건의 취약점 카탈로그(NVD·KEV·EPSS)를 활용합니다. 알려진 악성 지표와 일치하면 근거와 함께 확정하고, 전체 지표와 대조해도 일치하지 않는 최고 위험(CRITICAL) 위협은 신·변종 의심으로 분류합니다.'],
-  ['위협 스토리와 2단계 선별','같은 장치·계정, 같은 위협, 이어지는 행위를 기준으로 탐지를 묶고, 행위자와 표적을 구분해 교차 확인·저속 다단계·반복·역할 전환 패턴을 표시합니다. 규칙으로 우선순위를 정한 뒤 LLM 분석을 거쳐 다시 정렬하며, 우선순위가 낮은 위협도 숨기지 않습니다.'],
-  ['통제되는 조사 에이전트','질의·규칙·AI 모델·사람 검토를 결합하고, 언어 모델은 필요한 단계에서만 호출합니다. 수행할 수 있는 작업은 허용 목록으로 제한하며, 다음 조사 단계는 언어 모델과 분리된 검증 장치가 승인해야 실행됩니다. 사용한 모델과 버전, 입력·출력, 질의 내역, 수행자를 덮어쓰지 않고 기록합니다.'],
-  ['탐지는 전용 AI 모델이, 설명은 LLM이','LLM만으로 탐지하면 비용·처리량·일관성에 한계가 있습니다. 탐지는 비지도·준지도학습 기반 AI 모델이 하고, LLM은 그 결과를 설명합니다.']
+  ['investigation','AI 자율 조사','AI 에이전트가 조사할 위협을 골라 스스로 조사하고, 근거와 대응 권고까지 남깁니다.',[
+    '조사할 가치가 있는 위협을 AI가 자동 선별',
+    '사람의 요청 없이 AI 에이전트가 자율적으로 조사 수행',
+    '탐지 이벤트와 연관 이벤트의 원천 데이터까지 조사',
+    '초기 탐지에서 발견되지 않은 추가 위협 식별',
+    '조사 근거, 위험도, 권고 대응 조치 자동 생성',
+    '고객 정책에 맞는 조치는 자동 대응, 정책 밖의 조치는 승인 후 실행',
+    '수행할 수 있는 작업은 허용 목록으로 제한하고, 다음 조사 단계는 언어 모델과 분리된 검증 장치가 승인',
+    '사용한 모델과 버전, 입력·출력, 질의 내역, 수행자를 덮어쓰지 않고 기록']],
+  ['unsupervised','특허 기반 비지도학습','정답(라벨)이 없는 보안 데이터에서 정상 패턴을 스스로 학습해, 시그니처 없이 신·변종 위협을 찾습니다.',[
+    `미국 특허를 획득한 비지도학습 클러스터링 기술 ${D('특허 범위·번호 확인 필요')}`,
+    '고객 네트워크의 정상 행위 패턴(HTTP·TLS·DNS·연결 기록) 자동 학습',
+    '분 단위로 새 데이터를 기존 모델에 계속 반영, 처음부터 다시 학습하지 않음',
+    '사전 정의된 시그니처 없이 이상행위 탐지, 인바운드·아웃바운드·내부 이동 전 방향 분석',
+    '알려지지 않은 신·변종 위협 탐지',
+    '오토마타 이론과 유전 알고리즘으로 이상 데이터의 패턴을 자동 라벨링하고 위협 인텔리전스와 비교, 일치하지 않으면 신·변종 후보로 분류']],
+  ['detection','다중 모델 탐지와 선별','여러 탐지 방식을 함께 쓰고, 서로 교차 확인된 위협부터 먼저 올립니다.',[
+    '비지도학습·준지도학습·지도학습 기반 탐지',
+    '시나리오 기반 탐지: DNS 은닉 채널, Tor 접속, 도메인 생성 알고리즘(DGA), RDP·FTP·LDAP 무차별 대입, 포트 스캔, 외부 DDoS, 가상자산 채굴 풀 접속 등',
+    '시그니처·침해 지표(IoC) 기반 탐지: Suricata·Sigma·YARA·Zeek 형식 규칙, 10개 제공처의 15개 피드, 1,000만 건 이상의 IoC',
+    '복수 탐지 모델의 결과를 교차 검증하고, 여러 모델이 함께 가리킨 위협의 우선순위를 올림',
+    '연관 탐지 이벤트를 하나의 위협 스토리로 통합, 규칙으로 정렬한 뒤 LLM 분석으로 다시 정렬',
+    '방화벽·SOAR·엔드포인트 연동, 정책에 따른 자동 대응과 정책 밖 조치의 승인 절차, 대응 실행 결과 기록']],
+  ['data','하나의 데이터, 하나의 식별 체계','수집부터 대응까지 자체 개발한 구조라, 모든 모듈이 같은 원천 데이터와 같은 장치·계정 식별 체계를 씁니다.',[
+    '네트워크·단말·클라우드·애플리케이션 데이터 통합 수집',
+    '프로토콜 파싱 기반 네트워크 데이터 수집, 암호화된 트래픽은 복호화 없이 분석',
+    '단말 내부의 실행·접속 기록 수집',
+    '모든 모듈이 하나의 원천 데이터 저장소를 공유해, 탐지·조사·보고에 같은 데이터를 사용',
+    '네트워크 트래픽만으로 장치와 계정을 자동 식별하고, IP 주소가 바뀌어도 계속 추적',
+    '특정 시점의 IP·장치·계정 관계 식별, 자산 목록 자동 생성',
+    '네트워크와 단말 데이터를 자산 단위로 연결해 수집·식별·탐지·선별·조사·보고·대응을 자동으로 이어 처리']],
+  ['ai','폐쇄망 AI와 자체 SLM','탐지는 전용 AI 모델이, 분석과 보고는 언어 모델이 맡고, 폐쇄망에서도 보안 데이터를 밖으로 보내지 않습니다.',[
+    'LLM만으로 탐지하면 비용·처리량·일관성에 한계가 있어, 탐지는 비지도·준지도학습 기반 AI 모델이 담당',
+    `Clumit이 직접 학습시킨 보안 특화 SLM ${D('제공 시점 확인 필요')}`,
+    '폐쇄망 안에서 AI 기반 위협 조사와 보고, 보안 데이터의 외부 전송 없음',
+    '프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택',
+    '위협 내용·위험도·대응 방향을 자동 작성하고, 일간·주간·월간 보안 보고서 자동 생성',
+    'SaaS와 설치형 배포 모두 지원']],
+  ['pqc','양자내성암호',`Clumit이 통제하는 모든 연결을 양자 컴퓨터 이후에도 안전한 방식으로 보호합니다. ${D('적용 범위 확인 필요')}`,[
+    'Clumit이 통제하는 모든 연결에 양자내성 키 교환 적용',
+    '기존 암호와 양자내성암호를 결합한 하이브리드 방식',
+    '표준 알고리즘 ML-KEM, ML-DSA 적용',
+    'TLS 1.3 전용 통신, 기존 암호 방식으로 자동 폴백하지 않음',
+    '소프트웨어 설치 패키지 이중 서명, 릴리스별 암호 사용 목록 제공',
+    '외부 서비스 연동 시의 암호화 예외는 명시적으로 관리']]
 ];
-P.tech = () => phero('기술','Clumit의 핵심 기술','탐지 원리, 판정 근거, 조사 통제를 소개합니다.') + `
-<section class="tight"><div class="wrap"><div class="nlist rv">${TECH.map((t,i)=>`<div class="it"><span class="no mono">0${i+1}</span><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div></div></section>${nextStep('tech')}`;
+P.tech = () => phero('기술','Clumit의 핵심 기술','Clumit Security Platform을 이루는 여섯 가지 핵심 기술입니다.') + `
+<section class="tight"><div class="wrap"><div class="nlist tl6 rv">${TECH.map((t,i)=>`<div class="it" id="t-${t[0]}"><span class="no mono">0${i+1}</span><h3>${t[1]}</h3><div class="tx"><p>${t[2]}</p><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div></div></section>${nextStep('tech')}`;
 
 P.deploy = () => phero('도입','<span class="ln">폐쇄망부터 클라우드까지,</span><br><span class="ln"><span class="ln">같은 기능으로</span> <span class="ln">도입합니다</span></span>','보안 수준과 운영 환경에 따라 운영 모델을 고릅니다. 탐지·조사·대응 기능은 같고, 보고용 LLM과 필요한 장비는 운영 모델에 따라 다릅니다.') + `
 <section class="tight"><div class="wrap">
   <div class="dep rv">
-    <div class="card"><h3>On-premises<br><span class="muted" style="font-weight:500;font-size:14px">완전 폐쇄망</span></h3><p class="body">탐지·조사·보고를 모두 고객 장비에서 운영합니다. 데이터가 외부로 나가지 않는 운영입니다.</p><div class="row"><b>보고용 LLM</b>고객 장비의 오픈 모델</div><div class="row"><b>적용 대상</b>국방·안보, 국가 핵심 인프라</div></div>
-    <div class="card"><h3>SaaS<br><span class="muted" style="font-weight:500;font-size:14px">인터넷 가능 환경</span></h3><p class="body">서비스형으로 제공해 고객의 설치·운영 부담이 최소입니다. 빠른 도입, 낮은 운영 부담, 초기 비용 절감이 장점입니다.</p><div class="row"><b>보고용 LLM</b>해외 프론티어 모델 또는 소버린 모델</div><div class="row"><b>적용 대상</b>일반 민간 기업</div></div>
-    <div class="card rec"><span class="badge">금융·망분리 기관 권장</span><h3>Hybrid</h3><p class="body">탐지·조사는 폐쇄망에 두고, 가명 처리한 결과만 외부망의 보고용 LLM으로 보냅니다. 한국 망분리 환경과 N2SF 기준에 맞춰 설계했습니다.</p><div class="row"><b>보고용 LLM</b>소버린 모델</div><div class="row"><b>적용 대상</b>금융 기관, 망분리 기업·기관</div></div>
+    <div class="card"><h3>On-premises<br><span class="muted" style="font-weight:500;font-size:14px">완전 폐쇄망</span></h3><p class="body">탐지·조사·보고를 모두 고객 장비에서 운영합니다. 데이터가 외부로 나가지 않는 운영입니다.</p><div class="row"><b>보고용 LLM</b>Clumit 자체 SLM 또는 고객 장비의 오픈 웨이트 모델</div><div class="row"><b>적용 대상</b>국방·안보, 국가 핵심 인프라</div></div>
+    <div class="card"><h3>SaaS<br><span class="muted" style="font-weight:500;font-size:14px">인터넷 가능 환경</span></h3><p class="body">서비스형으로 제공해 고객의 설치·운영 부담이 최소입니다. 빠른 도입, 낮은 운영 부담, 초기 비용 절감이 장점입니다.</p><div class="row"><b>보고용 LLM</b>프런티어 LLM 또는 고객 구축 모델</div><div class="row"><b>적용 대상</b>일반 민간 기업</div></div>
+    <div class="card rec"><span class="badge">금융·망분리 기관 권장</span><h3>Hybrid</h3><p class="body">탐지·조사는 폐쇄망에 두고, 가명 처리한 결과만 외부망의 보고용 LLM으로 보냅니다. 한국 망분리 환경과 N2SF 기준에 맞춰 설계했습니다.</p><div class="row"><b>보고용 LLM</b>고객 구축 모델 또는 프런티어 LLM</div><div class="row"><b>적용 대상</b>금융 기관, 망분리 기업·기관</div></div>
   </div>
+  <div class="card rv tsec"><div><b>전송 보안</b><p class="body">Clumit이 통제하는 모든 연결은 TLS 1.3 전용이며, 기존 암호와 양자내성암호를 결합한 키 교환(ML-KEM)을 씁니다. 표준 서명 알고리즘 ML-DSA를 적용하고, 설치 패키지는 이중 서명합니다. ${D('적용 범위 확인 필요')}</p></div><a class="more" href="#/tech/pqc">양자내성암호 →</a></div>
 </div></section>
 <section class="divider"><div class="wrap">
   <div class="sec-head rv"><h2 class="sec"><span class="ln">영역을 나누고,</span> <span class="ln">오가는 데이터를 통제합니다</span></h2></div>
@@ -1009,7 +1068,7 @@ P.deploy = () => phero('도입','<span class="ln">폐쇄망부터 클라우드�
       <div class="it"><b>전송 통제</b><p>보낼지, 어떤 경로로 보낼지 고객이 정합니다. 망 사이 서버 직접 연결 없이 보내는 방식도 고를 수 있습니다.</p></div>
       <div class="it"><b>기록과 검증</b><p>모든 전송은 서명으로 검증하고, 누가 무엇을 보냈는지 감사 기록으로 남깁니다.</p></div>
     </div>
-    <div class="st out"><div class="t">보고 영역</div><p>가명 처리된 탐지·위협 스토리만 받습니다. 자체·소버린·해외 프론티어 모델 중 고객이 고른 LLM이 보고서를 씁니다.</p></div>
+    <div class="st out"><div class="t">보고 영역</div><p>가명 처리된 탐지·위협 스토리만 받습니다. 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 고객이 고른 언어 모델이 보고서를 씁니다.</p></div>
   </div>
 </div></section>
 <section class="final divider"><div class="wrap">
@@ -1032,7 +1091,7 @@ P.compare = () => phero('비교','<span class="ln"><span class="ln">룰 기반 �
     ${row('망분리 환경','외부 클라우드 연결 필요','망분리 환경에 설치, 탐지·조사는 폐쇄망 안에서 수행')}
     ${row('N2SF 정합','제품마다 다름','N2SF 기준에 맞춰 설계, 현행 망분리와 전환 후 모두 지원')}
     ${row('데이터 거버넌스','벤더 클라우드 정책에 따름','사용자 통제, 보낼 범위와 LLM을 고객이 정함')}
-    ${row('Sovereign LLM','제품마다 다름','기본 지원 (HyperCLOVA X, LG Exaone 등)')}
+    ${row('언어 모델 선택','제품마다 다름',`자체 SLM${D('제공 시점 확인 필요')}, 프런티어 LLM, 고객 구축 모델, 오픈 웨이트 모델 중 선택 (HyperCLOVA X, LG EXAONE 등 국산 모델 포함)`)}
     ${row('한국 네트워크 환경','제품마다 다름','한국 네트워크 환경에 맞춰 설계')}
   </tbody></table></div>
 </div></section>${nextStep('poc')}`;
@@ -1113,7 +1172,7 @@ function render(){
   document.getElementById('nav').classList.remove('open');document.documentElement.classList.remove('menu-open');
   bindArch(); bindStepper('homeSteps'); bindStepper('demoSteps');
   bindCfg(key==='editions'?sub:null);
-  if(sub&&key==='platform'){const el=document.getElementById(sub==='modules'?'modules':sub);window.scrollTo(0,0);if(el)setTimeout(()=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY-70),60)}
+  if(sub&&(key==='platform'||key==='tech')){const el=document.getElementById(key==='tech'?'t-'+sub:(sub==='modules'?'modules':sub));window.scrollTo(0,0);if(el)setTimeout(()=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY-70),60)}
   else window.scrollTo(0,0);
 }
 addEventListener('hashchange',render); render();
