@@ -506,7 +506,7 @@ h1.hero,h1.page,.slogan p b,.stat .num{background:none;-webkit-background-clip:b
 }
 /* ---- 구성 페이지 모바일: 탭 + 카드 ---- */
 .cfgm{display:none}
-@media (max-width:760px){
+@media (max-width:1024px){
   .tbl-wrap:has(.cfgt){display:none}
   .cfgm{display:block}
   .cfgm-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 16px;padding:0 24px 4px}
@@ -664,6 +664,13 @@ li:has(> a[href$="#/resources"]){display:none!important}
 .foot2 .fco{margin-right:auto;margin-left:clamp(40px,10vw,160px)}
 .foot2 .fco ul{display:flex;flex-direction:column;gap:0}
 @media (max-width:680px){.foot2{flex-direction:column;align-items:flex-start}.foot2 .fco{margin:8px 0 0}}
+
+/* 구성 표 범례: 표 밖 우상단 */
+.cfg-leg{display:flex;justify-content:flex-end;gap:16px;margin-bottom:12px;font-size:13px;color:var(--tx3)}
+.cfg-leg span{display:inline-flex;align-items:center;gap:6px}
+.cfg-leg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px rgba(47,147,208,.6)}
+.cfg-leg .dot.opt{background:none;border:1.5px solid var(--blue);box-shadow:none}
+@media (max-width:1024px){.cfg-leg{display:none}}
 </style>
 </head>
 <body>
@@ -981,11 +988,11 @@ P.editions = () => {
   const mark=r=>`<tr><th scope="row" class="sub">${r}</th>${COLS.map(e=>`<td class="c${e[0]==='all'?' all':''}">${e[4]?(e[4].includes(r)?((e[9]||[]).includes(r)?'<i class="dot opt" title="Optional"></i>':'<i class="dot"></i>'):'<i class="dash"></i>'):''}</td>`).join('')}</tr>`;
   return phero('Configurations',`<span class="ln">One platform</span> <span class="ln">with every module</span>`,`Run the whole platform as is, or put it to work as XDR, NDR, EDR, AI agent control, and more as your needs call for.`) + `
 <section class="tight" style="padding-top:0"><div class="wrap">
+  <div class="cfg-leg"><span><i class="dot"></i>Required</span><span><i class="dot opt"></i>Optional</span></div>
   <div class="tbl-wrap"><table class="tbl cfgt">
     <thead><tr><th></th>${head}</tr></thead>
     <tbody>
       ${txt(3,'Problem it solves')}
-      <tr class="grp"><th scope="row">Included</th><td colspan="5" class="muted"><i class="dot"></i> Required <i class="dot opt"></i> Optional</td></tr>
       ${ROWS.map(mark).join('')}
       ${txt(6,'How it works')}
     </tbody>
